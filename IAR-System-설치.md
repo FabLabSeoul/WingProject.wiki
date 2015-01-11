@@ -1,6 +1,6 @@
 # IAR System 설치
 
-- IAR System 은 임베디드 프로그램 개발용 프로그램이다.
+- IAR System 은 임베디드 어플리케이션 개발용 프로그램이다.
 
 - IAR System 사이트
  - http://www.iar.com/
