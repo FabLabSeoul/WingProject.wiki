@@ -9,6 +9,8 @@ http://en.wikipedia.org/wiki/STM32
 - stm32-discovery 보드를 사용하기 위한 기본적인 내용을 정리한다.
  - 개발 도구는 IAR system을 사용한다.
  - [[IAR System 설치]]
+ - [[IAR System Q&A]]
+
 
 - STM32-discovery 웹사이트
  - www.st.com/stm32-discovery
