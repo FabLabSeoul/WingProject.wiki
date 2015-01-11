@@ -2,6 +2,7 @@
 
 - stm32-discovery 보드를 사용하기 위한 기본적인 내용을 정리한다.
  - 개발 도구는 IAR system을 사용한다.
+ - [[IAR System 설치]]
 
 - STM32-discovery 웹사이트
  - www.st.com/stm32-discovery
@@ -20,4 +21,3 @@
 - Related Tools and Software
  - STSW-STM32078STM32VLDISCOVERY firmware package (AN3268) 를 다운받자.
  - 라이브러리와 예제소스가 있다. 
-
