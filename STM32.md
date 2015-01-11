@@ -1,3 +1,9 @@
+## STM32
+
+STM32는 STMicroelectronics사가 개발한 32비트 마이크로 프로세서다. 내부에 플래쉬와 램이 포함되어 있기 때문에, 프로그램을 저장해서 독립적으로 실행가능 하다. 주로 기업용에서 쓰이고 있다.
+http://en.wikipedia.org/wiki/STM32
+
+
 ## STM32-discovery board 개발 환경 구축
 
 - stm32-discovery 보드를 사용하기 위한 기본적인 내용을 정리한다.
