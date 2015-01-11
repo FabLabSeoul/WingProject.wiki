@@ -4,8 +4,10 @@
 
 - IAR System 사이트
  - http://www.iar.com/
- - 다운로드
- - http://www.iar.com/Service-Center/Downloads/
- - IAR Embedded Workbench for ARM 를 선택해서 다운로드 받자.
+ - 다운로드 사이트: http://www.iar.com/Service-Center/Downloads/
+ - IAR Embedded Workbench for ARM 을 선택해서 다운로드 받자.
+
+IAR system을 설치한 후 라이센스를 생성해야 한다. 두 개 종류의 라이센스가 있다. 30일 동안 무료로 사용할 수 있는 라이센스를 생성하자. 크기가 제한된 버전의 라이센스로 생성하면 st.com에서 제공하는 라이브러리를 사용할 수 없다. (크기가 제한되어서)
+
 
 
