@@ -1,4 +1,4 @@
-# STM32-discovery board
+# STM32-discovery board 개발 환경 구축
 
 - stm32-discovery 보드를 사용하기 위한 기본적인 내용을 정리한다.
  - 개발 도구는 IAR system을 사용한다.
