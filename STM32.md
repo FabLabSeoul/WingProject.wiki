@@ -1,4 +1,5 @@
-- 먼저 st.com 의 stm32-discovery 웹페이지에 들어가서 pdf매뉴얼과 라이브러리 소스를 다운받자. 자세한 내용은 아래에 간략하게 정리해 놓았다.
+- stm32-discovery 보드를 사용하기 위한 기본적인 내용을 정리한다.
+ - 개발 도구는 IAR system을 사용한다.
 
 - STM32-discovery 웹사이트
  - www.st.com/stm32-discovery
