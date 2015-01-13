@@ -29,3 +29,6 @@ http://en.wikipedia.org/wiki/STM32
 - Related Tools and Software
  - STSW-STM32078STM32VLDISCOVERY firmware package (AN3268) 를 다운받자.
  - 라이브러리와 예제소스가 있다. 
+
+- STM32-discovery 프로그래밍
+ - [[STM32-discovery 프로그래밍]]
