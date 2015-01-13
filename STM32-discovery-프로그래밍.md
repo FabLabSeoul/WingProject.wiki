@@ -10,11 +10,20 @@ STM32-discovery 보드는 STM32F100xx 계열의 프로세서를 사용한다. �
 
 
 ### 입출력 처리 (GPIO, General Purpose Input Output)
-STM32F100xx 계열의 프로세서로 input/output 을 처리하기 위해서는 각각의 포트에 옵션을 설정해줘야 한다. 포트는 STM32-discovery 에서 GPIOA, GPIOB, GPIOC, GPIOD 로 이름지어졌다. GPIO -> General purpose input output 의 약자이며, 접미사 A,B,C,D 가 합쳐놓았다. 
- - GPIOA는 PA0 ~ PA15 까지 총 16개
- - GPIOB는 PB0 ~ PB15 까지 총 16개
- - GPIOC는 PC0 ~ PC15 까지 총 16개
- - GPIOD는 PD0 ~ PD2 까지 3개 (눈으로 확인한 결과 3개 밖에 없음)
+STM32F100xx 계열의 프로세서로 input/output 을 처리하기 위해서는 각각의 포트에 옵션을 설정해줘야 한다. 포트는 STM32-discovery 에서 GPIOA, GPIOB, GPIOC, GPIOD 로 이름지어졌다. GPIO -> General purpose input output 의 약자이며, 접미사 A,B,C,D 를 합쳐놓았다. 
+ - GPIOA는 PA0 ~ PA15 까지 총 16개 포트
+ - GPIOB는 PB0 ~ PB15 까지 총 16개 포트
+ - GPIOC는 PC0 ~ PC15 까지 총 16개 포트
+ - GPIOD는 PD0 ~ PD2 까지 총 3개 포트 (눈으로 확인한 결과 3개 밖에 없음)
+
+각각의 포트를 제어하기 위해 포트 레지스터에 옵션을 설정한다. 포트 레지스터 종류는 다음과 같다.
+ - GPIOx_CRL : 32bit configuration register low
+ - GPIOx_CRH : 32bit configuration register high
+ - GPIOx_IDR : 32bit input data register
+ - GPIOx_ODR : 32bit output data register
+ - GPIOx_BSRR : 32bit set/reset register
+ - GPIOx_BRR : 16bit reset register
+ - GPIOx_LCKR : 32bit locking register
 
 
 
