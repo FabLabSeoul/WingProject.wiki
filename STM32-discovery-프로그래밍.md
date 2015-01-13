@@ -10,7 +10,7 @@ STM32-discovery 보드는 STM32F100xx 계열의 프로세서를 사용한다. �
 
 
 ### 입출력 처리 (GPIO, General Purpose Input Output)
-STM32F100xx 계열의 프로세서로 input/output 을 처리하기 위해서는 각각의 포트에 옵션을 설정해줘야 한다. 포트는 STM32-discovery 에서 GPIOA, GPIOB, GPIOC, GPIOD 로 이름지어졌다. GPIO -> General purpose input output 의 약자이며, 접미사 A,B,C,D 가 합쳐진 상태다. 
+STM32F100xx 계열의 프로세서로 input/output 을 처리하기 위해서는 각각의 포트에 옵션을 설정해줘야 한다. 포트는 STM32-discovery 에서 GPIOA, GPIOB, GPIOC, GPIOD 로 이름지어졌다. GPIO -> General purpose input output 의 약자이며, 접미사 A,B,C,D 가 합쳐놓았다. 
  - GPIOA는 PA0 ~ PA15 까지 총 16개
  - GPIOB는 PB0 ~ PB15 까지 총 16개
  - GPIOC는 PC0 ~ PC15 까지 총 16개
