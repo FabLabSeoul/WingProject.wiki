@@ -48,17 +48,22 @@ typedef struct
 ### 입출력 환경 설정
 (다음 내용은 RM0041문서의 110 페이지부터 나온다.)
 
-GPIOx 핀에 입력을 받거나 출력을 주기 위해서는 환경설정을 해야한다. 환경설정은 크게 두가지로 나눠진다.
-- input/output
-- input
+GPIOx 핀에 입력을 받거나 출력을 주기 위해서는 환경설정을 해야한다. 환경설정에서는 크게 두 가지를 설정해야 한다.
+- input/output 핀 입출력 설정
+- input 핀이 입력일 때 설정
  - analog mode
  - float input
  - input with pull-up / pull-down
-- output
+- output 핀이 출력일 때 설정
  - general purpose output push-pull / push-down
  - alternate function output push-pull / push-down
 
-간단하게 시작해보자. GPIOA 의 두 번째 핀. 즉, PA1 을 출력 핀으로 설정하고 싶다면, GPIOA 를 가르키는 메모리의 CRL 레지스터의 값을 바꾸면 된다. GPIOA를 가르키는 메모리 주소는 0x40010800 이다.
+간단하게 시작해보자. GPIOA 의 두 번째 핀. 즉, PA1 을 출력 핀으로 설정하고 싶다면, GPIOA 를 가르키는 메모리의 CRL 레지스터의 값을 바꾸면 된다. GPIOA를 가르키는 메모리 주소는 0x40010800 이다. GPIOA->CRL 메모리를 가르키기 위해서는 오프셋주소 0x00 만큼 더해주면 된다. 마찬가지로 GPIOA->CRH 메모리를 접근하기 위해서는 0x04 만큼 더해주면 된다. 그래서 GPIOA->CRH 주소는 0x40010804 이다. 왜냐하면 CRL 레지스터가 4바이트를 차지하기 때문이다.
+
+그렇다고해서 매번 이렇게 메모리 주소로 프로그래밍하게 되면 힘드니까 ST.com에서 제공하는 Stm32-discovery 라이브러리를 사용하자. 
+
+`#define` 으로 선언된 이름으로 사용하면 간편하게 프로그래밍 할 수 있다.
+
 
 
 
