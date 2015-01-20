@@ -87,4 +87,11 @@ GPIOx 핀에 입력을 받거나 출력을 주기 위해서는 환경설정을 �
 `GPIOA->ODR = 0x02`의미는 다음과 같다.
 - PA1번 포트 이고, On 인 상태이므로 00000000 00000010(b) 이다. 16진수로 0x02 가 된다.
  
+다음과 같이 프로그래밍하면 PA1 포트에 3v 가 흐른다.
+```sh
+  RCC->APB2ENR = RCC_APB2Periph_GPIOA;
+  GPIOA->CRL = 0x20;
+  GPIOA->ODR = 0x02;
+```
 
+RCC->APB2ENR 레지스터는 다음에 이야기 하자.
