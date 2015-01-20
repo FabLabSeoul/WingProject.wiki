@@ -48,15 +48,12 @@ typedef struct
 ### 입출력 환경 설정
 (다음 내용은 RM0041문서의 110 페이지부터 나온다.)
 
-GPIOx 핀에 입력을 받거나 출력을 주기 위해서는 환경설정을 해야한다. 환경설정에서는 크게 두 가지를 설정해야 한다.
-- input/output (핀 입출력 설정)
-- input (핀이 입력일 때 설정)
- - analog mode
- - float input
- - input with pull-up / pull-down
-- output (핀이 출력일 때 설정)
- - general purpose output push-pull / push-down
- - alternate function output push-pull / push-down
+GPIOx 핀에 입력을 받거나 출력을 주기 위해서는 환경설정을 해야한다. 환경설정에서는 크게 두 가지를 설정한다.
+- mode 설정
+ - input/output (핀 입출력 설정)
+- config 설정
+ - input (핀이 입력일 때 설정) (analog mode, float input, input with pull-up / pull-down)
+ - output (핀이 출력일 때 설정) (general purpose output push-pull / push-down, alternate function output push-pull / push-down)
 
 간단하게 시작해보자. GPIOA 의 두 번째 핀. 즉, PA1 을 출력 핀으로 설정하고 싶다면, GPIOA 를 가르키는 메모리의 CRL 레지스터의 값을 바꾸면 된다. GPIOA를 가르키는 메모리 주소는 0x40010800 이다. GPIOA->CRL 메모리를 가르키기 위해서는 오프셋주소 0x00 만큼 더해주면 된다. 마찬가지로 GPIOA->CRH 메모리를 접근하기 위해서는 0x04 만큼 더해주면 된다. 그래서 GPIOA->CRH 주소는 0x40010804 이다. 왜냐하면 CRL 레지스터가 4바이트를 차지하기 때문이다. 이렇게 레지스터마다 주소를 설정하는 것이 번거롭기 때문에 구조체 GPIO_TypeDef 를 사용하고 있다.
 
@@ -67,7 +64,7 @@ GPIOx 핀에 입력을 받거나 출력을 주기 위해서는 환경설정을 �
 
 `#define` 으로 선언된 이름으로 GPIOA, GPIOB, GPIOC, GPIOD 등이 눈에 띌 것이다. 메모리주소로 접근하는 것을 편하게 해주는 변수들이다.(사실 변수라고 하기에도 애매하고, 상수라고 하기도 애매하다) GPIOA 포트의 CRL 레지스터를 접근하기 위해서는 GPIOA->CRL 이라고 코딩하면 된다.
 
-그렇다면, PA1 포트를 출력 포트로 쓰기 위해서는 `GPIOA->CRL = 0x20` 라고 코딩하면 된다. `0x20`의 의미는 다음과 같다.
+그래서, PA1 포트를 출력 포트로 쓰기 위해서는 `GPIOA->CRL = 0x20` 라고 코딩하면 된다. `0x20`의 의미는 다음과 같다.
 (CRL 레지스터 설정은 레퍼런스 문서은 RM0041 에 잘 나와 있다. (page 110))
 - 1번 핀이므로 CRH가 아니라 CRL에 설정해야 한다. 
 - 1번 핀이므로 4,5,6,7 번 비트에 값을 설정해야 한다.
@@ -92,5 +89,18 @@ GPIOx 핀에 입력을 받거나 출력을 주기 위해서는 환경설정을 �
   RCC->APB2ENR = RCC_APB2Periph_GPIOA;
   GPIOA->CRL = 0x20;
   GPIOA->ODR = 0x02;
+```
+
+`#define`된 변수와 stm32-discovery 라이브러리 함수를 이용하면 좀더 명확한 코드가 된다.
+```sh
+  RCC_APB2PeriphClockCmd(RCC_APB2Periph_GPIOA, ENABLE);
+  
+  GPIO_InitStructure.GPIO_Pin = GPIO_Pin_1;
+  GPIO_InitStructure.GPIO_Mode = GPIO_Mode_Out_PP;
+  GPIO_InitStructure.GPIO_Speed = GPIO_Speed_10MHz;
+  GPIO_Init(GPIOA, &GPIO_InitStructure);
+
+  RCC->APB2ENR = RCC_APB2Periph_GPIOA;
+  GPIOA->ODR = GPIO_Pin_1;
 ```
 
