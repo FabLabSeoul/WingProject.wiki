@@ -44,3 +44,22 @@ typedef struct
   __IO uint32_t LCKR;
 } GPIO_TypeDef;
 ```
+
+### 입출력 환경 설정
+(다음 내용은 RM0041문서의 110 페이지부터 나온다.)
+
+GPIOx 핀에 입력을 받거나 출력을 주기 위해서는 환경설정을 해야한다. 환경설정은 크게 두가지로 나눠진다.
+- input/output
+- input
+ - analog mode
+ - float input
+ - input with pull-up / pull-down
+- output
+ - general purpose output push-pull / push-down
+ - alternate function output push-pull / push-down
+
+간단하게 시작해보자. GPIOA 의 두 번째 핀. 즉, PA1 을 출력 핀으로 설정하고 싶다면, GPIOA 를 가르키는 메모리의 CRL 레지스터의 값을 바꾸면 된다. GPIOA를 가르키는 메모리 주소는 0x40010800 이다.
+
+
+
+
