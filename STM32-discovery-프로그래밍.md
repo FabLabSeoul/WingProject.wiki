@@ -65,5 +65,22 @@ GPIOx 핀에 입력을 받거나 출력을 주기 위해서는 환경설정을 �
 가장 간단한 예제인 GPIOToggle 샘플을 실행 시켜보면, 
 (stm32vldiscovery_package\Project\Examples\GPIOToggle\EWARMv5\GPIOToggle.eww 파일을 IAR System 프로그램으로 열어보자.)
 
-`#define` 으로 선언된 이름으로 GPIOA, GPIOB, GPIOC, GPIOD 등이 눈에 띌 것이다. 
+`#define` 으로 선언된 이름으로 GPIOA, GPIOB, GPIOC, GPIOD 등이 눈에 띌 것이다. 메모리주소로 접근하는 것을 편하게 해주는 변수들이다.(사실 변수라고 하기에도 애매하고, 상수라고 하기도 애매하다) GPIOA 포트의 CRL 레지스터를 접근하기 위해서는 GPIOA->CRL 이라고 코딩하면 된다.
+
+그렇다면, PA1 포트를 출력 포트로 쓰기 위해서는 `GPIOA->CRL = 0x20` 라고 코딩하면 된다. `0x20`의 의미는 다음과 같다.
+(CRL 레지스터 설정은 레퍼런스 문서은 RM0041 에 잘 나와 있다. (page 110))
+- 1번 핀이므로 CRH가 아니라 CRL에 설정해야 한다. 
+- 1번 핀이므로 4,5,6,7 번 비트에 값을 설정해야 한다.
+- Mode1 설정은 4,5 번 비트 이다.
+ - max speed 10MHz 로 설정할 것이므로 4,5번 비트는 10(b) 이 되어야 한다.
+- CNF1 설정은 6,7 번 비트에 값을 설정해야 한다.
+ - output mode, general purpose output push-pull 로 설정할 것이므로 6,7번 비트는 00(b)이 되어야 한다.
+- 최종 Mode1, CNF1 비트를 합치면 0010(b) 가 된다. 16진수로 0x02 가 된다.
+- 1번 포트를 이므로 옆으로 4비트 시프트해서 0x20이 된다. 
+- 그래서 최종적으로 `GPIOA->CRL = 0x20` 으로 프로그래밍 된다.
+
+
+
+
+
 
