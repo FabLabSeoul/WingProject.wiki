@@ -100,7 +100,6 @@ GPIOx 핀에 입력을 받거나 출력을 주기 위해서는 환경설정을 �
   GPIO_InitStructure.GPIO_Speed = GPIO_Speed_10MHz;
   GPIO_Init(GPIOA, &GPIO_InitStructure);
 
-  RCC->APB2ENR = RCC_APB2Periph_GPIOA;
   GPIOA->ODR = GPIO_Pin_1;
 ```
 
