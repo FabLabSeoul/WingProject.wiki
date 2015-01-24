@@ -103,3 +103,21 @@ GPIOx 핀에 입력을 받거나 출력을 주기 위해서는 환경설정을 �
   GPIOA->ODR = GPIO_Pin_1;
 ```
 
+### 포트 입력 프로그래밍
+(다음 내용은 RM0041문서의 110 페이지부터 나온다.)
+
+포트 입력처리는 출력처리와 비슷한 방식으로 한다. stm32-discovery 패키지 라이브러리에 있는 함수를 사용하면 간단하게 포트 입력 환경설정을 할 수 있다. 
+
+다음 코드는 GPIOA의 3번째 핀, 즉, PA2 포트를 입력 포트로 설정하는 코드다.
+
+```sh
+  GPIO_InitStructure.GPIO_Pin = GPIO_Pin_2;
+  GPIO_InitStructure.GPIO_Mode = GPIO_Mode_IPD;
+  GPIO_Init(GPIOA, &GPIO_InitStructure);
+```
+
+이 코드를 라이브러리를 쓰지않고 매뉴얼대로 프로그래밍한다면 다음과 같다.
+
+```sh
+  GPIOA->CRL = 0x800;
+```
