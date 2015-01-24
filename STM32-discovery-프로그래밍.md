@@ -155,4 +155,32 @@ GPIOx 핀에 입력을 받거나 출력을 주기 위해서는 환경설정을 �
 - PA2 + PA3 환경설정을 합치면 0x2800 이 된다.
 - 그러므로 GPIOA->CRL 에는 0x2800 이 저장되어야 한다.
 
+위의 코드를 stm32-discovery 라이브러리를 사용해서 좀더 직관적으로 바꾸면 다음과 같다.
 
+```java
+  RCC_APB2PeriphClockCmd(RCC_APB2Periph_GPIOA, ENABLE);
+ 
+  // Setting Pin2 Input Mode
+  GPIO_InitStructure.GPIO_Pin = GPIO_Pin_2;
+  GPIO_InitStructure.GPIO_Mode = GPIO_Mode_IPD;
+  GPIO_Init(GPIOA, &GPIO_InitStructure);
+
+  // Setting Pin3 Output Mode
+  GPIO_InitStructure.GPIO_Pin = GPIO_Pin_3;
+  GPIO_InitStructure.GPIO_Mode = GPIO_Mode_Out_PP;
+  GPIO_InitStructure.GPIO_Speed = GPIO_Speed_10MHz;
+  GPIO_Init(GPIOA, &GPIO_InitStructure);
+
+  while (1)
+  {
+    int n = GPIOA->IDR & GPIO_Pin_2; // Read PA3 On/Off 
+    if (n)
+    {
+     GPIOA->ODR = GPIO_Pin_3; // PA4 On
+    }
+    else
+    {
+      GPIOA->ODR = 0x00; // PA4 Off
+    }
+  }
+```
