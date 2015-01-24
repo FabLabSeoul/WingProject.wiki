@@ -29,7 +29,7 @@ STM32F100xx 계열의 프로세서로 input/output 을 처리하기 위해서는
  - GPIOx_LCKR : 32bit locking register
 
 st.com에서 제공하는 라이브러리 소스에서 포트 레지스터를 표현하는 구조체는 다음과 같다.
-```sh
+```java
 /** 
   * @brief General Purpose I/O
   */
@@ -85,14 +85,14 @@ GPIOx 핀에 입력을 받거나 출력을 주기 위해서는 환경설정을 �
 - PA1번 포트 이고, On 인 상태이므로 00000000 00000010(b) 이다. 16진수로 0x02 가 된다.
  
 다음과 같이 프로그래밍하면 PA1 포트에 3v 가 흐른다.
-```sh
+```java
   RCC->APB2ENR = RCC_APB2Periph_GPIOA;
   GPIOA->CRL = 0x20;
   GPIOA->ODR = 0x02;
 ```
 
 `#define`된 변수와 stm32-discovery 라이브러리 함수를 이용하면 좀더 명확한 코드가 된다.
-```sh
+```java
   RCC_APB2PeriphClockCmd(RCC_APB2Periph_GPIOA, ENABLE);
   
   GPIO_InitStructure.GPIO_Pin = GPIO_Pin_1;
@@ -110,7 +110,7 @@ GPIOx 핀에 입력을 받거나 출력을 주기 위해서는 환경설정을 �
 
 다음 코드는 GPIOA의 3번째 핀, 즉, PA2 포트를 입력 포트로 설정하는 코드다.
 
-```sh
+```java
   GPIO_InitStructure.GPIO_Pin = GPIO_Pin_2;
   GPIO_InitStructure.GPIO_Mode = GPIO_Mode_IPD;
   GPIO_Init(GPIOA, &GPIO_InitStructure);
@@ -118,7 +118,7 @@ GPIOx 핀에 입력을 받거나 출력을 주기 위해서는 환경설정을 �
 
 이 코드를 라이브러리를 쓰지않고 매뉴얼대로 프로그래밍한다면 다음과 같다.
 
-```sh
+```java
   GPIOA->CRL = 0x800;
 ```
 `GPIOA->CRL = 0x800;` 코드의 의미는 다음과 같다.
@@ -129,10 +129,30 @@ GPIOx 핀에 입력을 받거나 출력을 주기 위해서는 환경설정을 �
 
 여기까지 되었다면, 입력을 받은 후에 출력 포트로 결과를 보내는 프로그램을 만들어 보자. PA2는 입력포트, PA3는 출력포트로 설정해서 PA2에 3v가 들어오면, 즉, On 상태가 되면, PA3에 3v를 흘려보내게 만들어 보자. 위에 나온 포트 출력, 포트 입력 프로그램을 합쳐 놓았다고 볼 수 있다.
 
-```sh
+코드는 다음과 같다.
 
+```java
+  RCC_APB2PeriphClockCmd(RCC_APB2Periph_GPIOA, ENABLE);
+  GPIOA->CRL = 0x2800;
 
+  while (1)
+  {
+    int n = GPIOA->IDR & GPIO_Pin_2; // Read PA3 On/Off 
+    if (n)
+    {
+     GPIOA->ODR = GPIO_Pin_3; // PA4 On
+    }
+    else
+    {
+      GPIOA->ODR = 0x00; // PA4 Off
+    }
+  }
 ```
 
+주목해야 할 코드는 `GPIOA->CRL = 0x2800;` 이다. `0x2800` 의 의미는 다음과 같다.
+- PA2 가 입력 포트이므로 0x800 이 되어야 한다.
+- PA3 가 출력 포트이므로 0x2000 이 되어야 한다.
+- PA2 + PA3 환경설정을 합치면 0x2800 이 된다.
+- 그러므로 GPIOA->CRL 에는 0x2800 이 저장되어야 한다.
 
 
