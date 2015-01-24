@@ -184,3 +184,5 @@ GPIOx 핀에 입력을 받거나 출력을 주기 위해서는 환경설정을 �
     }
   }
 ```
+이 예제는 STM32\stm32vldiscovery_package\Project\Examples\GPIOInput 폴더에 있다.
+
