@@ -6,6 +6,8 @@ Welcome to the WingProject wiki!
 
 [[Sensor]]
 
+[[Cube Control]]
+
 [[참고 자료]]
 
 
