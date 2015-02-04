@@ -1,5 +1,8 @@
 Cube Control
 
+추력벡터 계산식.
+
+
 ![](http://jjuiddong.co.kr/wiki/images/8/83/Control1.jpg)
 ![](http://jjuiddong.co.kr/wiki/images/c/c5/Control2.jpg)
 ![](http://jjuiddong.co.kr/wiki/images/5/55/Control3.jpg)
