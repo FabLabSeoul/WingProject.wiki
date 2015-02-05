@@ -7,4 +7,6 @@ Cube Control
 ![](http://jjuiddong.co.kr/wiki/images/c/c5/Control2.jpg)
 ![](http://jjuiddong.co.kr/wiki/images/5/55/Control3.jpg)
 ![](http://jjuiddong.co.kr/wiki/images/1/1c/Control4.jpg)
-
+![](http://jjuiddong.co.kr/wiki/images/7/76/Control5.jpg)
+![](http://jjuiddong.co.kr/wiki/images/1/17/Control6.jpg)
+![](http://jjuiddong.co.kr/wiki/images/2/24/Control7.jpg)
