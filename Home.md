@@ -10,9 +10,3 @@ Welcome to the WingProject wiki!
 
 [[참고 자료]]
 
-
-# 마크다운 언어 실습
-## 소주제
- * 뭐뭐
- * ...
-
