@@ -60,7 +60,7 @@ DAC 소음발생 기능을 사용하는 코드다. 이 밖에 여러가지 wave 
 - DAC_OutputBuffer_Enable : DAC 활성화.
 
 ### DAC 활성화
-DAC를 활성화 하고 DHR12(Data holding register)레지스터에 값을 초기화 한다. 
+DAC를 활성화 하고 DHR12(Data holding register)레지스터에 값을 초기화 한다. (매뉴얼 187페이지 블럭다이어그램)
 ``` java
 /* Enable DAC Channel1: Once the DAC channel1 is enabled, PA.04 is 
    automatically connected to the DAC converter. */
@@ -71,7 +71,7 @@ DAC_SetChannel1Data(DAC_Align_12b_L, 0x7FF0);
 ```
 
 ### SWTRIGR 레지스터 활성화
-매 루프 때마다 DAC->SWTRIGR 레지스터를 활성화한다. SWTRIGR(Software Trigger)는 DAC_DORx레지스터가 업데이트 될 때마다 초기화 되기 때문에 매번 활성화 해야한다. SWTRIGR가 활성화 되지 않으면 DAC->DOR 레지스터 업데이트 되지 않아서 항상 같은 결과가 나온다.(매뉴얼 190 페이지), (매뉴얼 187페이지 논리회로도)
+매 루프 때마다 DAC->SWTRIGR 레지스터를 활성화한다. SWTRIGR(Software Trigger)는 DAC_DORx레지스터가 업데이트 될 때마다 초기화 되기 때문에 매번 활성화 해야한다. SWTRIGR가 활성화 되지 않으면 DAC->DOR 레지스터 업데이트 되지 않아서 항상 같은 결과가 나온다.(매뉴얼 190 페이지), (매뉴얼 187페이지 블럭다이어그램)
 ``` java
 while (1)
 {
