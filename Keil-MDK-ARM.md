@@ -4,7 +4,7 @@ MDK-ARM Professional Version: 4.73 을 사용한다. 파일은 https://www.keil.
 
 #### MDK-ARM 프로젝트 옵션 설정
 - STM32 Value line discovery 보드 전용 프로그램을 개발하기 위해서는 몇가지 설정할 옵션들이 있다.
- - 일단 간단히 stm32vldiscovery_package/project/examples/GPIOTest/MDK-ARM/ 폴더의 프로젝트 파일을 열자. MDK-ARM은 uvproj 확장자로 되어 있다.
+ - 일단 간단히 stm32vldiscovery_package/project/examples/GPIOTest/MDK-ARM/ 폴더의 프로젝트 파일을 열자. MDK-ARM 프로젝트 파일은 uvproj 확장자로 되어 있다.
  - 프로젝트를 열고 난 후 Menu -> Project -> Option for target '~~' 를 선택해 옵션 창을 띄운다.
  - Device tab -> STM32F100C4를 선택한다.
  - Debug tab -> ST-Link Debugger 를 선택한다.
