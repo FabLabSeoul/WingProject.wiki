@@ -14,7 +14,7 @@ DAC_Cmd(DAC_Channel_1, ENABLE);
 ```
 
 ### DAC 레지스터 초기화
-DAC 레지스터는 STM32 라이브러리에서 DAC_TypeDef 구조체로 정의 되어있다.
+DAC 기능을 사용하기 위해서는 DAC 레지스터를 설정해야 한다. 일일이 메모리주소로 접근하는 것이 번거롭기 때문에, STM32 라이브러리에서 DAC_TypeDef 구조체로 정의하고 있다.
 
 ``` c++
 /** 
@@ -41,5 +41,15 @@ typedef struct
 } DAC_TypeDef;
 ```
 
-DAC_CR 레지스터에 기본적인 DAC 기능을 초기화 한다. 이를 도와주는 STM32 라이브러리 함수가 stm32f10x_dac.c에 정의 되어 있다. 이 예제에서는  `void DAC_Init(uint32_t DAC_Channel, DAC_InitTypeDef* DAC_InitStruct)` 함수를 통해서 DAC_CR레지스터를 초기화 한다. 
+DAC_CR 레지스터에 기본적인 DAC 기능을 초기화 한다. 이를 도와주는 STM32 라이브러리 함수가 stm32f10x_dac.c에 정의 되어 있다. 이 예제에서는  `void DAC_Init(uint32_t DAC_Channel, DAC_InitTypeDef* DAC_InitStruct)` 함수를 통해서 DAC_CR레지스터를 초기화 한다. (DAC_CR 레지스터에 대한 자세한 내용은 매뉴얼 197페이지를 참조하자.)
+
+```c++
+/* DAC channel1 Configuration */
+DAC_InitStructure.DAC_Trigger = DAC_Trigger_Software;
+DAC_InitStructure.DAC_WaveGeneration = DAC_WaveGeneration_Noise;
+DAC_InitStructure.DAC_LFSRUnmask_TriangleAmplitude = DAC_LFSRUnmask_Bits8_0;
+DAC_InitStructure.DAC_OutputBuffer = DAC_OutputBuffer_Enable;
+DAC_Init(DAC_Channel_1, &DAC_InitStructure);
+```
+
 
