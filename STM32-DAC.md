@@ -51,7 +51,23 @@ DAC_InitStructure.DAC_LFSRUnmask_TriangleAmplitude = DAC_LFSRUnmask_Bits8_0;
 DAC_InitStructure.DAC_OutputBuffer = DAC_OutputBuffer_Enable;
 DAC_Init(DAC_Channel_1, &DAC_InitStructure);
 ```
-DAC 소음발생 기능을 사용하는 코드다. 이 밖에 여러가지 wave generation 기능을 가지고 있다.
+
+DAC 소음발생 기능을 사용하는 코드다. 이 밖에 여러가지 wave generation 기능을 가지고 있다. 간단히 플래그 값들을 설명하면 다음과 같다.
+- DAC_Trigger_Software : DAC 처리를 내부에서 생성해서 처리함.
+- DAC_WaveGeneration_Noise : 소음 파형을 출력
+- DAC_LFSRUnmask_Bits8_0 : 소음 세기 조절
+- DAC_OutputBuffer_Enable : DAC 활성화.
+
+
+DAC를 활성화 하고 DHR12(Data holding register)레지스터에 값을 초기화 한다. 
+``` java
+  /* Enable DAC Channel1: Once the DAC channel1 is enabled, PA.04 is 
+     automatically connected to the DAC converter. */
+  DAC_Cmd(DAC_Channel_1, ENABLE);
+
+  /* Set DAC Channel1 DHR12L register */
+  DAC_SetChannel1Data(DAC_Align_12b_L, 0x7FF0);
+```
 
 
 
