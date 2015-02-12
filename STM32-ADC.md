@@ -6,6 +6,8 @@ ADC 예제 프로그램은 STM32\stm32vldiscovery_package\Project\Examples\ADC\ 
 
 임베디드 시스템에서 **아날로그 입력**이란 Voltage 값 을 그대로 읽어온다는 의미이다. 대부분의 센서들은 전압의 세기로 정보를 보내기 때문에 센서처리 프로그래밍을 해야 할 경우 ADC 프로그래밍은 필수가 된다. 마찬가지로 임베디드 시스템에서 프로그래밍된 어떤 값을 아날로그 출력으로 보낼 때는 DAC 프로그래밍을 해야한다.
 
+A/D처리를 하는 모듈은 STM32 Value line discovery보드에서 ADC1, ADC2 두개만 있는 걸로 보인다. (확실하지는 않다.) 만약 2개이상의 A/D 처리가 필요하다면, 프로그래밍 방식이 많이 달라질 것 같다. (확실해지면 재작성 함)
+
 ## ADC 포트에 환경설정을 하자.
 아날로그 입력을 받기위해 먼저, 포트에 환경설정을 하자. 입출력 환경설정에 관한 자세한 내용은 [[STM32 discovery 프로그래밍]]을 참조하자.
 
@@ -34,7 +36,7 @@ ADC_RegularChannelConfig(ADC1, ADC_Channel_6, 1, ADC_SampleTime_55Cycles5); //PA
 ADC_Init(ADC1, &myADC);
 ```
 
-ADC1 을 사용하겠다고 알리고, 플래그 값들을 초기화 한다.
+ADC1 을 사용하겠다고 알리고, ADC 내부 회로를 초기화 하는 Calibration 과정을 실행한다.
 
 ``` java
 ADC_Cmd(ADC1, ENABLE);
