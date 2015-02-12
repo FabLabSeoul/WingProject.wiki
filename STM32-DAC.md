@@ -70,3 +70,11 @@ DAC_Cmd(DAC_Channel_1, ENABLE);
 DAC_SetChannel1Data(DAC_Align_12b_L, 0x7FF0);
 ```
 
+매 루프 때마다 DAC->SWTRIGR 레지스터를 활성화한다. SWTRIGR(Software Trigger)는 DAC_DORx레지스터가 업데이트 될 때마다 초기화 되기 때문에 매번 활성화 해야한다. SWTRIGR가 활성화 되지 않으면 DAC->DOR 레지스터 업데이트 되지 않아서 항상 같은 결과가 나온다.(매뉴얼 190 페이지), (매뉴얼 187페이지 논리회로도)
+``` java
+while (1)
+{
+  /* Start DAC Channel1 conversion by software */
+  DAC_SoftwareTriggerCmd(DAC_Channel_1, ENABLE);
+}
+```
