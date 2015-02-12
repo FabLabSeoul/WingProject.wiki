@@ -43,7 +43,7 @@ typedef struct
 
 DAC_CR 레지스터에 기본적인 DAC 기능을 초기화 한다. 이를 도와주는 STM32 라이브러리 함수가 stm32f10x_dac.c에 정의 되어 있다. 이 예제에서는  `void DAC_Init(uint32_t DAC_Channel, DAC_InitTypeDef* DAC_InitStruct)` 함수를 통해서 DAC_CR레지스터를 초기화 한다. (DAC_CR 레지스터에 대한 자세한 내용은 매뉴얼 197페이지를 참조하자.)
 
-```c++
+``` java
 /* DAC channel1 Configuration */
 DAC_InitStructure.DAC_Trigger = DAC_Trigger_Software;
 DAC_InitStructure.DAC_WaveGeneration = DAC_WaveGeneration_Noise;
@@ -51,5 +51,10 @@ DAC_InitStructure.DAC_LFSRUnmask_TriangleAmplitude = DAC_LFSRUnmask_Bits8_0;
 DAC_InitStructure.DAC_OutputBuffer = DAC_OutputBuffer_Enable;
 DAC_Init(DAC_Channel_1, &DAC_InitStructure);
 ```
+DAC 소음발생 기능을 사용하는 코드다. 이 밖에 여러가지 wave generation 기능을 가지고 있다.
+
+
+
+
 
 
