@@ -4,7 +4,7 @@ STM32는 STMicroelectronics사가 개발한 32비트 마이크로 프로세서�
 http://en.wikipedia.org/wiki/STM32
 
 
-## STM32 Value line discovery board 개발 환경 구축
+## STM32 Value line discovery 보드 개발 환경 구축
 
 - stm32-discovery 보드를 사용하기 위한 기본적인 내용을 정리한다.
  - 개발 도구는 Keil MDK-ARM으로 사용한다. (예전에는 IAR system을 사용함)
