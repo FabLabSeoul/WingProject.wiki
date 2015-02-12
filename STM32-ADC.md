@@ -49,8 +49,31 @@ while(ADC_GetCalibrationStatus(ADC1));
 ADC_Cmd(ADC1, ENABLE);
 ```
 
-## ADC 를 통해 읽어들인 정보를 가져오자.
+## ADC 포트를 통해 읽어들인 정보를 가져오자.
 
+STM32가 싱글변환모드 일 때, 포트로부터 들어온 Voltage 값은 변환되어 16비트 ADC_DR 레지스터에 저장된다. 자세한 내용은 매뉴얼 161 페이지 single conversion mode 항목을 참조하자.
+
+``` java
+//get Analog Value at pin
+int getPot(void)
+{
+    return ADC_GetConversionValue(ADC1);
+}
+
+uint16_t ADC_GetConversionValue(ADC_TypeDef* ADCx)
+{
+  /* Check the parameters */
+  assert_param(IS_ADC_ALL_PERIPH(ADCx));
+  /* Return the selected ADC conversion value */
+  return (uint16_t) ADCx->DR;
+}
+```
+
+ADC_DR 레지스터에 저장된 정보는 Voltage 값이 아니므로, 변환해줘야 한다.
+
+``` java
+double x = getPot()*3.3/4095; //get analog value and convert to volts, 12bit ADC
+```
 
 
 
