@@ -18,6 +18,7 @@ STM32F100xx 계열의 프로세서로 input/output 을 처리하기 위해서는
  - GPIOB는 PB0 ~ PB15 까지 총 16개 포트
  - GPIOC는 PC0 ~ PC15 까지 총 16개 포트
  - GPIOD는 PD0 ~ PD2 까지 총 3개 포트 (눈으로 확인한 결과 3개 밖에 없음)
+ - PC9, PC8 은 STM32 Value line discovery 보드에 led 와 연결되어 있다. 즉 PC8,9번에 출력으로 신호를 보내면 불이 켜진다.
 
 각각의 포트를 제어하기 위해 레지스터에 옵션을 설정한다. 포트 레지스터 종류는 다음과 같다. (GPIOx는 GPIOA ~ GPIOD까지를 나타낸다.)
  - GPIOx_CRL : 32bit configuration register low
