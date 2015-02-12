@@ -1,11 +1,45 @@
 ## DAC (Digital to Analog Converter) 프로그래밍
 
-**STM32 Value line discovery 보드용 설명입니다.**
+**STM32 Value line discovery 보드용 프로그래밍 튜토리얼이다.**
 
-앞으로 설명할 예제코드는 http://elk.informatik.fh-augsburg.de/pub/stm32lab/libs/STM32F10x_StdPeriph_Lib_V3.5.0/Project/STM32F10x_StdPeriph_Examples/Library_Examples.html 웹 페이지에서 DAC -> DAC one channel noise wave 로 찾아볼 수 있다. 좋은 예제가 많으니 도움될 것이다.
+앞으로 설명할 예제코드는 http://elk.informatik.fh-augsburg.de/pub/stm32lab/libs/STM32F10x_StdPeriph_Lib_V3.5.0/Project/STM32F10x_StdPeriph_Examples/Library_Examples.html 웹 페이지에서 DAC -> DAC one channel noise wave 로 찾아볼 수 있다. 좋은 예제가 많아서 도움이 된다.
 
-DAC는 ADC와 반대의 역할을 한다. 디지털 정보를 아날로그 정보로 바꿔주는 기능을 담당한다. 디지털 정보는 프로그램내에서 쓰이는 double 값이라고 생각하면 된다. 그 값을 포트를 통해 전압의 세기로 변환해 출력한다. DAC에 관련된 문서는 매뉴얼에도 잘 나와 있으나, http://www.st.com/web/en/resource/technical/document/application_note/DM00049125.pdf 문서에도 쉽게 잘 설명되어 있어 도움이 된다. DAC에 대한 자세한 내용은 문서로 확인하고, 여기서는 DAC를 이용해서 noise wave를 출력하는 예제를 설명하겠다.
+DAC는 ADC와 반대의 역할을 한다. 디지털 정보를 아날로그 정보로 바꿔주는 기능을 담당한다. 디지털 정보는 프로그램내에서 쓰이는 double 값이라고 생각하면 된다. 그 값은 포트를 통해 전압의 세기로 변환해 출력한다. DAC에 관련된 문서는 매뉴얼에도 잘 나와 있으나, http://www.st.com/web/en/resource/technical/document/application_note/DM00049125.pdf 문서에도 쉽게 잘 설명되어 있어 도움이 된다. DAC에 대한 자세한 내용은 문서로 확인하고, 여기서는 DAC를 이용해서 noise wave를 출력하는 예제를 설명한다.
 
+DAC를 활성화하면 기본적으로 PA4 번 포트가 DAC 출력 포트로 설정된다. 그래서 noise wave 예제에서는 GPIO를 초기화 할 필요가 없다. 그러나 기본적으로 모든 포트를 입력포트로 설정하는 것이 여러 면에서 효율적이다. (매뉴얼 187 페이지)
+DAC를 활성화하는 코드는 다음과 같다. STM32 라이브러리를 이용한다.
 
+```c++
+DAC_Cmd(DAC_Channel_1, ENABLE);
+```
 
+### DAC 레지스터 초기화
+DAC 레지스터는 STM32 라이브러리에서 DAC_TypeDef 구조체로 정의 되어있다.
+
+``` c++
+/** 
+  * @brief Digital to Analog Converter
+  */
+typedef struct
+{
+  __IO uint32_t CR;
+  __IO uint32_t SWTRIGR;
+  __IO uint32_t DHR12R1;
+  __IO uint32_t DHR12L1;
+  __IO uint32_t DHR8R1;
+  __IO uint32_t DHR12R2;
+  __IO uint32_t DHR12L2;
+  __IO uint32_t DHR8R2;
+  __IO uint32_t DHR12RD;
+  __IO uint32_t DHR12LD;
+  __IO uint32_t DHR8RD;
+  __IO uint32_t DOR1;
+  __IO uint32_t DOR2;
+#if defined (STM32F10X_LD_VL) || defined (STM32F10X_MD_VL)
+  __IO uint32_t SR;
+#endif
+} DAC_TypeDef;
+```
+
+DAC_CR 레지스터에 기본적인 DAC 기능을 초기화 한다. 이를 도와주는 STM32 라이브러리 함수가 stm32f10x_dac.c에 정의 되어 있다. 이 예제에서는  `void DAC_Init(uint32_t DAC_Channel, DAC_InitTypeDef* DAC_InitStruct)` 함수를 통해서 DAC_CR레지스터를 초기화 한다. 
 
