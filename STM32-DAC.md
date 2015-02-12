@@ -1,6 +1,6 @@
 ## DAC (Digital to Analog Converter) 프로그래밍
 
-**STM32 Value line discovery 보드용 프로그래밍 튜토리얼이다.**
+**STM32 Value line discovery 보드용 프로그래밍 튜토리얼입니다.**
 
 앞으로 설명할 예제코드는 http://elk.informatik.fh-augsburg.de/pub/stm32lab/libs/STM32F10x_StdPeriph_Lib_V3.5.0/Project/STM32F10x_StdPeriph_Examples/Library_Examples.html 웹 페이지에서 DAC -> DAC one channel noise wave 로 찾아볼 수 있다. 좋은 예제가 많아서 도움이 된다.
 
