@@ -78,7 +78,7 @@ double x = getPot()*3.3/4095; //get analog value and convert to volts, 12bit ADC
 ```
 
 ## ADC 예제 프로그램
-PA6 포트에 2V 이상의 전압이 들어오면 PC9 포트를 On 한다. STM32 Value line discovery 보드는 PC9 포트가 led와 연결되어 있기 때문에 바로 확인할 수 있다.
+PA6 포트에 2V 이상의 전압이 들어오면 PC9 포트를 On 한다. STM32 Value line discovery 보드는 PC9 포트가 보드 위의 led와 연결되어 있기 때문에 바로 확인할 수 있다.
 
 **이 예제는 STM32\stm32vldiscovery_package\Project\Examples\ADC\ 폴더에 있다.**
 
