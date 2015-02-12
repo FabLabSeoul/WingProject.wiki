@@ -195,3 +195,7 @@ GPIOx 핀에 입력을 받거나 출력을 주기 위해서는 환경설정을 �
 ### DAC (Digital to Analog Converter) 프로그래밍
 - [[STM32 DAC]]
 
+----------------------------------------
+### 레퍼런스
+- 많은 예제소스들이 있다.
+ - http://elk.informatik.fh-augsburg.de/pub/stm32lab/libs/STM32F10x_StdPeriph_Lib_V3.5.0/Project/STM32F10x_StdPeriph_Examples/Library_Examples.html
