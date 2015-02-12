@@ -41,6 +41,7 @@ typedef struct
 } DAC_TypeDef;
 ```
 
+### DAC_CR 레지스터 옵션 설정
 DAC_CR 레지스터에 기본적인 DAC 기능을 초기화 한다. 이를 도와주는 STM32 라이브러리 함수가 stm32f10x_dac.c에 정의 되어 있다. 이 예제에서는  `void DAC_Init(uint32_t DAC_Channel, DAC_InitTypeDef* DAC_InitStruct)` 함수를 통해서 DAC_CR레지스터를 초기화 한다. (DAC_CR 레지스터에 대한 자세한 내용은 매뉴얼 197페이지를 참조하자.)
 
 ``` java
@@ -58,19 +59,14 @@ DAC 소음발생 기능을 사용하는 코드다. 이 밖에 여러가지 wave 
 - DAC_LFSRUnmask_Bits8_0 : 소음 세기 조절
 - DAC_OutputBuffer_Enable : DAC 활성화.
 
-
+### DAC 활성화
 DAC를 활성화 하고 DHR12(Data holding register)레지스터에 값을 초기화 한다. 
 ``` java
-  /* Enable DAC Channel1: Once the DAC channel1 is enabled, PA.04 is 
-     automatically connected to the DAC converter. */
-  DAC_Cmd(DAC_Channel_1, ENABLE);
+/* Enable DAC Channel1: Once the DAC channel1 is enabled, PA.04 is 
+   automatically connected to the DAC converter. */
+DAC_Cmd(DAC_Channel_1, ENABLE);
 
-  /* Set DAC Channel1 DHR12L register */
-  DAC_SetChannel1Data(DAC_Align_12b_L, 0x7FF0);
+/* Set DAC Channel1 DHR12L register */
+DAC_SetChannel1Data(DAC_Align_12b_L, 0x7FF0);
 ```
-
-
-
-
-
 
