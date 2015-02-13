@@ -1,6 +1,7 @@
 ## STM32 DAC Dual Channel 프로그래밍
 
 **STM32 Value line discovery 보드용 튜토리얼입니다.**
+
 **여기서 설명하는 예제코드는 http://elk.informatik.fh-augsburg.de/pub/stm32lab/libs/STM32F10x_StdPeriph_Lib_V3.5.0/Project/STM32F10x_StdPeriph_Examples/DAC/TwoChannels_TriangleWave/ 사이트에 있다.**
 
 [[STM32 DAC]] 예제에서는 하나의 채널로 아날로그 출력을 했다. 이 예제에서는 두 개의 채널로 아날로그 출력을 보낸다. 그리고 타이머를 통해 클럭을 조절한다. [[STM32 DAC]]에서는 Software Trigger를 통해 동기화 시켰다. 
