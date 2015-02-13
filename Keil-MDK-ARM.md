@@ -7,9 +7,12 @@ MDK-ARM Professional Version: 4.73 을 사용한다. 파일은 https://www.keil.
  - 일단 간단히 stm32vldiscovery_package/project/examples/GPIOTest/MDK-ARM/ 폴더의 프로젝트 파일을 열자. MDK-ARM 프로젝트 파일은 uvproj 확장자로 되어 있다.
  - 프로젝트를 열고 난 후 Menu -> Project -> Option for target '~~' 를 선택해 옵션 창을 띄운다.
  - Device tab -> STM32F100C4를 선택한다.
+ - Target tab -> Code Generation -> Use Micro Lib 선택한다.
+ - Debug tab -> 오른쪽 use 라디오 버튼을 선택한다.
  - Debug tab -> ST-Link Debugger 를 선택한다.
  - Debug tab -> ST-Link Debugger 항목 옆에 Settings를 선택한다.
  - Settings -> Debug tab -> Port -> SW 을 선택한다.
+ - Utilities tab -> Use Debug Driver 을 해제한다.
  - Utilities tab -> ST-Link Debugger 를 선택한다.
 
 #### MDK-ARM 컴파일 및 디버깅
