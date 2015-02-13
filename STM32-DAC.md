@@ -90,7 +90,7 @@ DAC_SetChannel1Data(DAC_Align_12b_L, 0x7FF0);
 ```
 
 ### SWTRIGR 레지스터 활성화
-매 루프 때마다 DAC->SWTRIGR 레지스터를 활성화한다. SWTRIGR(Software Trigger)는 DAC_DORx레지스터가 업데이트 될 때마다 초기화 되기 때문에 매번 활성화 해야한다. SWTRIGR가 활성화 되지 않으면 DAC->DOR 레지스터가 업데이트 되지 않아서 항상 같은 결과가 나온다.(매뉴얼 190 페이지), (매뉴얼 187페이지 블럭다이어그램)
+매 루프 때마다 DAC->SWTRIGR 레지스터를 활성화한다. SWTRIGR(Software Trigger)는 DAC_DORx레지스터가 업데이트 될 때마다 초기화 되기 때문에, 매번 활성화 해야한다. SWTRIGR가 활성화 되지 않으면, DAC->DOR 레지스터가 업데이트 되지 않아서 항상 같은 결과가 나온다.(매뉴얼 190 페이지), (매뉴얼 187페이지 블럭다이어그램)
 ``` java
 while (1)
 {
@@ -100,7 +100,7 @@ while (1)
 ```
 
 ### Noise Wave를 출력하는 예제
-PA4번 포트에 노이즈 웨이브를 출력하는 예제 코드다. 이 예제는 **STM32\stm32vldiscovery_package\Project\Examples\DAC** r폴더에 있다.
+PA4번 포트에 노이즈 웨이브를 출력하는 예제 코드다. 이 예제는 **STM32\stm32vldiscovery_package\Project\Examples\DAC** 폴더에 있다.
 
 ```java
 #include "stm32f10x.h"
