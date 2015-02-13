@@ -57,7 +57,7 @@ DAC 소음발생 기능을 사용하는 코드다. 이 밖에 여러가지 wave 
 - DAC_Trigger_Software : DAC 처리를 내부에서 생성해서 처리함.
 - DAC_WaveGeneration_Noise : 소음 파형을 출력
 - DAC_LFSRUnmask_Bits8_0 : 소음 세기 조절
-- DAC_OutputBuffer_Enable : DAC 활성화.
+- DAC_OutputBuffer_Enable : 출력버퍼 활성화.
 
 ### DAC 활성화
 DAC를 활성화 하고 DHR12(Data holding register)레지스터에 값을 초기화 한다. (매뉴얼 187페이지 블럭다이어그램)
