@@ -1,6 +1,7 @@
 ## STM32 공부에 도움이 되는 사이트와 문서 정리.
 
 - 시그널테크 에서 제공하는 STM32F103x 활용 책.
+ - 한글로된 문서라 도움이 많이 된다.
  - http://www.signaltech.co.kr/base/company/company1.php?topmenu=1
  - http://www.signaltech.co.kr/base/img/arm/stm32f103.pdf
 
