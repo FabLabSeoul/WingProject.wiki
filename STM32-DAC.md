@@ -229,3 +229,7 @@ void assert_failed(uint8_t* file, uint32_t line)
 
 ```
 
+### 다음 예제
+- DAC 두 채널을 이용해 두 개의 포트에 출력을 보내는 예제
+ - [[STM32 DAC Dual Channel]]
+
