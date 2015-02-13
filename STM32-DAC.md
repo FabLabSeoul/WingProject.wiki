@@ -59,8 +59,27 @@ DAC 소음발생 기능을 사용하는 코드다. 이 밖에 여러가지 wave 
 - DAC_LFSRUnmask_Bits8_0 : 소음 세기 조절
 - DAC_OutputBuffer_Enable : 출력버퍼 활성화.
 
+### DAC 클럭 설정
+PA4 포트에 아날로그 신호를 보내주기 때문에 GPIO 클럭이 활성화 되어있어야 한다. 그리고 디지털정보가 아날로그로 변환되어 출력포트로 전송한 후에 정보를 업데이트 해야하기 때문에 DAC 전용 클럭 설정이 필요하다. DAC 클럭설정은 GPIO 클럭과는 다르다. (APB_CLK1을 사용한다.) 자세한 내용은 매뉴얼 189페이지 타이밍 다이어그램에서 확인하자.
+
+``` java
+/**
+  * @brief  Configures the different system clocks.
+  * @param  None
+  * @retval None
+  */
+void RCC_Configuration(void)
+{   
+  /* Enable peripheral clocks ------------------------------------------------*/
+  /* GPIOA Periph clock enable */
+  RCC_APB2PeriphClockCmd(RCC_APB2Periph_GPIOA, ENABLE);
+  /* DAC Periph clock enable */
+  RCC_APB1PeriphClockCmd(RCC_APB1Periph_DAC, ENABLE);
+}
+```
+
 ### DAC 활성화
-DAC를 활성화 하고 DHR12(Data holding register)레지스터에 값을 초기화 한다. (매뉴얼 187페이지 블럭다이어그램)
+DAC를 활성화 하고, DHR12(Data holding register)레지스터에 값을 초기화 한다. (매뉴얼 187페이지 블럭다이어그램)
 ``` java
 /* Enable DAC Channel1: Once the DAC channel1 is enabled, PA.04 is 
    automatically connected to the DAC converter. */
@@ -71,7 +90,7 @@ DAC_SetChannel1Data(DAC_Align_12b_L, 0x7FF0);
 ```
 
 ### SWTRIGR 레지스터 활성화
-매 루프 때마다 DAC->SWTRIGR 레지스터를 활성화한다. SWTRIGR(Software Trigger)는 DAC_DORx레지스터가 업데이트 될 때마다 초기화 되기 때문에 매번 활성화 해야한다. SWTRIGR가 활성화 되지 않으면 DAC->DOR 레지스터 업데이트 되지 않아서 항상 같은 결과가 나온다.(매뉴얼 190 페이지), (매뉴얼 187페이지 블럭다이어그램)
+매 루프 때마다 DAC->SWTRIGR 레지스터를 활성화한다. SWTRIGR(Software Trigger)는 DAC_DORx레지스터가 업데이트 될 때마다 초기화 되기 때문에 매번 활성화 해야한다. SWTRIGR가 활성화 되지 않으면 DAC->DOR 레지스터가 업데이트 되지 않아서 항상 같은 결과가 나온다.(매뉴얼 190 페이지), (매뉴얼 187페이지 블럭다이어그램)
 ``` java
 while (1)
 {
@@ -79,3 +98,131 @@ while (1)
   DAC_SoftwareTriggerCmd(DAC_Channel_1, ENABLE);
 }
 ```
+
+### Noise Wave를 출력하는 예제
+PA4번 포트에 노이즈 웨이브를 출력하는 예제 코드다. 이 예제는 **STM32\stm32vldiscovery_package\Project\Examples\DAC** r폴더에 있다.
+
+```java
+#include "stm32f10x.h"
+
+DAC_InitTypeDef  DAC_InitStructure;
+
+void RCC_Configuration(void);
+void GPIO_Configuration(void);
+void Delay(__IO uint32_t nCount);
+
+
+int main(void)
+{
+  /*!< At this stage the microcontroller clock setting is already configured, 
+       this is done through SystemInit() function which is called from startup
+       file (startup_stm32f10x_xx.s) before to branch to application main.
+       To reconfigure the default setting of SystemInit() function, refer to
+       system_stm32f10x.c file
+     */     
+       
+  /* System Clocks Configuration */
+  RCC_Configuration();
+
+  /* Once the DAC channel is enabled, the corresponding GPIO pin is automatically 
+     connected to the DAC converter. In order to avoid parasitic consumption, 
+     the GPIO pin should be configured in analog */
+  GPIO_Configuration();
+
+  /* DAC channel1 Configuration */
+  DAC_InitStructure.DAC_Trigger = DAC_Trigger_Software;
+  DAC_InitStructure.DAC_WaveGeneration = DAC_WaveGeneration_Noise;
+  DAC_InitStructure.DAC_LFSRUnmask_TriangleAmplitude = DAC_LFSRUnmask_Bits9_0;
+  DAC_InitStructure.DAC_OutputBuffer = DAC_OutputBuffer_Enable;
+  DAC_Init(DAC_Channel_1, &DAC_InitStructure);
+
+  /* Enable DAC Channel1: Once the DAC channel1 is enabled, PA.04 is 
+     automatically connected to the DAC converter. */
+  DAC_Cmd(DAC_Channel_1, ENABLE);
+
+  /* Set DAC Channel1 DHR12L register */
+  DAC_SetChannel1Data(DAC_Align_12b_L, 0x7FF0);
+
+  while (1)
+  {
+    /* Start DAC Channel1 conversion by software */
+    DAC_SoftwareTriggerCmd(DAC_Channel_1, ENABLE);
+  }
+}
+
+/**
+  * @brief  Configures the different system clocks.
+  * @param  None
+  * @retval None
+  */
+void RCC_Configuration(void)
+{   
+  /* Enable peripheral clocks ------------------------------------------------*/
+  /* GPIOA Periph clock enable */
+  RCC_APB2PeriphClockCmd(RCC_APB2Periph_GPIOA, ENABLE);
+  /* DAC Periph clock enable */
+  RCC_APB1PeriphClockCmd(RCC_APB1Periph_DAC, ENABLE);
+}
+
+/**
+  * @brief  Configures the different GPIO ports.
+  * @param  None
+  * @retval None
+  */
+void GPIO_Configuration(void)
+{
+  GPIO_InitTypeDef GPIO_InitStructure;
+
+  /* Once the DAC channel is enabled, the corresponding GPIO pin is automatically 
+     connected to the DAC converter. In order to avoid parasitic consumption, 
+     the GPIO pin should be configured in analog */
+  GPIO_InitStructure.GPIO_Pin =  GPIO_Pin_4;
+  GPIO_InitStructure.GPIO_Mode = GPIO_Mode_AIN;
+  GPIO_Init(GPIOA, &GPIO_InitStructure);
+}
+
+
+/**
+  * @brief  Inserts a delay time.
+  * @param  nCount: specifies the delay time length.
+  * @retval None
+  */
+void Delay(__IO uint32_t nCount)
+{
+  for(; nCount != 0; nCount--);
+}
+
+#ifdef  USE_FULL_ASSERT
+
+/**
+  * @brief  Reports the name of the source file and the source line number
+  *         where the assert_param error has occurred.
+  * @param  file: pointer to the source file name
+  * @param  line: assert_param error line source number
+  * @retval None
+  */
+void assert_failed(uint8_t* file, uint32_t line)
+{ 
+  /* User can add his own implementation to report the file name and line number,
+     ex: printf("Wrong parameters value: file %s on line %d\r\n", file, line) */
+
+  /* Infinite loop */
+  while (1)
+  {
+  }
+}
+
+#endif
+
+/**
+  * @}
+  */ 
+
+/**
+  * @}
+  */ 
+
+/******************* (C) COPYRIGHT 2011 STMicroelectronics *****END OF FILE****/
+
+```
+
