@@ -19,6 +19,7 @@ http://en.wikipedia.org/wiki/STM32
  - Product Specifications
  - User Manual
  - Related Tools and Software
+ - http://www.signaltech.co.kr/base/img/arm/stm32f103.pdf
 
 - IAR System을 시작하기 전에 읽어야할 문서.
  - Developing your STM32VLDISCOVERY application
