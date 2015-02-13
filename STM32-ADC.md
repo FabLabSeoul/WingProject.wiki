@@ -20,7 +20,7 @@ GPIO_Init(GPIOA, &myGPIO); //set to A6
 ```
 
 ### ADC 전용 클럭 설정
-아날로그 입력용 클럭을 설정한다. STM32 는 전압을 디지탈값으로 변환해주는 과정이 필요하기 때문에 cpu clock 대로 정보를 읽게 되면 문제가 발생할 수 있다. 자세한 내용은 매뉴얼 162 페이지를 참조하자.
+아날로그 입력용 클럭을 설정한다. STM32 는 전압을 디지탈값으로 변환해주는 과정이 필요하기 때문에 cpu clock 대로 정보를 읽게 되면 문제가 발생할 수 있다. 자세한 내용은 매뉴얼 162 페이지 타이밍 다이어그램을 참조하자.
 ``` java
 RCC_ADCCLKConfig(RCC_PCLK2_Div6); //clock for ADC (max 14MHz, 72/6=12MHz)
 RCC_APB2PeriphClockCmd(RCC_APB2Periph_ADC1, ENABLE); //enable ADC clock
