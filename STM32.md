@@ -31,4 +31,5 @@ http://en.wikipedia.org/wiki/STM32
  - 라이브러리와 예제소스가 있다. 
 
 - STM32-discovery 프로그래밍
+ - [[STM32 Study]]
  - [[STM32-discovery 프로그래밍]]
