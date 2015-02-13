@@ -56,7 +56,10 @@ typedef struct
   uint16_t  RESERVED19;
 } TIM_TypeDef;
 ```
-타이머 레지스터에 관련된 내용은 매뉴얼 311페이지에 잘 나와 있다. STM32 라이브러리에서 제공하는 타이머 함수를 이용해 환경설정을 한다. 자세한 내용은 나도 잘 모르니 패스~
+타이머 레지스터에 관련된 내용은 매뉴얼 311페이지에 잘 나와 있다. 
+
+### 타이머 설정
+다음 코드는 STM32 라이브러리에서 제공하는 타이머 함수를 이용해 환경설정을 한다. 자세한 내용은 나도 잘 모르니 패스~
 
 ``` java
 /* TIM2 Configuration */
@@ -71,6 +74,7 @@ TIM_TimeBaseInit(TIM2, &TIM_TimeBaseStructure);
 TIM_SelectOutputTrigger(TIM2, TIM_TRGOSource_Update);	
 ```
 
+### DAC 설정
 DAC 를 초기화 한다. 두 개의 채널을 사용할 것이기 때문에 두 번의 DAC_Init() 함수가 호출된다. 두 채널의 다른점은 DAC_TriangleAmplitude_x 밖에 없다. 두 번째 채널이 좀더 약한 신호를 출력한다. 원본 예제코드는 OutputBuffer를 비활성상태로 초기화 했다. 오실로스코프로 파형을 보기 위해서인데, 나는 그런 비싼 장비가 없기 때문에 결과를 스피커로 출력했다. 출력단자에 저항이 있더라도 똑같은 전압을 출력하려면 OutputBuffer 를 활성화 해야한다. 그 부분이 바뀐 부분이다.
 
 ``` java
