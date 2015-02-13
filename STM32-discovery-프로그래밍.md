@@ -1,5 +1,6 @@
 ## STM32-discovery 프로그래밍
 **STM32 Value line discovery 보드용 설명입니다.**
+
 **이 글을 보기 전에 http://www.signaltech.co.kr/base/img/arm/stm32f103.pdf 문서를 보자.**
 
 STM32 Value line discovery 보드는 STM32F100xx 계열의 프로세서를 사용한다. 프로그래밍하기 전에 먼저 기본 레퍼런스 매뉴얼을 확인하자.
