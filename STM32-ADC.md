@@ -4,13 +4,14 @@
 
 ADC 예제 프로그램은 STM32\stm32vldiscovery_package\Project\Examples\ADC\ 폴더에 있다.
 
-임베디드 시스템에서 **아날로그 입력**이란 Voltage 값을 그대로 읽어온다는 의미이다. 대부분의 센서들은 전압의 세기로 정보를 보내기 때문에 센서처리 프로그래밍을 해야 할 경우 ADC 프로그래밍은 필수가 된다. 마찬가지로 임베디드 시스템에서 프로그래밍된 어떤 값을 아날로그 출력으로 보낼 때는 DAC 프로그래밍을 해야한다.
+임베디드 시스템에서 **아날로그 입력**이란 Voltage 값을 그대로 읽어온다는 의미이다. 대부분의 센서들은 전압의 세기로 정보를 보내기 때문에, 센서처리 프로그래밍을 해야 할 경우 ADC 프로그래밍은 필수가 된다. 마찬가지로 임베디드 시스템에서 프로그래밍된 어떤 값을 아날로그 출력으로 보낼 때는 DAC 프로그래밍을 해야한다.
 
 A/D처리를 하는 모듈은 STM32 Value line discovery보드에서 ADC1, ADC2 두개만 있는 걸로 보인다. (확실하지는 않다.) 만약 2개이상의 A/D 처리가 필요하다면, 프로그래밍 방식이 많이 달라질 것 같다.
 
-## ADC 포트에 환경설정을 하자.
+### ADC 프로그래밍 시작
 아날로그 입력을 받기위해 먼저, 포트에 환경설정을 하자. 입출력 환경설정에 관한 자세한 내용은 [[STM32 discovery 프로그래밍]]을 참조하자.
 
+### ADC 입력포트 설정
 PA6를 아날로그 입력 모드로 설정한다.
 ``` java
 myGPIO.GPIO_Pin = GPIO_Pin_6; //set to pin 6
@@ -18,13 +19,46 @@ myGPIO.GPIO_Mode = GPIO_Mode_AIN; //set as analog input
 GPIO_Init(GPIOA, &myGPIO); //set to A6
 ```
 
+### ADC 전용 타이머 설정
 아날로그 입력용 타이머를 설정한다. STM32 는 전압을 디지탈값으로 변환해주는 과정이 필요하기 때문에 cpu clock 대로 정보를 읽게 되면 문제가 발생할 수 있다. 자세한 내용은 매뉴얼 162 페이지를 참조하자.
 ``` java
 RCC_ADCCLKConfig(RCC_PCLK2_Div6); //clock for ADC (max 14MHz, 72/6=12MHz)
 RCC_APB2PeriphClockCmd(RCC_APB2Periph_ADC1, ENABLE); //enable ADC clock
 ```
 
-ADC 환경설정을 한다. 자세한 내용은 매뉴얼 158페이지를 참조하자.
+### ADC 환경설정
+STM32은 ADC 환경설정을 위해 별도의 레지스터를 가지고 있다. 고정된 메모리 주소를 통해서도 접근할 수 있지만, 구조체를 이용하면 보다 쉽게 사용할 수 있다. STM32 라이브러리에 정의된 ADC 레지스터 구조체는 다음과 같다.
+
+``` java
+/** 
+  * @brief Analog to Digital Converter  
+  */
+typedef struct
+{
+  __IO uint32_t SR;
+  __IO uint32_t CR1;
+  __IO uint32_t CR2;
+  __IO uint32_t SMPR1;
+  __IO uint32_t SMPR2;
+  __IO uint32_t JOFR1;
+  __IO uint32_t JOFR2;
+  __IO uint32_t JOFR3;
+  __IO uint32_t JOFR4;
+  __IO uint32_t HTR;
+  __IO uint32_t LTR;
+  __IO uint32_t SQR1;
+  __IO uint32_t SQR2;
+  __IO uint32_t SQR3;
+  __IO uint32_t JSQR;
+  __IO uint32_t JDR1;
+  __IO uint32_t JDR2;
+  __IO uint32_t JDR3;
+  __IO uint32_t JDR4;
+  __IO uint32_t DR;
+} ADC_TypeDef;
+```
+
+ADC 환경설정은 ADC 레지스터에 값을 넣는 것을 의미한다. STM32 라이브러리 함수인 ADC_Init()함수를 통해 ADC를 초기화 한다. 자세한 내용은 매뉴얼 158페이지를 참조하자.
 ``` java
 myADC.ADC_Mode = ADC_Mode_Independent;
 myADC.ADC_ScanConvMode = DISABLE;
@@ -36,6 +70,7 @@ ADC_RegularChannelConfig(ADC1, ADC_Channel_6, 1, ADC_SampleTime_55Cycles5); //PA
 ADC_Init(ADC1, &myADC);
 ```
 
+### ADC 활성화
 ADC1 을 사용하겠다고 알리고, ADC 내부 회로를 초기화 하는 Calibration 과정을 실행한다.
 
 ``` java
