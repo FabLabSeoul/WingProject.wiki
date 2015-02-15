@@ -207,6 +207,10 @@ int main(void)
 }
 ```
 
+### 다음 예제
+- [[STM32 ADC Multi Channel Using DMA]]
+
+
 ------------------------
 #### 레퍼런스
 - https://sourcelion.wordpress.com/2014/09/14/stm32-discovery-get-started-tutorial/
