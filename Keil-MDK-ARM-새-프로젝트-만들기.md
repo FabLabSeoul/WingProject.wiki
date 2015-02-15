@@ -31,32 +31,43 @@ Project 뷰에 그룹은 다음과 같이 생성한다. 그룹 추가는 상위 
     - STM32vldiscovery
 
 ### 그룹에 파일 추가
-그룹에 파일을 추가할 때, 그룹을 더블클릭하거나, 그룹을 선택한후 마우스 오른쪽 버튼으로 메뉴를 띄운 후, Add Existing Files to Group 을 선택한다. 이 메뉴는 이미 만들어진 라이브러리를 추가할 때 쓰인다. 새로 파일을 추가할 경우에는 Add New Item to Group 을 선택하자.
+그룹에 파일을 추가할 때, 그룹을 더블클릭하거나, 그룹을 선택한후 마우스 오른쪽 버튼으로 메뉴를 띄운 후, Add Existing Files to Group 을 선택한다. 이 메뉴는 이미 만들어진 라이브러리를 추가할 때 쓰인다. 새로 파일을 추가할 경우에는 Add New Item to Group 을 선택하자. main.c 파일을 생성할 때 이용한다.
+
+일반적으로 header, c 파일 모두 추가하지만, 예제에서는 c파일만 추가하고 있어서, 여기서도 똑같이 따라한다. 
 
 라이브러리를 등록하기 때문에 **Add Existing Files ~~** 선택해 파일들을 추가하자. 각 그룹마다 추가할 파일은 다음과 같다.
 - MDK-ARM
-    - startup_stm32f10x_md_vl.s, 파일 경로: stm32vldiscovery_package\Libraries\CMSIS\CM3\DeviceSupport\ST\STM32F10x\startup\arm
+    - **startup_stm32f10x_md_vl.s**, 파일 경로: stm32vldiscovery_package\Libraries\CMSIS\CM3\DeviceSupport\ST\STM32F10x\startup\arm
 
 - StdPeriph_Driver
     - 그 때마다 추가할 파일이 다르다. 지금은 ADC 예제일 때 추가할 파일을 설명한다. 아래부터 나오는 파일은 다음 경로에 있다. stm32vldiscovery_package\Libraries\STM32F10x_StdPeriph_Driver\src
-    - misc.c
-    - stm32f10x_adc.c
-    - stm32f10x_dac.c
-    - stm32f10x_gpio.c
-    - stm32f10x_rcc.c
-    - stm32f10x_tim.c
-    - stm32f10x_wwdg.c
-    - stm32f10x_exti.c
+    - **misc.c**
+    - **stm32f10x_adc.c**
+    - **stm32f10x_dac.c**
+    - **stm32f10x_gpio.c**
+    - **stm32f10x_rcc.c**
+    - **stm32f10x_tim.c**
+    - **stm32f10x_wwdg.c**
+    - **stm32f10x_exti.c**
 
 - CMSIS
-    - core_cm3.c, 파일경로: stm32vldiscovery_package\Libraries\CMSIS\CM3\CoreSupport
-    - system_stm32f10x.c, 파일경로: stm32vldiscovery_package\Libraries\CMSIS\CM3\DeviceSupport\ST\STM32F10x
+    - **core_cm3.c**, 파일경로: stm32vldiscovery_package\Libraries\CMSIS\CM3\CoreSupport
+    - **system_stm32f10x.c**, 파일경로: stm32vldiscovery_package\Libraries\CMSIS\CM3\DeviceSupport\ST\STM32F10x
 
 - STM32vldiscovery
-    - STM32vldiscovery.c, 파일경로: stm32vldiscovery_package\Utilities
+    - **STM32vldiscovery.c**, 파일경로: stm32vldiscovery_package\Utilities
 
 - User
-    - main.c, 파일을 생성해야 한다. 파일명은 다르게해도 상관없지만, main() 함수는 항상 있어야 한다.
-    - stm32f10x_it.c, 시스템 예외처리를 위한 파일이다. 이미 만들어놓았기 때문에 다른 프로젝트에서 복사해와 추가하자. 파일경로는 main.c 와 같게하자. 복사할 때, stm32f10x_conf.h, stm32f10x_it.h 파일도 같이하자.
+    - **main.c**, 파일을 생성해야 한다. 파일명은 다르게해도 상관없지만, main() 함수는 항상 있어야 한다.
+    - **stm32f10x_it.c**, 시스템 예외처리를 위한 파일이다. 이미 만들어놓았기 때문에, 다른 프로젝트에서 복사해와 추가하자. 파일경로는 main.c 와 같게하자. 복사할 때, stm32f10x_conf.h, stm32f10x_it.h 파일도 같이하자.
+
+### 옵션 설정
+
+STM32 라이브러리를 사용하기위해 `#define`을 선언해야 하고, 라이브러리 경로를 설정해야 한다. 그리고 STM32 Value line discovery 보드는 USB로 ST-Link를 통해 실행파일을 다운로드 받고, 디버깅하고 있다. 이를 위한 옵션도 설정 해줘야 한다. 하나씩 따라가보자.
+
+- Project View 에서 최상위 그룹 선택 후 -> Alt + F7, 혹은 Menu -> Project -> Option for Target ~~ 선택
+- 옵션창 활성화 
+- Device tab -> 이미 설정되었으니 따로 해줄필요 없다. (STMicroelectronics -> STM32F100RB)
+- Target tab
 
 
