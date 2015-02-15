@@ -118,7 +118,7 @@ ADC_RegularChannelConfig(ADC1, ADC_Channel_12, 2, ADC_SampleTime_55Cycles5); //P
 ADC_DMACmd(ADC1, ENABLE);
 ```
 
-### ADC1 최기화 그리고, 변환 시작
+### ADC1 초기화 그리고, 변환 시작
 이 코드의 내용은 [[STM32 ADC]]에 있으니 참조하자.
 
 ``` java
@@ -152,7 +152,6 @@ ADC_InitTypeDef myADC;
 DMA_InitTypeDef DMA_InitStructure;
  __IO uint32_t ADC_DualConvertedValueTab[2];
  
-void Delay(__IO uint32_t nCount);
 
 //Configure other I/O pins
 void GPIO_config(void)
@@ -169,8 +168,7 @@ void GPIO_config(void)
  
 void adc_config()
 { 
-  // ADC1 setup
-  // PA1, PA2를 analog input 모드로 설정한다.  
+  // PC1, PC2를 analog input 모드로 설정한다.  
   myGPIO.GPIO_Pin = GPIO_Pin_1 | GPIO_Pin_2; //set to pin 1, 2
   myGPIO.GPIO_Mode = GPIO_Mode_AIN; //set as analog input
   GPIO_Init(GPIOC, &myGPIO); //set to C1, C2
@@ -250,11 +248,6 @@ int main(void)
           GPIO_WriteBit(GPIOC, GPIO_Pin_8, Bit_RESET);//turn LED off 0
         }
     }
-}
-
-void Delay(__IO uint32_t nCount)
-{
-  for(; nCount != 0; nCount--);
 }
 
 #ifdef  USE_FULL_ASSERT
