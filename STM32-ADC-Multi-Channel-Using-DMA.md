@@ -109,13 +109,25 @@ DMA_Cmd(DMA1_Channel1, ENABLE);
 ```
 
 ### ADC Channel 설정
-ADC1 에 채널을 연결한다. ADC_Channel_11 은 PC1 과 연결되고, ADC_Channel_12 는 PC2 와 연결된다.
-
+ADC1에 채널을 연결한다. ADC_Channel_11은 PC1과 연결되고, ADC_Channel_12는 PC2와 연결된다. 즉, 포트 PC1으로부터 받은 아날로그 정보는 Channel_11 을 통해 디지털로 변환되어 DMA를 통해, 최종적으로 ADC_DualConvertedValueTab[0] 위치에 저장된다. 마찬가지로 포트 PC2로부터 받은 아날로그 정보는 Channel_12를 통해 디지털로 변환되어 DMA를 통해, 최종적으로 ADC_DualConvertedValueTab[1] 위치에 저장된다.
 
 ``` java
 ADC_RegularChannelConfig(ADC1, ADC_Channel_11, 1, ADC_SampleTime_55Cycles5); //PA1 as Input
 ADC_RegularChannelConfig(ADC1, ADC_Channel_12, 2, ADC_SampleTime_55Cycles5); //PA2 as Input
 ADC_DMACmd(ADC1, ENABLE);
+```
+
+### ADC1 Calibration and 변환 시작
+
+``` java
+ADC_Cmd(ADC1, ENABLE);
+
+ADC_ResetCalibration(ADC1);
+while(ADC_GetResetCalibrationStatus(ADC1));
+ADC_StartCalibration(ADC1);
+while(ADC_GetCalibrationStatus(ADC1));
+
+ADC_SoftwareStartConvCmd(ADC1, ENABLE);
 ```
 
 
