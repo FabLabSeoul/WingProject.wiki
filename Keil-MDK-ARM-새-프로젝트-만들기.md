@@ -75,7 +75,7 @@ STM32 라이브러리를 사용하기위해 `#define`을 선언해야 하고, �
 - Target tab -> Code Generation -> Use MicroLIB 선택한다.
 - Output tab -> Select Folder for Objects 버튼 선택 -> Debug 폴더를 생성해서 선택하자. (컴파일 후 생성되는 중간 파일이 많기 때문에, 파일 구조가 복잡해진다. 중간파일은 Debug 폴더에 몰아 넣자. 이 파일은 지워도 상관없다.)
 - C/C++ tab
-    - Preprocessor Symbols -> `STM32F10X_MD_VL, USE_STDPERIPH_DRIVER` 추가
+    - Preprocessor Symbols -> Define -> `STM32F10X_MD_VL, USE_STDPERIPH_DRIVER` 추가
     - Include Paths -> `..\;..\..\..\..\Libraries\CMSIS\CM3\CoreSupport;..\..\..\..\Libraries\CMSIS\CM3\DeviceSupport\ST\STM32F10x;..\..\..\..\Libraries\STM32F10x_StdPeriph_Driver\inc;..\..\..\..\Utilities\` 추가 (상대 경로로 설정하고 있기 때문에  **STM32\stm32vldiscovery_package\Project\Examples** 경로에 프로젝트를 생성해야 문제없다.)
     - Language / Code Generation
         - Optimization -> Level 3 (-03) 선택
