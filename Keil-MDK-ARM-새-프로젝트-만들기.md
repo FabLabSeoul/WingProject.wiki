@@ -4,7 +4,7 @@ Keil MDK-ARM 에서 프로젝트를 만드는 법을 설명한다.
 
 **STM32 Value line discovery** 보드를 사용할 때의 설명이다. 간단한 프로그램이라면 프로젝트를 생성하는 것이 복잡하지 않는데, STM32 라이브러리를 이용하면 복잡해진다. 필요한 라이브러리를 포함시키고, 미리 정의된 define 을 선언해주어야 하고, 라이브러리 경로와 CPU설정, ST-Link 를 설정해줘야 하기 때문이다. 
 
-그래서 이 예제는 STM32 라이브러리가 있는 경우에만 진행할 수 있다. STM32 라이브러리는 깃허브에 올려놓은 상태니 따로 받지 않아도 되낟. STM32 라이브러리를 받는 링크는 [[STM32]]에 설명해 놓았다.
+그래서 이 예제는 STM32 라이브러리가 있는 경우에만 진행할 수 있다. STM32 라이브러리는 깃허브에 올려놓은 상태니 따로 받지 않아도 된다. STM32 라이브러리를 받는 링크는 [[STM32]]에 설명해 놓았다.
 
 ### 프로젝트를 생성하자.
 - Menu -> Project -> New uVision Project 선택
@@ -72,7 +72,7 @@ STM32 라이브러리를 사용하기위해 `#define`을 선언해야 하고, �
 - Output tab -> Select Folder for Objects 버튼 선택 -> Debug 폴더를 생성해서 선택하자. (컴파일 후 생성되는 중간 파일이 많기 때문에, 파일 구조가 복잡해진다. 중간파일은 Debug 폴더에 몰아 넣자. 이 파일은 지워도 상관없다.)
 - C/C++ tab
     - Preprocessor Symbols -> `STM32F10X_MD_VL, USE_STDPERIPH_DRIVER` 추가
-    - Include Paths -> `..\;..\..\..\..\Libraries\CMSIS\CM3\CoreSupport;..\..\..\..\Libraries\CMSIS\CM3\DeviceSupport\ST\STM32F10x;..\..\..\..\Libraries\STM32F10x_StdPeriph_Driver\inc;..\..\..\..\Utilities\` 추가
+    - Include Paths -> `..\;..\..\..\..\Libraries\CMSIS\CM3\CoreSupport;..\..\..\..\Libraries\CMSIS\CM3\DeviceSupport\ST\STM32F10x;..\..\..\..\Libraries\STM32F10x_StdPeriph_Driver\inc;..\..\..\..\Utilities\` 추가 (상대 경로로 설정하고 있기 때문에  **STM32\stm32vldiscovery_package\Project\Examples** 경로에 프로젝트를 생성해야 문제없다.)
     - Language / Code Generation
         - Optimization -> Level 3 (-03) 선택
         - One ELF Section per Function 선택
@@ -88,5 +88,7 @@ STM32 라이브러리를 사용하기위해 `#define`을 선언해야 하고, �
     - ST-Link Debugger 를 선택한다.
 
 ### 옵션 설정 끝
-이로써 모든 옵션설정이 끝났다. 지금까지 모든 설정이 문제없이 되었다면, F7을 눌러 컴파일 해보자. 컴파일이 안되면 다시한번 살펴보자. 컴파일이 안될 경우 C/C++ tab 항목 설정이 제대로 안되었을 가능성이 높다. 컴파일이 잘되면 Load 버튼을 눌러 보드에 실행파일이 잘 전달되는지 확인해보자. 에러가 발생하면 Debug tab, Utilities tab 설정이 잘 못되었을 가능성이 높다. Device 설정이 잘 못되었을 수 도있다. Device 설정을 바꾸면 Debug, Utilities 설정을 다시해줘야 한다.
+이로써 모든 옵션설정이 끝났다. 지금까지 모든 설정이 문제없다면, F7을 눌러 컴파일 해보자. 컴파일이 안되면 다시한번 살펴보자. 컴파일이 안될 경우 C/C++ 탭 항목 설정이 제대로 안되었을 가능성이 높다. 컴파일이 잘되면 Load 버튼을 눌러 보드에 실행파일이 잘 전달되는지 확인해보자. 에러가 발생하면 Debug 탭, Utilities 탭 설정이 잘 못되었을 가능성이 높다. Device 설정이 잘 못되었을 수 도있다. Device 설정을 바꾸면 Debug, Utilities 설정을 다시해줘야 한다.
+
+C/C++ 탭에서 확인 했듯이 라이브러리 경로를 지정할 때 상대경로로 지정하고 있다. 예를들어 `../../` 이렇게, 그렇기 때문에 프로젝트 생성시에는 STM32\stm32vldiscovery_package\Project\Examples 경로에 해줘야 한다. 다른 경로에 프로젝트를 생성한다면 C/C++ 탭의 Incude Paths 를 직접 수정해야한다. 그리 어렵지 않으니 한번 시도해보자.
 
