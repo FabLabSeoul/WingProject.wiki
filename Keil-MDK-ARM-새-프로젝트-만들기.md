@@ -15,5 +15,48 @@ Keil MDK-ARM 에서 프로젝트를 만드는 법을 설명한다.
 - STM32 Value line discovery 보드는 STMicroelectronics 사의 STM32F100RB 를 선택한다.
 - 디바이스를 선택하면 startup_stm32f10x_md_vl.s 파일을 생성할 것인지 묻는다. 이 파일은 STM32에서 제공하는 라이브러리에 포함되어 있기 때문에 추가하지 않는다.
 
+### 프로젝트 생성 후, 그룹 이름 변경
+- Project 뷰 화면에 Target1, Source Group1 그룹이 만들어진 것을 확인 할 수 있다.
+- Target1은 프로젝트 이름으로 바꾼다.
+- Source Group1은 MDK-ARM에서만 실행되는 시작 프로그램을 등록한다. 그래서 이름을 MDK-ARM으로 수정한다.
+
+### 그룹 생성
+Project 뷰에 그룹은 다음과 같이 생성한다. 그룹 추가는 상위 그룹에서 마우스 오른쪽 버튼으로 메뉴를 띄운 후, Add Group 을 선택한다.
+
+- Project Name
+    - MDK-ARM
+    - StdPeriph_Driver
+    - CMSIS
+    - User
+    - STM32vldiscovery
+
+### 그룹에 파일 추가
+그룹에 파일을 추가할 때, 그룹을 더블클릭하거나, 그룹을 선택한후 마우스 오른쪽 버튼으로 메뉴를 띄운 후, Add Existing Files to Group 을 선택한다. 이 메뉴는 이미 만들어진 라이브러리를 추가할 때 쓰인다. 새로 파일을 추가할 경우에는 Add New Item to Group 을 선택하자.
+
+라이브러리를 등록하기 때문에 **Add Existing Files ~~** 선택해 파일들을 추가하자. 각 그룹마다 추가할 파일은 다음과 같다.
+- MDK-ARM
+    - startup_stm32f10x_md_vl.s, 파일 경로: stm32vldiscovery_package\Libraries\CMSIS\CM3\DeviceSupport\ST\STM32F10x\startup\arm
+
+- StdPeriph_Driver
+    - 그 때마다 추가할 파일이 다르다. 지금은 ADC 예제일 때 추가할 파일을 설명한다. 아래부터 나오는 파일은 다음 경로에 있다. stm32vldiscovery_package\Libraries\STM32F10x_StdPeriph_Driver\src
+    - misc.c
+    - stm32f10x_adc.c
+    - stm32f10x_dac.c
+    - stm32f10x_gpio.c
+    - stm32f10x_rcc.c
+    - stm32f10x_tim.c
+    - stm32f10x_wwdg.c
+    - stm32f10x_exti.c
+
+- CMSIS
+    - core_cm3.c, 파일경로: stm32vldiscovery_package\Libraries\CMSIS\CM3\CoreSupport
+    - system_stm32f10x.c, 파일경로: stm32vldiscovery_package\Libraries\CMSIS\CM3\DeviceSupport\ST\STM32F10x
+
+- STM32vldiscovery
+    - STM32vldiscovery.c, 파일경로: stm32vldiscovery_package\Utilities
+
+- User
+    - main.c, 파일을 생성해야 한다. 파일명은 다르게해도 상관없지만, main() 함수는 항상 있어야 한다.
+    - stm32f10x_it.c, 시스템 예외처리를 위한 파일이다. 이미 만들어놓았기 때문에 다른 프로젝트에서 복사해와 추가하자. 파일경로는 main.c 와 같게하자. 복사할 때, stm32f10x_conf.h, stm32f10x_it.h 파일도 같이하자.
 
 
