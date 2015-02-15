@@ -68,6 +68,22 @@ STM32 라이브러리를 사용하기위해 `#define`을 선언해야 하고, �
 - Project View 에서 최상위 그룹 선택 후 -> Alt + F7, 혹은 Menu -> Project -> Option for Target ~~ 선택
 - 옵션창 활성화 
 - Device tab -> 이미 설정되었으니 따로 해줄필요 없다. (STMicroelectronics -> STM32F100RB)
-- Target tab
+- Target tab -> Code Generation -> Use MicroLIB 선택한다.
+- Output tab -> Select Folder for Objects 버튼 선택 -> Debug 폴더를 생성해서 선택하자. (컴파일 후 생성되는 중간 파일이 많기 때문에, 파일 구조가 복잡해진다. 중간파일은 Debug 폴더에 몰아 넣자. 이 파일은 지워도 상관없다.)
+- C/C++ tab
+    - Preprocessor Symbols -> `STM32F10X_MD_VL, USE_STDPERIPH_DRIVER` 추가
+    - Include Paths -> `..\;..\..\..\..\Libraries\CMSIS\CM3\CoreSupport;..\..\..\..\Libraries\CMSIS\CM3\DeviceSupport\ST\STM32F10x;..\..\..\..\Libraries\STM32F10x_StdPeriph_Driver\inc;..\..\..\..\Utilities\` 추가
+    - Language / Code Generation
+        - Optimization -> Level 3 (-03) 선택
+        - One ELF Section per Function 선택
+        - Plain Char is Signed 선택
 
+- Debug tab
+    - 오른쪽 Use 라디오 버튼을 선택한다.
+    - ST-Link Debugger 를 선택한다.
+    - ST-Link Debugger 항목 옆에 Settings를 선택한다.
+        - Settings -> Debug tab -> Port -> SW 을 선택한다.
+- Utilities tab
+    - Use Debug Driver 을 해제한다.
+    - ST-Link Debugger 를 선택한다.
 
