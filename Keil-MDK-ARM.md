@@ -24,7 +24,7 @@ MDK-ARM Professional Version: 4.73 을 사용한다. 파일은 https://www.keil.
 - Load 아이콘을 눌러 실행파일을 플래쉬 메모리에 저장시킬 경우, 보드에 reset 버튼을 눌러야 프로그램이 시작된다.
 
 #### MDK-ARM 새 프로젝트 만들기
-- [[MDK-ARM 새 프로젝트 만들기]]
+- [[Keil MDK-ARM 새 프로젝트 만들기]]
 
 
 
