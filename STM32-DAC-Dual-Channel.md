@@ -4,7 +4,7 @@
 
 **여기서 설명하는 예제코드는 http://elk.informatik.fh-augsburg.de/pub/stm32lab/libs/STM32F10x_StdPeriph_Lib_V3.5.0/Project/STM32F10x_StdPeriph_Examples/DAC/TwoChannels_TriangleWave/ 사이트에 있다.**
 
-[[STM32 DAC]] 예제에서는 하나의 채널로 아날로그 출력을 했다. 이 예제에서는 두 개의 채널로 아날로그 출력을 보낸다. 그리고 타이머를 통해 클럭을 조절한다. [[STM32 DAC]]에서는 Software Trigger를 통해 동기화 시켰다. 
+[[STM32 DAC]] 예제에서는 하나의 채널로 아날로그 출력을 했다. 이 예제에서는 두 개의 채널로 아날로그 출력을 보낸다. 그리고 타이머를 통해 클럭을 조절한다. [[STM32 DAC]]에서는 Software Trigger를 통해 동기화 시켰다. DAC 두개의 출력은 PA4,5 포트로 나온다. STM32 기본 설정이다. 
 
 먼저 타이머를 설정하자. STM32는 PWM을 위한 TIM1과 일반 용도의 TIM2,3,4 가 있다. 자세한 내용은 stm32f103응용.pdf를 참조하자. 여기서는 TIM2를 이용해 DAC를 동기화 시킨다. 
 
