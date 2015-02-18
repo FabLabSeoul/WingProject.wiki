@@ -5,6 +5,9 @@
  - http://www.signaltech.co.kr/base/company/company1.php?topmenu=1
  - http://www.signaltech.co.kr/base/img/arm/stm32f103.pdf
 
+- Discovering the STM32 Microcontroller 문서
+    - http://www.cs.indiana.edu/~geobrown/book.pdf
+
 - 임베디드 시스템을 쉽게 정리한 사이트
  - http://recipes.egloos.com/
 
