@@ -6,6 +6,7 @@
  - http://www.signaltech.co.kr/base/img/arm/stm32f103.pdf
 
 - Discovering the STM32 Microcontroller 문서
+    - 잘 정리된 문서다.
     - http://www.cs.indiana.edu/~geobrown/book.pdf
 
 - 임베디드 시스템을 쉽게 정리한 사이트
