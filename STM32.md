@@ -1,6 +1,6 @@
 ## STM32
 
-STM32는 STMicroelectronics사가 개발한 32비트 마이크로 프로세서다. 내부에 플래쉬와 램이 포함되어 있기 때문에, 프로그램을 저장해서 독립적으로 실행 가능하다. 이를 흔히 MCU라고 한다. CPU, MCU, MPU차이점은 http://www.hackerschool.org/Sub_Html/HS_University/HardwareHacking/06.html 문서를 참조하자. 
+STM32는 STMicroelectronics사가 개발한 32비트 마이크로 프로세서다. 내부에 플래쉬와 램이 포함되어 있기 때문에, 프로그램을 저장해서 독립적으로 실행 가능하다. 이를 흔히 MCU(Micro Controller Unit)라고 한다. CPU, MCU, MPU차이점은 http://www.hackerschool.org/Sub_Html/HS_University/HardwareHacking/06.html 문서를 참조하자. 
 
 STM32 위키페디아 내용은  http://en.wikipedia.org/wiki/STM32 에서 확인할 수 있다.
 
