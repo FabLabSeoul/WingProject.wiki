@@ -106,7 +106,7 @@ uint16_t ADC_GetConversionValue(ADC_TypeDef* ADCx)
 }
 ```
 
-ADC_DR 레지스터에 저장된 정보는 Voltage 값이 아니므로, 변환해줘야 한다.
+ADC_DR 레지스터에 저장된 정보는 Voltage 값이 아니므로, 변환해줘야 한다. STM32F100x 프로세스는 전압 정보를 최대 12bit 정보로 표현할 수 있다. 0V -> 0x000, 3.3V -> 0xFFF 로 표현된다. 최대값이 십진수로 4095이기 때문에, 실제 전압으로 바꿔주는 코드는 다음과 같다.
 
 ``` java
 double x = getPot()*3.3/4095; //get analog value and convert to volts, 12bit ADC
