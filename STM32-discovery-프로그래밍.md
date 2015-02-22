@@ -65,7 +65,7 @@ GPIOx 핀에 입력을 받거나 출력을 주기 위해서는 환경설정을 �
 그렇다고해서 매번 이렇게 메모리 주소로 프로그래밍하게 되면 힘드니까 ST.com에서 제공하는 Stm32-discovery 라이브러리를 사용하자. (http://www.st.com/web/en/catalog/tools/PF257914 에서 STSW-STM32078 을 다운받자.)
 
 가장 간단한 예제인 GPIOToggle 샘플을 실행 시켜보면, 
-(stm32vldiscovery_package\Project\Examples\GPIOToggle\EWARMv5\GPIOToggle.eww 파일을 IAR System 프로그램으로 열어보자.)
+(stm32vldiscovery_package\Project\Examples\GPIOToggle\MDK-ARM\GPIOToggle.uvproj 파일을 Keil MDK-ARM 프로그램으로 열어보자.)
 
 `#define` 으로 선언된 이름으로 GPIOA, GPIOB, GPIOC, GPIOD 등이 눈에 띌 것이다. 메모리주소로 접근하는 것을 편하게 해주는 변수들이다.(사실 변수라고 하기에도 애매하고, 상수라고 하기도 애매하다) GPIOA 포트의 CRL 레지스터를 접근하기 위해서는 GPIOA->CRL 이라고 코딩하면 된다.
 
