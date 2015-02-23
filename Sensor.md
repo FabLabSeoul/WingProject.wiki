@@ -15,6 +15,7 @@
 ## Sensor Test
 - Gyro Sensor
     - [[Gyro IDG-650]]
+    - [[Gyro+Accel MPU-6050]]
 
 
 
