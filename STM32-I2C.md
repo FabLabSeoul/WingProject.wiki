@@ -7,6 +7,11 @@ I2C(inter integrated circuit)는 선 두가닥만 연결하면 정보를 주고�
 
 하나의 마스터에 두 개이상의 슬래이브가 붙을 수 있기 때문에, 누가 정보를 보내는지에 대한 정보(Address)를 송신해야 한다. 또한 통신의 신뢰성을 높이기위해 HandShake 방식의 프로토콜을 사용하고 있다. 다시말해, 정보를 송신하고 난 후, ACK이벤트를 받아야, 다음 정보를 송신할 수 있다. 접속을 시작하고, 접속을 끊는 것도 마찬가지다.
 
+글을 계속 읽어나가기 전에 먼저 다음 문서들을 읽어보자.
+- stm32f103응용.pdf, i2c
+- http://lemonkenya.egloos.com/3442831
+
+
 ### I2C 기본 예제
 앞으로 설명할 예제는 **STM32\stm32vldiscovery_package\Project\Examples\I2C** 폴더에 있다.
 
