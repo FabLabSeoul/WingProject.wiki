@@ -1,4 +1,4 @@
-I2C 연결. **( !!잊지말자 Pull-Up 저항을 꼭 달아줘야 한다. )**
+I2C 연결. **( !!잊지말자. Pull-Up 저항을 꼭 달아줘야 한다. )**
 
 ![](http://upload.wikimedia.org/wikipedia/commons/3/3e/I2C.svg)
 
