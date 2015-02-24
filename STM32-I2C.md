@@ -10,11 +10,11 @@ I2C(inter integrated circuit)는 선 두가닥만 연결하면 정보를 주고�
 ### I2C 기본 예제
 앞으로 설명할 예제는 **STM32\stm32vldiscovery_package\Project\Examples\I2C** 폴더에 있다.
 
-I2C 포트 두 개를 사용하여 서로 통신하는 예제를 보여준다.
-- PB6 : I2C1_SCL
-- PB7 : I2C1_SDA
-- PB10 : I2C2_SCL
-- PB11 : I2C2_SDA
+I2C 포트 두 개를 사용하여 서로 통신하는 예제를 보여준다. I2C1은 마스터가 되고, I2C2는 슬래이브가 된다. (I2C를 쉽게 설명하기 위한 예제이지, 같은 MCU에서 I2C 통신하는 경우는 있을 수 없다.)
+- PB6 : I2C1_SCL (마스터)
+- PB7 : I2C1_SDA (마스터)
+- PB10 : I2C2_SCL (슬래이브)
+- PB11 : I2C2_SDA (슬래이브)
 
 각 포트는 다음과 연결한다.
 - PB6 - PB10
@@ -24,7 +24,7 @@ I2C 포트 두 개를 사용하여 서로 통신하는 예제를 보여준다.
 
 
 ### 클럭 초기화
-I2C도 클럭을 설정해줘야 한다. PB6,7,10,100 포트를 사용하기 때문에, GPIOB 포트 클럭도 설정한다.
+I2C도 클럭을 설정해줘야 한다. PB6,7,10,10 포트를 사용하기 때문에, GPIOB 포트 클럭도 설정한다.
 
 ``` java
 void RCC_Configuration(void)
@@ -38,7 +38,13 @@ void RCC_Configuration(void)
 ```
 
 ### GPIO 설정
-I2C를 사용할 포트 PB6,7,10,11 을 설정한다.
+I2C를 사용할 포트 PB6,7,10,11 을 설정한다. I2C 포트는 정해져 있다. 테이블은 다음과 같다.
+
+![](https://raw.githubusercontent.com/FabLabSeoul/WingProject/f1048dcb115dceeb8c4432fe87794e7a222e514e/Picture/STM32/stm32%20i2c%20pin.png)
+
+(Stm32f103응용.pdf, page 220)
+
+I2C1-PB6,7, I2C2-PB10,11 포트를 alternate-function 모드로 설정한다.
 
 ``` java
 void GPIO_Configuration(void)
@@ -56,12 +62,6 @@ void GPIO_Configuration(void)
   GPIO_Init(GPIOB, &GPIO_InitStructure);
 }
 ```
-
-
-Stm32는 I2C 포트가 두 개있다. PB6,7(8,9), PB10,11이다. PB6,7과 8,9는 동시에 쓸 수 없다. 자세한 포트 사용법은 매뉴얼을 확인하자.
-![](https://raw.githubusercontent.com/FabLabSeoul/WingProject/f1048dcb115dceeb8c4432fe87794e7a222e514e/Picture/STM32/stm32%20i2c%20pin.png)
-
-(Stm32f103응용.pdf, page 220)
 
 
 
