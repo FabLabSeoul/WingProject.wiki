@@ -364,3 +364,6 @@ void assert_failed(uint8_t* file, uint32_t line)
 - https://harinadha.wordpress.com/2012/07/24/i2c_problem-mpu6050/
 - 예제 **STM32\STM32F10x_StdPeriph_Lib_V3.3.0\Project\STM32F10x_StdPeriph_Examples\I2C\DualAddress**
 - 예제 **STM32\STM32F10x_StdPeriph_Lib_V3.3.0\Project\STM32F10x_StdPeriph_Examples\I2C\10bitAddress**
+- stm32f103응용.pdf, i2c
+- http://lemonkenya.egloos.com/3442831
+- stm32_i2c.pdf
