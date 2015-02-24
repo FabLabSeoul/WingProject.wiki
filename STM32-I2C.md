@@ -129,7 +129,7 @@ I2C1 에서 Start를 시작하고, I2C2로부터 응답이 올 때까지 대기�
 ```
 
 ### I2C 데이타 송수신
-I2C1에서 데이타를 보내고, I2C2는 데이타를 받는다. 7bit address master transmitter인 I2C1은 I2C1_Buffer1_Tx[] 배열에 저장된 정보를 하나씩 송신한다. 7bit address slave receiver는 마스터로부터 넘어온 정보를 하나씩 받아서 I2C2_Buffer1_Rx[] 배열에 저장한다. 이 과정은 위에 있는 시퀀스 다이어그램을 그대로 따른다.
+I2C1에서 데이타를 보내고, I2C2는 데이타를 받는다. 7bit address master transmitter인 I2C1은 I2C1_Buffer1_Tx[] 배열에 저장된 정보를 하나씩 송신한다. 7bit address slave receiver인 I2C2는 마스터로부터 넘어온 정보를 하나씩 받아서 I2C2_Buffer1_Rx[] 배열에 저장한다. 이 과정은 위에 있는 시퀀스 다이어그램을 그대로 따른다.
 
 ```java
 uint8_t I2C1_Buffer1_Tx[BufferSize] = {1,2,3,4};
