@@ -161,9 +161,11 @@ uint8_t Tx_Idx = 0, Rx_Idx = 0;
 ```
 
 ### 예제 코드 전체
-이 예제는 STM32\stm32vldiscovery_package\Project\Examples\I2C 폴더에 있다.
+이 예제는 **STM32\stm32vldiscovery_package\Project\Examples\I2C** 폴더에 있다.
 
-I2C 포트 두 개를 사용하여 서로 통신하는 예제를 보여준다. I2C1은 마스터가 되고, I2C2는 슬래이브가 된다. 포트 PB6,7은 마스터가 되고, 포트 PB10,11은 슬래이브가 된다. 각각의 SCL, SDA포트를 연결해서 테스트 해보자.
+I2C 포트 두 개를 사용하여 서로 통신하는 예제를 보여준다. 포트 PB6,7(I2C1)은 마스터가 되고, 포트 PB10,11(I2C2)은 슬래이브가 된다. 각각의 SCL, SDA포트를 연결해서 테스트 해보자. 그리고 **SCL, SDA 포트에 풀업 저항을 달아야 제대로 동작한다.**
+
+회로구성은 https://harinadha.wordpress.com/2012/07/24/i2c_problem-mpu6050/ 를 참조하자.
 
 (I2C를 쉽게 설명하기 위한 예제이지, 같은 MCU에서 I2C 통신하는 경우는 있을 수 없다.)
 
@@ -354,5 +356,6 @@ void assert_failed(uint8_t* file, uint32_t line)
 ### 레퍼런스
 - http://cafe.daum.net/_c21_/bbs_search_read?grpid=1CJLD&fldid=NRrD&datanum=1
 - http://nexp.tistory.com/866
+- https://harinadha.wordpress.com/2012/07/24/i2c_problem-mpu6050/
 - 예제 **STM32\STM32F10x_StdPeriph_Lib_V3.3.0\Project\STM32F10x_StdPeriph_Examples\I2C\DualAddress**
 - 예제 **STM32\STM32F10x_StdPeriph_Lib_V3.3.0\Project\STM32F10x_StdPeriph_Examples\I2C\10bitAddress**
