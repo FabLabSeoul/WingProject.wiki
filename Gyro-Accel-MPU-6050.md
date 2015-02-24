@@ -8,3 +8,6 @@ MPU-6050
 - 센서 소개: http://www.invensense.com/mems/gyro/mpu6050.html
 - Spec: http://www.invensense.com/mems/gyro/documents/PS-MPU-6000A-00v3.4.pdf
 
+아두이노에서 MPU-6050 사용하는 법.
+- GY-521를 이용해서 MPU-6050을 사용하는 법
+    - http://m.kocoafab.cc/tutorial/view/239
