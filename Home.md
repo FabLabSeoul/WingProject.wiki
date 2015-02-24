@@ -1,7 +1,7 @@
 ![](http://jjuiddong.co.kr/wiki/images/7/74/%EB%82%A0%EA%B0%9C_%EB%A7%88%ED%81%AC.jpg)
 **Project. 날개**
 
-**뭔가 날아다닐 수 있는 이상한 것을 만들고 싶어하는, 그리고 이것을 남다른 방법으로 날려보고자 하는 사람들의 모임**
+**뭔가 날아다닐 수 있는 이상한 것을 만들고 싶어하는, 그리고 이것을 남다른 방법으로 날려보고자 하는 사람들의 모임 2014.09**
 
 Welcome to the WingProject wiki!
 
