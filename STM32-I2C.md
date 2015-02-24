@@ -7,6 +7,69 @@ I2C(inter integrated circuit)는 선 두가닥만 연결하면 정보를 주고�
 
 하나의 마스터에 두 개이상의 슬래이브가 붙을 수 있기 때문에, 누가 정보를 보내는지에 대한 정보(Address)를 송신해야 한다. 또한 통신의 신뢰성을 높이기위해 HandShake 방식의 프로토콜을 사용하고 있다. 다시말해, 정보를 송신하고 난 후, ACK이벤트를 받아야, 다음 정보를 송신할 수 있다. 접속을 시작하고, 접속을 끊는 것도 마찬가지다.
 
+### I2C 기본 예제
+앞으로 설명할 예제는 **STM32\stm32vldiscovery_package\Project\Examples\I2C** 폴더에 있다.
+
+I2C 포트 두 개를 사용하여 서로 통신하는 예제를 보여준다.
+- PB6 : I2C1_SCL
+- PB7 : I2C1_SDA
+- PB10 : I2C2_SCL
+- PB11 : I2C2_SDA
+
+각 포트는 다음과 연결한다.
+- PB6 - PB10
+- PB7 - PB11
+
+즉, SCL은 SCL끼리, SDA는 SDA끼리 연결한다. I2C1 에서 I2C2로 데이타를 전송해서, 올바로 전송되었는지 검사하는 예제다.
+
+
+### 클럭 초기화
+I2C도 클럭을 설정해줘야 한다. PB6,7,10,100 포트를 사용하기 때문에, GPIOB 포트 클럭도 설정한다.
+
+``` java
+void RCC_Configuration(void)
+{
+  /* Enable peripheral clocks ------------------------------------------------*/
+  /* GPIOB Periph clock enable */
+  RCC_APB2PeriphClockCmd(RCC_APB2Periph_GPIOB, ENABLE);
+  /* I2C1 and I2C2 Periph clock enable */
+  RCC_APB1PeriphClockCmd(RCC_APB1Periph_I2C1 | RCC_APB1Periph_I2C2, ENABLE);
+}
+```
+
+### GPIO 설정
+I2C를 사용할 포트 PB6,7,10,11 을 설정한다.
+
+``` java
+void GPIO_Configuration(void)
+{
+  GPIO_InitTypeDef GPIO_InitStructure;
+
+  /* Configure I2C1 pins: SCL and SDA ----------------------------------------*/
+  GPIO_InitStructure.GPIO_Pin =  GPIO_Pin_6 | GPIO_Pin_7;
+  GPIO_InitStructure.GPIO_Speed = GPIO_Speed_50MHz;
+  GPIO_InitStructure.GPIO_Mode = GPIO_Mode_AF_OD;
+  GPIO_Init(GPIOB, &GPIO_InitStructure);
+
+  /* Configure I2C2 pins: SCL and SDA ----------------------------------------*/
+  GPIO_InitStructure.GPIO_Pin = GPIO_Pin_10 | GPIO_Pin_11;
+  GPIO_Init(GPIOB, &GPIO_InitStructure);
+}
+```
+
+
+Stm32는 I2C 포트가 두 개있다. PB6,7(8,9), PB10,11이다. PB6,7과 8,9는 동시에 쓸 수 없다. 자세한 포트 사용법은 매뉴얼을 확인하자.
+![](https://raw.githubusercontent.com/FabLabSeoul/WingProject/f1048dcb115dceeb8c4432fe87794e7a222e514e/Picture/STM32/stm32%20i2c%20pin.png)
+
+(Stm32f103응용.pdf, page 220)
+
+
+
+
+
+ 
+
+
 
 
 
@@ -15,4 +78,3 @@ I2C(inter integrated circuit)는 선 두가닥만 연결하면 정보를 주고�
 - http://nexp.tistory.com/866
 - 예제 **STM32\STM32F10x_StdPeriph_Lib_V3.3.0\Project\STM32F10x_StdPeriph_Examples\I2C\DualAddress**
 - 예제 **STM32\STM32F10x_StdPeriph_Lib_V3.3.0\Project\STM32F10x_StdPeriph_Examples\I2C\10bitAddress**
-
