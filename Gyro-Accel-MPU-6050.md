@@ -70,6 +70,7 @@ void MPU6050_I2C_Init()
 ```
 
 ### I2C를 통한 MPU-6050 초기화
+MPU-6050과 I2C통신을해서 옵션을 설정한다. 자세한 내용은 MPU-6050 매뉴얼에서 확인하자.
 
 ```java
 /** Power on and prepare for general usage.
@@ -87,6 +88,28 @@ void MPU6050_Initialize()
     MPU6050_SetSleepModeStatus(DISABLE);
 }
 ```
+
+### MPU-6050과 정상적으로 연결되었는지를 확인하고, 센서 정보를 가져온다.
+센서 정보는 MPU6050_TestConnection() 함수로 가져온다. 6개의 정수값은 순서대로 가속도 x,y,z 자이로센서 x,y,z 값을 가져온다.
+
+
+```java
+int16_t  AccelGyro[6]={0};
+
+if (MPU6050_TestConnection() != 0)
+{
+ // connection success
+}
+else
+{
+	 // connection failed
+	return 0;
+}
+ 	
+MPU6050_GetRawAccelGyro(AccelGyro);
+```
+
+
 
 ---------------------------------------
 ### 레퍼런스
