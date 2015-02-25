@@ -117,6 +117,9 @@ else
 MPU6050_GetRawAccelGyro(AccelGyro);
 ```
 
+### MPU-6050 센서정보를 Roll,Pitch,Yaw 각으로 변환
+계속~
+
 
 
 ---------------------------------------
