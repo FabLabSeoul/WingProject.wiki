@@ -18,6 +18,55 @@ MPU-6050과 I2C 통신으로 가속도 x,y,z, 자이로 x,y,z 값을 가져와�
 
 MPU-6050으로부터 받은 정보를 실제로 쓰일 Roll, Pitch,  Yaw 각으로 바꾸는 계산은 http://m.kocoafab.cc/tutorial/view/239 을 이용했다. 
 
+### MPU-6050과 I2C 통신 시작
+MPU-6050과 I2C 통신을 하는 코드는 [[STM32 I2C]]와 크게 다르지 않다. PB10,11 포트를 MPU-6050과 통신을 위해 쓰고, I2C 주소를 0x68로 설정한다. 이 것은 MPU-6050이 I2C 통신으로 목적지 0x68에 센서정보를 계속 보낸다는 의미다. 
+
+```java
+#define MPU6050_I2C                  I2C2
+#define MPU6050_I2C_RCC_Periph       RCC_APB1Periph_I2C2
+#define MPU6050_I2C_Port             GPIOB
+#define MPU6050_I2C_SCL_Pin          GPIO_Pin_10
+#define MPU6050_I2C_SDA_Pin          GPIO_Pin_11
+#define MPU6050_I2C_RCC_Port         RCC_APB2Periph_GPIOB
+#define MPU6050_I2C_Speed            100000 // 100kHz standard mode
+
+MPU6050_I2C_Init();
+MPU6050_Initialize();
+
+/**
+ * @brief  Initializes the I2C peripheral used to drive the MPU6050
+ * @param  None
+ * @return None
+ */
+void MPU6050_I2C_Init()
+{
+    I2C_InitTypeDef I2C_InitStructure;
+    GPIO_InitTypeDef GPIO_InitStructure;
+
+    /* Enable I2C and GPIO clocks */
+    RCC_APB1PeriphClockCmd(MPU6050_I2C_RCC_Periph, ENABLE);
+    RCC_APB2PeriphClockCmd(MPU6050_I2C_RCC_Port, ENABLE);
+
+    /* Configure I2C pins: SCL and SDA */
+    GPIO_InitStructure.GPIO_Pin = MPU6050_I2C_SCL_Pin | MPU6050_I2C_SDA_Pin;
+    GPIO_InitStructure.GPIO_Speed = GPIO_Speed_50MHz;
+    GPIO_InitStructure.GPIO_Mode = GPIO_Mode_AF_OD;
+    GPIO_Init(MPU6050_I2C_Port, &GPIO_InitStructure);
+
+    /* I2C configuration */
+    I2C_InitStructure.I2C_Mode = I2C_Mode_I2C;
+    I2C_InitStructure.I2C_DutyCycle = I2C_DutyCycle_2;
+    I2C_InitStructure.I2C_OwnAddress1 = MPU6050_DEFAULT_ADDRESS; // MPU6050 7-bit adress = 0x68, 8-bit adress = 0xD0;
+    I2C_InitStructure.I2C_Ack = I2C_Ack_Enable;
+    I2C_InitStructure.I2C_AcknowledgedAddress = I2C_AcknowledgedAddress_7bit;
+    I2C_InitStructure.I2C_ClockSpeed = MPU6050_I2C_Speed;
+
+    /* Apply I2C configuration after enabling it */
+    I2C_Init(MPU6050_I2C, &I2C_InitStructure);
+    /* I2C Peripheral Enable */
+    I2C_Cmd(MPU6050_I2C, ENABLE);
+}
+```
 
 
  
