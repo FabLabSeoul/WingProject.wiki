@@ -125,6 +125,5 @@ MPU6050_GetRawAccelGyro(AccelGyro);
 ---------------------------------------
 ### 레퍼런스
 - https://harinadha.wordpress.com/2012/05/23/mpu6050lib/
-- 아두이노에서 MPU-6050 사용하는 법.
-    - GY-521를 이용해서 MPU-6050을 사용하는 법
-        - http://m.kocoafab.cc/tutorial/view/239
+- 아두이노에서 MPU-6050을 사용하는 법
+    - http://m.kocoafab.cc/tutorial/view/239
