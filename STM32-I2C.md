@@ -15,7 +15,7 @@ I2C(inter integrated circuit)는 선 두가닥만 연결하면 정보를 주고�
 ### I2C 기본 예제
 앞으로 설명할 예제는 **STM32\stm32vldiscovery_package\Project\Examples\I2C** 폴더에 있다.
 
-I2C 포트 두 개를 사용하여 서로 통신하는 예제를 보여준다. I2C1은 마스터가 되고, I2C2는 슬래이브가 된다. (I2C를 쉽게 설명하기 위한 예제이지, 같은 MCU에서 I2C 통신하는 경우는 없다.)
+Stm32 MCU의 I2C 포트 두 개를 사용하여 서로 통신하는 예제를 보여준다. I2C1은 마스터가 되고, I2C2는 슬래이브가 된다. (I2C를 쉽게 설명하기 위한 예제이지, 같은 MCU에서 I2C 통신하는 경우는 없다.)
 - PB6 : I2C1_SCL (마스터)
 - PB7 : I2C1_SDA (마스터)
 - PB10 : I2C2_SCL (슬래이브)
