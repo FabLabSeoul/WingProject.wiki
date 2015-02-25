@@ -33,7 +33,7 @@ GPIO_Init(GPIOA, &GPIO_InitStructure);
 ```
 
 ### USART 설정
-ADC, DAC 문서를 숙지했다면, USART 또한 크게 다를게 없다는 것을 눈치챘을 것이다. 클럭을 설정하고, USART에 관한 옵션을 선택하고, Enable을 설정하면 된다. USART에 대한 자세한 내용은 매뉴얼을 참조하자.
+ADC, DAC 문서를 숙지했다면, USART 또한 크게 다를게 없다는 것을 눈치챘을 것이다. 클럭을 설정하고, USART에 관한 옵션을 선택하고, Enable을 설정하면 된다. 전송은 크기는 1 바이트 단위이고, 1 초에 9600 비트를 전송할 수 있다. 이 전송량을 넘어가면 비트가 밀려서 결과적으로 전체 정보가 깨지게 된다. 보드 레이트를 주의해서 설정하자. 테스트 결과 19200까지 잘 작동한다. USART에 대한 자세한 내용은 매뉴얼을 참조하자.
 
 ``` java
 USART_InitTypeDef USART_InitStructure;
