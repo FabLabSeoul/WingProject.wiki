@@ -18,10 +18,17 @@ MPU-6050과 I2C 통신으로 가속도 x,y,z, 자이로 x,y,z 값을 가져와�
 
 MPU-6050으로부터 받은 정보를 실제로 쓰일 Roll, Pitch,  Yaw 각으로 바꾸는 계산은 http://m.kocoafab.cc/tutorial/view/239 을 이용했다. 
 
+회로구성은 https://harinadha.wordpress.com/tag/stm32/ 을 참고하자. Stm32 I2C포트로 쓰일 PB10,11을 GY-521의 SCL, SDA 핀에 연결하면 된다. 정확히는 다음과 같다.
+- GY-521 Vcc -> 3.3V or 5V
+- GY-521 Gnd -> Ground
+- Stm32 PB10(I2C2 SCL) -> GY-521 SCL 
+- Stm32 PB11(I2C2 SDA) -> GY-521 SDA
+
+
 ### I2C 설정
 MPU-6050과 통신을 하기 위한 I2C 초기화 코드다. 이는 [[STM32 I2C]]문서와 크게 다르지 않다. PB10,11 포트는 MPU-6050과의 통신을 위해 쓰이고, I2C주소를 0x68로 설정한다. 이는 MPU-6050이 I2C 통신으로 목적지 0x68에 센서정보를 계속 보낸다는 의미다. 
 
-이 소스코드는 Harinadha Reddy가 짠 코드의 일부다. 
+이 소스코드는 Harinadha Reddy가 짠 코드의 일부다. (https://harinadha.wordpress.com/about/)
 
 ```java
 #define MPU6050_I2C                  I2C2
@@ -90,7 +97,7 @@ void MPU6050_Initialize()
 ```
 
 ### MPU-6050과 정상적으로 연결되었는지를 확인하고, 센서 정보를 가져온다.
-센서 정보는 MPU6050_TestConnection() 함수로 가져온다. 6개의 정수값은 순서대로 가속도 x,y,z 자이로센서 x,y,z 값을 가져온다.
+MPU-6050과 정상적으로 연결이 되었다면, MPU6050_GetRawAccelGyro() 함수로 센서 정보를 가져온다. 6개의 정수값은 순서대로 가속도 x,y,z 자이로센서 x,y,z 값을 가져온다.
 
 
 ```java
@@ -117,4 +124,3 @@ MPU6050_GetRawAccelGyro(AccelGyro);
 - 아두이노에서 MPU-6050 사용하는 법.
     - GY-521를 이용해서 MPU-6050을 사용하는 법
         - http://m.kocoafab.cc/tutorial/view/239
-
