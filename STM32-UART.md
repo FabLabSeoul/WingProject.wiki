@@ -11,7 +11,7 @@ USART, UART, Serial 에 관한 문서는 http://en.wikipedia.org/wiki/Universal_
 이 예제는 **STM32\stm32vldiscovery_package\Project\Examples\Serial** 폴더에 있다. STM32 Value line discovery 용으로 만들어진 예제다. 
 
 ### 시리얼 통신 Rx,Tx 설정
-PA10-Rx, PA9-Tx 로 포트를 설정한다.
+PA10-Rx, PA9-Tx 로 포트를 설정한다. 포트를 Alternate Function 모드로 설정한 것에 주목하자. I2C설정도 이와 비슷하다.
 
 ``` java
 GPIO_InitTypeDef GPIO_InitStructure;
@@ -51,6 +51,26 @@ USART_InitStructure.USART_Mode = USART_Mode_Rx | USART_Mode_Tx;
 
 USART_Init(USART1, &USART_InitStructure);
 USART_Cmd(USART1, ENABLE);
+```
+
+### 시리얼 통신
+한 바이트씩 정보를 송신한다. USART_SendData2() 함수는 기존 stm32f10x_usart.h 파일에 선언된 USART_SendData() 함수와 기능적으로 거의 같지만, 함수 인자가 unsigned short 에서 short 바꼈다는 점에서 다르다. unsigned short가 함수인자가 되면, 음수로 된 정보를 송신할 때, 문제가 생길 수 있다.
+
+```java
+void print_byte(short  c)
+{
+    while (USART_GetFlagStatus(USART1, USART_FLAG_TXE)==RESET);
+    USART_SendData2(USART1, c);
+}
+
+void loop(void)
+{
+    print_byte( '1' );
+    osa_mdelay(100);
+	
+    print_byte( '0' );		
+    osa_mdelay(100);	
+}
 ```
 
 ### 최종 예제 코드
@@ -161,4 +181,3 @@ void print_byte(unsigned short  c)
 ================================
 ### 레퍼런스
 http://lifeseed.tistory.com/78 
-
