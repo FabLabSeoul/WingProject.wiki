@@ -113,7 +113,9 @@ MPU-6050의 레지스터 주소는 매뉴얼을 참조하자. 일단 우리가 �
 
 
 
-MPU-6050초기화 코드는 다음과 같다.
+MPU-6050초기화 코드는 다음과 같다. MPU-6050 옵션은 매뉴얼을 통해 확인하자. 
+
+자이로 센싱 범위, 가속도 센싱 범위를 각각 +-250 degree/s, +-2g 로 설정했다.
 
 ```java
 /** Power on and prepare for general usage.
@@ -133,8 +135,20 @@ void MPU6050_Initialize()
 ```
 
 
+---------------------------------
+MPU-6050 매뉴얼은 다음과 같다.
+
+자이로센서 **Scale Factor**, 가속센서 **Scale Factor**가 각각 +-250, 2g일 때, **131, 16384**인 것을 확인하자. 나중에 이 값으로 roll, pitch, yaw 값을 계산한다.
+
+
+![](https://raw.githubusercontent.com/FabLabSeoul/WingProject/3c55983a6a7356629e1e9e1a181b5e5a0e617636/Picture/mpu-6050%20accel%20unit%2C%20scale%20factor.png)
+
+![](https://raw.githubusercontent.com/FabLabSeoul/WingProject/3c55983a6a7356629e1e9e1a181b5e5a0e617636/Picture/mpu-6050%20gyro%20unit%2C%20scale%20factor.png)
+
+
+
 ------------------------------------
-간단한 예로, 자이로 센서 범위 설정하는 코드를 보자. MPU6050_RA_GYRO_CONFIG 레지스터 주소에 정보를 쓰기전에, 옵션이 덮어 씌어질 수 있기 때문에, 기존 옵션 정보를 가져온 후, 바꿀 비트값만 업데이트 한다. 이 과정은 MPU6050_WriteBits() 함수에 처리 한다. 우리가 주목할 것은, 정보를 쓸 때, 어떤 흐름으로 I2C통신을 하느냐이다. MPU-6050과 접속을 시작한 후, 레지스터 주소를 송신하고, 이 후에 쓸 데이타를 보내고 있다.
+MPU_6050과 I2C 통신을 하는 간단한 예로, 자이로 센서 범위 설정하는 코드를 보자. MPU6050_RA_GYRO_CONFIG 레지스터 주소에 정보를 쓰기전에, 옵션이 덮어 씌어질 수 있기 때문에, 기존 옵션 정보를 가져온 후, 바꿀 비트값만 업데이트 한다. 이 과정은 MPU6050_WriteBits() 함수에 처리 한다. 우리가 주목할 것은, 정보를 쓸 때, 어떤 흐름으로 I2C통신을 하느냐이니 MPU6050_I2C_ByteWrite()함수를 보자. MPU-6050과 접속을 시작한 후, 레지스터 주소를 송신하고, 이 후에 쓸 데이타를 보내고 있다.
 
 이 코드는 Harinadha Reddy가 작성했다.
 
