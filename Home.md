@@ -11,5 +11,7 @@ Welcome to the WingProject wiki!
 - [[전자부]]
 - [[제어 소프트웨어부]]
 - [[연출]]
+- [[부품 리스트]]
+
 
 
