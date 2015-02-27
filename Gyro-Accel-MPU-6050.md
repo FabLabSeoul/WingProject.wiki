@@ -113,7 +113,7 @@ MPU-6050의 레지스터 주소는 매뉴얼을 참조하자. 일단 우리가 �
 
 
 
-
+MPU-6050초기화 코드는 다음과 같다.
 
 ```java
 /** Power on and prepare for general usage.
@@ -131,6 +131,56 @@ void MPU6050_Initialize()
     MPU6050_SetSleepModeStatus(DISABLE);
 }
 ```
+
+
+------------------------------------
+간단한 예로, 자이로 센서 범위 설정하는 코드를 보자. MPU6050_RA_GYRO_CONFIG 레지스터 주소에 정보를 쓰기전에, 옵션이 덮어 씌어질 수 있기 때문에, 기존 옵션 정보를 가져온 후, 바꿀 비트값만 업데이트 한다. 이 과정은 MPU6050_WriteBits() 함수에 처리 한다. 우리가 주목할 것은, 정보를 쓸 때, 어떤 흐름으로 I2C통신을 하느냐이다. MPU-6050과 접속을 시작한 후, 레지스터 주소를 송신하고, 이 후에 쓸 데이타를 보내고 있다.
+
+이 코드는 Harinadha Reddy가 작성했다.
+
+MPU-6050에서 I2C통신으로 정보를 가져오는 부분은 MPU6050_I2C_BufferRead() 함수를 확인하자. 위에 나온 시퀀스 다이어그램과 일치한다. 
+
+```java
+MPU6050_I2C_ByteWrite(MPU6050_DEFAULT_ADDRESS, data, MPU6050_RA_GYRO_CONFIG);
+
+void MPU6050_I2C_ByteWrite(u8 slaveAddr, u8* pBuffer, u8 writeAddr)
+{
+    // ENTR_CRT_SECTION();
+
+    /* Send START condition */
+    I2C_GenerateSTART(MPU6050_I2C, ENABLE);
+
+    /* Test on EV5 and clear it */
+    while (!I2C_CheckEvent(MPU6050_I2C, I2C_EVENT_MASTER_MODE_SELECT));
+
+    /* Send MPU6050 address for write */
+    I2C_Send7bitAddress(MPU6050_I2C, slaveAddr, I2C_Direction_Transmitter);
+
+    /* Test on EV6 and clear it */
+    while (!I2C_CheckEvent(MPU6050_I2C, I2C_EVENT_MASTER_TRANSMITTER_MODE_SELECTED));
+
+    /* Send the MPU6050's internal address to write to */
+    I2C_SendData(MPU6050_I2C, writeAddr);
+
+    /* Test on EV8 and clear it */
+    while (!I2C_CheckEvent(MPU6050_I2C, I2C_EVENT_MASTER_BYTE_TRANSMITTED));
+
+    /* Send the byte to be written */
+    I2C_SendData(MPU6050_I2C, *pBuffer);
+
+    /* Test on EV8 and clear it */
+    while (!I2C_CheckEvent(MPU6050_I2C, I2C_EVENT_MASTER_BYTE_TRANSMITTED));
+
+    /* Send STOP condition */
+    I2C_GenerateSTOP(MPU6050_I2C, ENABLE);
+
+    // EXT_CRT_SECTION();
+}
+```
+
+
+
+
 
 ### MPU-6050과 정상적으로 연결되었는지를 확인하고, 센서 정보를 가져온다.
 MPU-6050과 정상적으로 연결이 되었다면, MPU6050_GetRawAccelGyro() 함수로 센서 정보를 가져온다. 6개의 정수값은 순서대로 가속도 x,y,z 자이로센서 x,y,z 값을 가져온다.
