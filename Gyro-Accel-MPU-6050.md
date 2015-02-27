@@ -10,7 +10,7 @@
 
 STM32 Value line 보드에서 GY-521 breakout 보드를 이용하여 MPU-6050을 테스트 한다. 소스는 **STM32\stm32vldiscovery_package\Project\Examples\MPU-6050** 에 있다. 
 
-MPU-6050과 I2C 통신으로 가속도 x,y,z, 자이로 x,y,z 값을 가져와서 roll, pitch, yaw 각을 계산한다. 계산은 Stm32에서 이뤄지고, 결과를 시리얼 통신으로 보낸다. 시리얼 정보를 받은 컴퓨터는 Processing 프로그램을 통해 3차원 모델로 출력한다.
+MPU-6050과 I2C 통신으로 가속도 x,y,z (단위 g), 자이로 x,y,z (단위 각속도, degree(라디안)/seconds) 값을 가져와서 roll, pitch, yaw 각을 계산한다. 계산은 Stm32에서 이뤄지고, 결과를 시리얼 통신으로 보낸다. 시리얼 정보를 받은 컴퓨터는 Processing 프로그램을 통해 3차원 모델로 출력한다.
 
 아직 Stm32 Value line 보드로 컴퓨터와 시리얼통신을 하는 법을 몰라서, 아두이노를 거쳐 컴퓨터에 시리얼 정보를 보낸다. 센서정보는 다음과 같이 흘러간다. GY-521 -> Stm32 -> Arduino -> Computer -> Processing
 
@@ -79,6 +79,36 @@ void MPU6050_I2C_Init()
 
 ### I2C를 통한 MPU-6050 초기화
 MPU-6050과 I2C통신을해서 옵션을 설정한다. 자세한 내용은 MPU-6050 매뉴얼에서 확인하자.
+
+MPU-6050은 I2C통신을 통해 센싱범위를 지정할 수 있다. MPU-6050의 옵션을 설정하기 위한 I2C 전송방식은 다음과 같다. 
+
+MPU-6050에 정보를 쓸 때.
+![](https://raw.githubusercontent.com/FabLabSeoul/WingProject/3c55983a6a7356629e1e9e1a181b5e5a0e617636/Picture/mpu-6050%20i2c%20write.png)
+
+- 마스터가 MPU-6050에 Start신호를 보낸다. (쓰기 모드 **W**)
+- 기본 과정을 거친다. ~
+- 값을 바꿀 MPU-6050의 레지스터 주소값을 보낸다. (**RA**)
+- 기본 과정을 거친다. ~
+- 해당 레지스터 주소에 저장할 정보를 한 바이트씩 송신한다. (**DATA**)
+- 연결을 끊는다.
+
+MPU-6050 정보를 받아 올 때.
+![](https://raw.githubusercontent.com/FabLabSeoul/WingProject/3c55983a6a7356629e1e9e1a181b5e5a0e617636/Picture/mpu-6050%20i2c%20read.png)
+
+- 마스터가 MPU-6050에 Start신호를 보낸다. (쓰기 모드 **W**)
+- 기본 과정을 거친다. ~
+- 값을 얻어올 MPU-6050의 레지스터 주소값을 보낸다. (**RA**)
+- 다시 Start신호를 보낸다. (읽기 모드 **R**)
+- 기본 과정을 거친다. ~
+- 데이타를 한 바이트씩 원하는 횟수만큼 받는다. (**DATA**)
+- 연결을 끊는다.
+
+MPU-6050의 레지스터 주소는 매뉴얼을 참조하자. 일단 우리가 관심을 가지는 gyro_x,y,z, accel_x,y,z 레지스터 주소는 다음과 같다. 메모리주소가 순서대로 ACCEL_XOUT_H ~ GYRO_ZOUT_L 까지 나열되어 있기 때문에 한 번의 접속으로 순서대로 읽어 올 수 있다. 가운데 온도센서 값을 가져오지만(TEMP_OUT_H,L), 이 값은 무시한다.
+![](https://raw.githubusercontent.com/FabLabSeoul/WingProject/3c55983a6a7356629e1e9e1a181b5e5a0e617636/Picture/mpu-6050%20register%20map.png)
+
+
+
+
 
 ```java
 /** Power on and prepare for general usage.
