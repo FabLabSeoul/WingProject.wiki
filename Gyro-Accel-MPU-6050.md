@@ -217,12 +217,102 @@ MPU6050_GetRawAccelGyro(AccelGyro);
 ```
 
 ### MPU-6050 센서정보를 Roll,Pitch,Yaw 각으로 변환
-계속~
+
+이 코드는 http://m.kocoafab.cc/tutorial/view/239 에서 가져 왔고, 원본은 Krodal이 작성했다.
+
+가속도 센서와 자이로 센서를 간단한 상보필터를 이용해서 구현하고 있다. 가속도를 roll, pitch, yaw로 변환하는 공식은 여러 사이트에서 확인할 수 있다. 여기서는 지자기 센서가 없기 때문에 yaw값은 구할 수 없다.
+- http://pinkwink.kr/73
+- http://hs36.tistory.com/19
 
 
+```java
+//
+// 소스 참조. 아두이노 소스를 stm32 소스로 바꿨다.
+// http://m.kocoafab.cc/tutorial/view/239
+//
+void SendSerialAccelGryro( int16_t accelgyro[6] )
+{
+	//  250 degree/s 범위를 가지고, 이 값을 16 bit 분해능으로 표현하고 있으므로, 
+	// mpu-6050에서 보내는 값은 -32766 ~ +32766 값이다.
+	// 그러므로 이 값을 실제 250 degree/s 로 변환하려면 131로 나눠줘야 한다. 범위가
+	// 다르면 이 값도 같이 바껴야한다.
+	float FS_SEL = 131;
+	
+	  //회전을 했을 떄 시간 알기
+  unsigned long t_now = GetTickCount();
+
+	
+  float gyro_x = (accelgyro[3] - base_x_gyro)/FS_SEL;
+  float gyro_y = (accelgyro[4] - base_y_gyro)/FS_SEL;
+  float gyro_z = (accelgyro[5] - base_z_gyro)/FS_SEL;
+
+
+// 가속도 값 범위는?
+// 16bit 니 -32766 ~ +32766 범위이고,
+//	 +-2g 범위라면 mpu-6050으로부터 넘어온 값을 실제 g단위로 환산하려면
+//	  scale factor(16384)로 나눠줘야 한다. +-2g 범위는 +-32766값이다. 즉 32766값이면 2가 된다.	
+
+  //acceleration 원시 데이터 저장
+  float accel_x = accelgyro[0];
+  float accel_y = accelgyro[1];
+  float accel_z = accelgyro[2];
+	
+	 
+  //accelerometer로 부터 각도 얻기
+  float RADIANS_TO_DEGREES = 180/3.14159;
+
+  // float accel_vector_length = sqrt(pow(accel_x,2) + pow(accel_y,2) + pow(accel_z,2));
+  float accel_angle_y = atan(-1*accel_x/sqrt(pow(accel_y,2) + pow(accel_z,2)))*RADIANS_TO_DEGREES;
+  float accel_angle_x = atan(accel_y/sqrt(pow(accel_x,2) + pow(accel_z,2)))*RADIANS_TO_DEGREES;
+  float accel_angle_z = 0;
+	
+
+  //gyro angles 계산1
+  float dt =(t_now - get_last_time())/1000.0;
+  float gyro_angle_x = gyro_x*dt + get_last_x_angle();
+  float gyro_angle_y = gyro_y*dt + get_last_y_angle();
+  float gyro_angle_z = gyro_z*dt + get_last_z_angle();
+  
+  //gyro angles 계산2
+  float unfiltered_gyro_angle_x = gyro_x*dt + get_last_gyro_x_angle();
+  float unfiltered_gyro_angle_y = gyro_y*dt + get_last_gyro_y_angle();
+  float unfiltered_gyro_angle_z = gyro_z*dt + get_last_gyro_z_angle();
+  
+  //알파를 이용해서 최종 각도 계산3
+  float alpha = 0.96;
+  float angle_x = alpha*gyro_angle_x + (1.0 - alpha)*accel_angle_x;
+  float angle_y = alpha*gyro_angle_y + (1.0 - alpha)*accel_angle_y;
+  float angle_z = gyro_angle_z;  //Accelerometer는 z-angle 없음	
+	
+	
+ //최종 각도 저장
+  set_last_read_angle_data(t_now, angle_x, angle_y, angle_z, unfiltered_gyro_angle_x, unfiltered_gyro_angle_y, unfiltered_gyro_angle_z);
+ 	
+	// 시작 문자 전송
+	print_byte('S');	
+	
+	print_byte( (int16_t)dt );
+	
+	// 2 바이트 정수로 보내기 위해 100을 곱하고, 받을 때, 100을 나눠준다. 
+	print_short( (int16_t)(accel_angle_x*100) );
+	print_short( (int16_t)(accel_angle_y*100) );
+	print_short( (int16_t)(accel_angle_z*100) );
+
+	print_short( (int16_t)(unfiltered_gyro_angle_x*100) );
+	print_short( (int16_t)(unfiltered_gyro_angle_y*100) );
+	print_short( (int16_t)(unfiltered_gyro_angle_z*100) );
+	
+	print_short( (int16_t)(angle_x*100) );
+	print_short( (int16_t)(angle_y*100) );
+	print_short( (int16_t)(angle_z*100) );
+}
+```
 
 ---------------------------------------
 ### 레퍼런스
 - https://harinadha.wordpress.com/2012/05/23/mpu6050lib/
 - 아두이노에서 MPU-6050을 사용하는 법
     - http://m.kocoafab.cc/tutorial/view/239
+- mpu-6050 매뉴얼 번역
+    - http://blog.naver.com/heennavi1004/10183541403
+
