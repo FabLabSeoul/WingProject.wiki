@@ -23,7 +23,6 @@ MPU-6050으로부터 받은 정보를 실제로 쓰일 Roll, Pitch,  Yaw 각으�
 - GY-521 Gnd -> Ground
 - Stm32 PB10(I2C2 SCL) -> GY-521 SCL 
 - Stm32 PB11(I2C2 SDA) -> GY-521 SDA
-- SCL, SDA Pull-up 저항 추가.
 
 
 ### I2C 설정
