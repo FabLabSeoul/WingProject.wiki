@@ -15,8 +15,10 @@
 ## Sensor Test
 - Gyro Sensor
     - [[Gyro IDG-650]]
+- Gyro + Accel Sensor
     - [[Gyro+Accel MPU-6050]]
-
+- Magnetometer Sensor
+    - [[HMC5338L]]
 
 
 -----------------------------
