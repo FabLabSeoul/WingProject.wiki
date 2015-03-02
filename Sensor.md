@@ -18,7 +18,7 @@
 - Gyro + Accel Sensor
     - [[Gyro+Accel MPU-6050]]
 - Magnetometer Sensor
-    - [[HMC5338L]]
+    - [[HMC5883L]]
 
 
 -----------------------------
