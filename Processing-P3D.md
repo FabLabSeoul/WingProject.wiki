@@ -12,7 +12,11 @@ Processing은 Stm32나 아두이노에서 계산된 결과를 화면에 표시�
 자세한 내용은 https://processing.org/tutorials/p3d/ 페이지를 참조하자.
 
 
+### 그래프 그리기
+- https://barrettsprojects.wordpress.com/2013/01/22/graphing-with-processing/
 
+### 아두이노, 프로세싱 시리얼통신 예제
+- https://learn.sparkfun.com/tutorials/connecting-arduino-to-processing
 
 
 ### 레퍼런스
