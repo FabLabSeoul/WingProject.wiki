@@ -5,5 +5,5 @@
 - 서브 툴채인
     - [[IAR System 설치]]
     - [[IAR System Q&A]]
-    - Arduino (데이타 검증용, 시리얼 통신)
+    - Arduino (데이타 검증용)
     - Processing (데이타 검증용)
