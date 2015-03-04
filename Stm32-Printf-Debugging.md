@@ -7,5 +7,7 @@
 
 baseflight에서 가져 온 printf.c, printf.h를 우리 프로젝트에 맞게 재수정한 코드는 **STM32\stm32vldiscovery_package\Project\Examples\I2C_Interrupt** 에 있다.
 
-printf()함수를 너무 남발할 경우 문제가 생길 수 있다. Stm32 Value line discovery 보드는 인터럽트 형태로 이벤트를 처리하기 때문에 printf() 함수가 동작되는 중에도 인터럽트가 날아와 printf()함수를 재호출해서 덮어 씌워질 수 있다. 이 부분은 좀더 연구와 이해가 필요한 부분이라 자세하게 설명하기 힘들다. 
+printf()함수를 너무 남발할 경우 문제가 생길 수 있다. Stm32 Value line discovery 보드는 인터럽트 형태로 이벤트를 처리하기 때문에 printf() 함수가 동작되는 중에도 인터럽트가 날아와 printf()함수를 재호출해서 덮어 씌워질 수 있다. 만약 전역변수로 printf를 제어하고 있다면 문제가 생길 수 있다.
+
+이 부분은 좀더 연구와 이해가 필요한 부분이라 자세하게 설명하기 힘들다. 
 
