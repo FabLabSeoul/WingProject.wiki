@@ -6,6 +6,9 @@
 
 이 예제는 Stm32 Value line discovery 보드를 디버깅하기 위한 시리얼포트 통신 소스다. 특히 자이로센서, 가속센서 정보를 포트에서 입력받아 시각화하는 문제를 처리하기위해 연구했다. 센서로부터 받은 아날로그 입력 값을 그래프화 시키기위해 시리얼 통신으로 아두이노 보드에 입력하고, 아두이노 보드는 다시 컴퓨터와 시리얼 통신을해서 최종적으로 Processing으로 구현된 Graphic System으로 결과물을 출력하게 한다. 간단한 방법은 Stm32 보드에서 바로 컴퓨터와 시리얼 통신을 하는 것인데, 아직 그 부분은 이해하지 못했다.
 
+Stm32 보드를 USB포트로 시리얼 통신하는 방법은 [[Stm32 Serial debugging]] 문서를 참조하자.
+
+
 USART, UART, Serial 에 관한 문서는 http://en.wikipedia.org/wiki/Universal_asynchronous_receiver/transmitter 에서 확인하자. 간단히 표현하면 다음과 같다. USART > UART > Serial 
 
 이 예제는 **STM32\stm32vldiscovery_package\Project\Examples\Serial** 폴더에 있다. STM32 Value line discovery 용으로 만들어진 예제다. 
