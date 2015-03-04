@@ -1,6 +1,10 @@
-Stm32 Value line discovery 보드는 PC와 USB로 시리얼통신하는 기능이 없다. 그래서 시리얼통신 전용 케이블을 통해 통신해야 한다. 시중에 Serial to USB 보드들이 많으니 이를 이용하면 된다. 아래 보드는 기능이 많아서 가격이 3만원이다. 더 싼것도 많다.
+Stm32 Value line discovery 보드는 PC와 USB로 시리얼통신하는 기능이 없다. 그래서 시리얼통신 전용 케이블을 통해 통신해야 한다. 시중에 Serial to USB 보드들이 많으니 이를 이용하면 된다. 아래 보드는 기능이 많아서 가격이 3만원이다. 밑에것은 더 싸다.
 
 ![](http://www.devicemart.co.kr/skin/goods/detail/15656.jpg)
+
+![](http://eleparts.co.kr/data/shopimages/EPX/47F/0350110010000001272.jpg)
+
+http://eleparts.co.kr/EPX47FVV
 
 
 만약 Serial to USB 케이블이 있다면, 이 것을 이용하면 된다.
