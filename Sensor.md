@@ -12,6 +12,9 @@
  - 지자기센서 HMC5883
  - 고도센서(기압센서) MS5611
 
+### I2C 통신
+- [[Stm32 I2C]]
+
 ## Sensor Test
 - Gyro Sensor
     - [[Gyro IDG-650]]
