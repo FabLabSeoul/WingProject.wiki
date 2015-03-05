@@ -77,6 +77,7 @@ STM32 라이브러리를 사용하기위해 `#define`을 선언해야 하고, �
     - Include Paths -> `..\;..\..\..\..\Libraries\CMSIS\CM3\CoreSupport;..\..\..\..\Libraries\CMSIS\CM3\DeviceSupport\ST\STM32F10x;..\..\..\..\Libraries\STM32F10x_StdPeriph_Driver\inc;..\..\..\..\Utilities\` 추가 (상대 경로로 설정하고 있기 때문에  **STM32\stm32vldiscovery_package\Project\Examples** 경로에 프로젝트를 생성해야 문제없다.)
     - Language / Code Generation
         - Optimization -> Level 3 (-03) 선택
+            - 가장 높은 최적화 레벨이다. 레벨이 높을수록 디버깅시 브레이크 포인트가 제대로 잡히지 않는다. 디버깅시에는 낮추자.
         - One ELF Section per Function 선택
         - Plain Char is Signed 선택
 
