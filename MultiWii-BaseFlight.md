@@ -9,3 +9,4 @@ BaseFlight를 분석한 내용은 여기에 하나씩 정리해서 옮겨놓는�
 
 - [[BaseFlight printf]]
 - [[BaseFlight i2c]]
+- [[BaseFlight HMC5883L]]
