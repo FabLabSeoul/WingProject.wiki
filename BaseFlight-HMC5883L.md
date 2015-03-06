@@ -15,17 +15,23 @@ void setup(void)
 {
   gpio_config_t gpio;
 	
+  // 클럭을 초기화하고, delay, tick 기능이 수행될 수 있게 초기화한다.
   systemInit();
 	
+  // PA10,9(Rx,Tx)포트를 시리얼포트로 초기화 한다.
   SerialSetup();
+	
+  // printf()함수를 사용할 수 있게 초기화한다.
   init_printf(NULL, putc);
   printf( "Init baseflight i2c\n" );
 	
+  // Stm32 보드에 있는 LED3,4를 활성화 한다.
   gpio.pin = Pin_All;
   gpio.speed = Speed_2MHz;
   gpio.mode = Mode_Out_PP;
   gpioInit(GPIOC, &gpio);
 	
+  // HMC5883L과 통신할 i2c를 초기화 한다.
   i2cInit(I2CDEV_1, 0x00); // Init Master i2c 
   printf( "init i2c\n");
 }
