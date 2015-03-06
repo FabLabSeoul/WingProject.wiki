@@ -36,3 +36,47 @@ void setup(void)
   printf( "init i2c\n");
 }
 ```
+
+### 센서 정보 가져오기
+
+```java
+sensor_t mag;  // mag access functions
+
+void Mag_init(void)
+{
+    // initialize and calibration. turn on led during mag calibration (calibration routine blinks it)
+    LED1_ON;
+    mag.init(ALIGN_DEFAULT);
+    LED1_OFF;
+}
+
+int main()
+{
+  setup();
+	
+  // HMC5883L과 연결되었는지 확인.
+  if (!hmc5883lDetect(&mag))
+  {
+     return 1;
+  }
+	
+  // HMC5883L 지자기센서 초기화
+  Mag_init();
+  printf( "Init Magnetometer\n" );
+		
+  while(1)
+  {
+    int16_t Mag[3];
+
+    // 지자기 센서정보를 i2c통신을 통해 읽어온다.
+    mag.read(Mag);
+
+    print_byte('S');
+    print_short( Mag[ 0] );
+    print_short( Mag[ 1] );
+    print_short( Mag[ 2] );
+		
+    delayMicroseconds(10000);		
+  }
+}
+```
