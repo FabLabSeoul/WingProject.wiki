@@ -15,6 +15,7 @@
 ### I2C 통신
 MCU와 센서들 간에 I2C 통신으로 정보를 주고 받는다. MCU는 마스터가 되고, 센서들은 슬래이브가 된다.
 - [[Stm32 I2C]]
+- [[Baseflight I2C]]
 
 ## Sensor Test
 - Gyro Sensor
