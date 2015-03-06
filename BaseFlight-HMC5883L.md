@@ -5,3 +5,26 @@
 
 구현된 소스는 **I2C_Baseflight** 프로젝트에 있다.
 
+
+### 초기화
+```java
+
+void setup(void)
+{
+  gpio_config_t gpio;
+	
+  systemInit();
+	
+  SerialSetup();
+  init_printf(NULL, putc);
+  printf( "Init baseflight i2c\n" );
+	
+  gpio.pin = Pin_All;
+  gpio.speed = Speed_2MHz;
+  gpio.mode = Mode_Out_PP;
+  gpioInit(GPIOC, &gpio);
+	
+  i2cInit(I2CDEV_1, 0x00); // Init Master i2c 
+  printf( "init i2c\n");
+}
+```
