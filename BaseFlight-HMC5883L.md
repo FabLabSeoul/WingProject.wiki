@@ -7,8 +7,10 @@
 
 
 ### 초기화
-```java
+`systemInit()` 함수는 drv_system.h 라이브러리를 초기화하는 함수다. 클럭을 초기화하고, delay, tick 기능이 수행될 수 있게 초기화한다. `SerialSetup()`함수는 PA10,9(Rx,Tx)포트를 시리얼포트로 초기화 한다. `init_printf()`함수는 `printf()`함수를 사용할 수 있게 초기화한다. 다음으로 Stm32 보드에 있는 LED3,4를 활성화하는 코드가 있고, 마지막으로 HMC5883L과 통신할 i2c를 초기화 한다. MCU가 마스터가 되기 때문에 ownAddress값은 0이다.
 
+
+```java
 void setup(void)
 {
   gpio_config_t gpio;
