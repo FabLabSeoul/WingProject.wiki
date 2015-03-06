@@ -71,12 +71,13 @@ void GPIO_Configuration(void)
 ```
 
 ### I2C 설정
+I2C1,2 두 개의 I2C모듈이 있다. 어떤 모듈을 사용할지 선택하고, I2C주소를 설정한다. 주소가 없으면 정보를 받을 수 없다. 7비트와 10비트 주소 타입 중 하나를 선택하자. 주소 타입에 따라 전송 프로토콜이 바뀌기 때문에 주의해야 한다. 
+
 I2C 설정에 관한 자세한 내용은 매뉴얼을 참고하자.
 
 ``` java
 #define I2C1_SLAVE_ADDRESS7    0x30
 #define I2C2_SLAVE1_ADDRESS7   0x30
-#define BufferSize             4 
 #define ClockSpeed             200000
 I2C_InitTypeDef  I2C_InitStructure;
 
