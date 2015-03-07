@@ -9,5 +9,3 @@ http://www.rftechwin.com/02products/sub14.asp?intCode=10
 ![](http://www.rftechwin.com/02products/image/IRF4020P_top_s.jpg)
 
 ![](http://www.rftechwin.com/02products/image/IRFXXXX_%EC%9D%91%EC%9A%A9USB%EC%97%B0%EA%B2%B0_%EC%84%A4%EB%AA%85.jpg)
-
-![](http://www.rftechwin.com/02products/image/IRF4020P_App.gif)
