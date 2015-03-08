@@ -13,6 +13,7 @@ STM32 Value line 보드에서 GY-521 breakout 보드를 이용하여 MPU-6050을
 이 프로젝트 소스는 MPU-6050과 I2C 통신으로 가속도 x,y,z (단위 g), 자이로 x,y,z (단위 각속도, degree(라디안)/seconds) 값을 가져와서 roll, pitch, yaw 각을 계산한다. 계산은 Stm32에서 이뤄지고, 결과를 시리얼 통신으로 보낸다. 시리얼 정보를 받은 컴퓨터는 Processing 프로그램을 통해 3차원 모델로 출력한다.
 
 아직 Stm32 Value line 보드로 컴퓨터와 시리얼통신을 하는 법을 몰라서, 아두이노를 거쳐 컴퓨터에 시리얼 정보를 보낸다. 센서정보는 다음과 같이 흘러간다. GY-521 -> Stm32 -> Arduino -> Computer -> Processing
+(이 문제 해결은 [[Stm32 printf Debugging]]문서에서 확인할 수있다.)
 
 이 예제를 만들기위해 두개의 오픈 소스를 사용하였다. MPU-6050에서 I2C 통신으로 자이로, 가속도 값을 받아오는 부분은 https://harinadha.wordpress.com/2012/05/23/mpu6050lib/ 라이브러리를 이용했다. (이 소스는 ACK를 무한정 기다리는 버그가 있기 때문에 실제 큐브에서는 쓰지 않을 계획이다.)
 
