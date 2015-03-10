@@ -15,10 +15,22 @@ Stm32F10x 계열의 MCU는 USART1, USART2 두 개의 USART모듈이 있다. USAR
 
 GPIO 클럭을 초기화하고, 포트 속성을 설정하는 것은 일반적인 USART설정과 다를바 없다. [[Stm32 UART]]문서에 나와 있다. USART에서 DMA를 사용하려면 추가적으로 `USART_DMACmd()`함수와 `DMA_Cmd()`함수를 사용한다. 
 
-### USART 초기화
+### GPIO 초기화
 USART1을 초기화 한다. PA10,9(Rx,Tx)포트를 설정하고, 클럭을 설정한다. DMA를 사용할 것이니 DMA클럭도 설정한다.
 
 ```java
+void main()
+{
+  /* System Clocks Configuration */
+  RCC_Configuration();
+ 
+  /* Configure the GPIO ports */
+  GPIO_Configuration();
+
+  /* Configure the DMA */
+  DMA_Configuration();	
+}
+
 void RCC_Configuration(void)
 {
   // DMA clock enable
@@ -51,8 +63,16 @@ DMA를 초기화 한다. DMA1_Channel4 채널을 Tx로 DMA1_Channel5를 Rx로 �
 
 DMA1_Channel5의 DMA_Mode가 `DMA_Mode_Circular`인 것에 주목하자. 정보가 버퍼를 넘어가도 처음으로 다시 돌아오니, 주기적으로 버퍼를 가져오면 문제없이 시리얼 통신을 할 수 있다. 나머지 플래그들은 매뉴얼을 참조하자.
 
+DMA1_Channel4는 쓰기버퍼가 되며, TxBuffer1[]의 정보를 USART1->DR 레지스터에 주기적으로 쓰는 역할을 한다. 이렇게되면 TxBuffer1[]저장된 정보가 시리얼을 통해 송신되게 된다. DMA1_Channel5는 읽기버퍼가 되며, USART1->DR 레지스터의 정보를 읽어 RxBuffer1[]에 주기적으로 쓰는 역할을 한다. 이렇게되면 시리얼통신으로 넘어온 정보가 RxBuffer1[]에 저장되게 된다. 통신의 마무리는 TxBufferSize1만큼 쓰거나(DMA1_Channel4), 받으면(DMA1_Channel5) 종료되게 된다.
 
 ```java
+#define TxBufferSize1   (countof(TxBuffer1) - 1)
+#define countof(a)   (sizeof(a) / sizeof(*(a)))
+
+uint8_t TxBuffer1[] = "USART DMA Interrupt: USARTy -> USARTz using DMA Tx and Rx Flag";
+uint8_t RxBuffer1[TxBufferSize1];
+uint8_t NbrOfDataToRead = TxBufferSize1;
+
 void DMA_Configuration(void)
 {
   DMA_InitTypeDef DMA_InitStructure;
@@ -83,5 +103,29 @@ void DMA_Configuration(void)
 }
 ```
 
+### USART 초기화
+USART1 옵션을 설정하고, 활성화 한다. `USART_DMACmd()`함수와 `DMA_Cmd()`함수로 DMA를 설정하고, 활성화 한다.
 
+```java
+  // USART1 초기화	
+  USART_InitTypeDef USART_InitStructure;
+  USART_InitStructure.USART_BaudRate = 9600;
+  USART_InitStructure.USART_WordLength = USART_WordLength_8b;
+  USART_InitStructure.USART_StopBits = USART_StopBits_1;
+  USART_InitStructure.USART_Parity = USART_Parity_No;
+  USART_InitStructure.USART_HardwareFlowControl = USART_HardwareFlowControl_None;
+  USART_InitStructure.USART_Mode = USART_Mode_Rx | USART_Mode_Tx;	
+	
+  USART_Init(USART1, &USART_InitStructure);
+	
+  // Enable USART1 DMA TX request
+  USART_DMACmd(USART1, USART_DMAReq_Tx | USART_DMAReq_Rx, ENABLE);
+
+  // Enable USART1
+  USART_Cmd(USART1, ENABLE);
+
+  // Enable USART1 DMA TX, RX Channel
+  DMA_Cmd(DMA1_Channel4, ENABLE);
+  DMA_Cmd(DMA1_Channel5, ENABLE);
+```
 
