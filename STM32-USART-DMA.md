@@ -11,9 +11,15 @@ I2C통신이나 DAC, ADC 모듈에서도 DMA를 사용한다. 일반적으로 �
 
 DMA에 대한 자세한 내용은 매뉴얼을 참고하자. 블럭다이어그램과 레지스터 정보를 보여주는데, 하드웨어에 능통한 사람이 아니라면 이해하기 쉽지않은 설명들이다. 일단 코드를 보면서 설명을 하겠다.
 
+![](https://raw.githubusercontent.com/FabLabSeoul/WingProject/7ff620dda717629cfa932456671f172fe615014d/Picture/USART_blockdiagram.jpg)
+
 Stm32F10x 계열의 MCU는 USART1, USART2 두 개의 USART모듈이 있다. USART1의 포트는 일반적으로 PA10,9 (Rx,Tx)로 한다. USART2의 포트는 PA3,2(Rx,Tx) 다. remapping하면 포트를 바꿀 수 있다.
 
+![](https://raw.githubusercontent.com/FabLabSeoul/WingProject/7ff620dda717629cfa932456671f172fe615014d/Picture/USART1%2C2%20remapping.png)
+
+
 GPIO 클럭을 초기화하고, 포트 속성을 설정하는 것은 일반적인 USART설정과 다를바 없다. [[Stm32 UART]]문서에 나와 있다. USART에서 DMA를 사용하려면 추가적으로 `USART_DMACmd()`함수와 `DMA_Cmd()`함수를 사용한다. 
+
 
 ### GPIO 초기화
 USART1을 초기화 한다. PA10,9(Rx,Tx)포트를 설정하고, 클럭을 설정한다. DMA를 사용할 것이니 DMA클럭도 설정한다.
@@ -60,6 +66,8 @@ void GPIO_Configuration(void)
 
 ### DMA 초기화
 DMA를 초기화 한다. DMA1_Channel4 채널을 Tx로 DMA1_Channel5를 Rx로 설정한다. 이 채널은 이미 정해져 있으니 다른것을 쓸 수 없다. 다시말하면 USART1_TX 는 DMA1_Channel4 채널이어야 하고, USART1_RX는 DMA1_Channel5 로 정해져 있다.
+
+![](https://raw.githubusercontent.com/FabLabSeoul/WingProject/7ff620dda717629cfa932456671f172fe615014d/Picture/DMA%20Channel%20Mapping.png)
 
 DMA1_Channel5의 DMA_Mode가 `DMA_Mode_Circular`인 것에 주목하자. 정보가 버퍼를 넘어가도 처음으로 다시 돌아오니, 주기적으로 버퍼를 가져오면 문제없이 시리얼 통신을 할 수 있다. 나머지 플래그들은 매뉴얼을 참조하자.
 
