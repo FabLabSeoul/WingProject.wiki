@@ -3,12 +3,85 @@
 
 시리얼통신을 처리하는 방법은 크게 세가지 방법이 있다. 하나는 플래그 값을 확인하면서 `while`문으로 프로그래밍하는 방법이 있고, 두 번째는 인터럽트를 설정해 정보를 주고받을 때마다 인터럽트에서 처리하는 방법이 있다. 그리고 마지막으로 이 글에서 설명할 DMA방식이 있다. 이 방법은 임시메모리를 만들어 시리얼통신으로 주고 받는 정보들을 메모리로 관리하는 방식이다. 형식이 있는 많은 종류의 정보들을 주고 받을려면 이러한 DMA 방식이 효율적이다.
 
-소스코드는 **STM32\stm32vldiscovery_package\Project\Examples\Serial_DMA** 폴더에 있다.
+소스코드는 **STM32\stm32vldiscovery_package\Project\Examples\Serial_DMA** 폴더에 있다. 이 예제는 USART1 PA10,9(Rx,Tx) 포트를 이용해서 시리얼 통신을 한다. 먼저 특정 문자열을 송신하고, 일정이상의 갯수만큼 입력을 받아, 받은 문자를 그대로 송신한다. 이렇게 계속 반복한다.
 
 DMA(Direct Memory Access) CPU를 거치지않고, 자체 컨트롤러에서 처리하기 때문에 속도가 빠르다.
 
+I2C통신이나 DAC, ADC 모듈에서도 DMA를 사용한다. 일반적으로 여러 정보를 하나의 모듈에서 처리할 때 DMA를 사용한다. 시리얼 통신 또한 마찬가지다. Rx,Tx로 주고받는 정보들을 버퍼에 담아 처리해야하기 때문이다.
+
 DMA에 대한 자세한 내용은 매뉴얼을 참고하자. 블럭다이어그램과 레지스터 정보를 보여주는데, 하드웨어에 능통한 사람이 아니라면 이해하기 쉽지않은 설명들이다. 일단 코드를 보면서 설명을 하겠다.
 
-Stm32F10x 계열의 MCU는 USART1, USART2 두 개의 USART모듈이 있다. 
+Stm32F10x 계열의 MCU는 USART1, USART2 두 개의 USART모듈이 있다. USART1의 포트는 일반적으로 PA10,9 (Rx,Tx)로 한다. USART2의 포트는 PA3,2(Rx,Tx) 다. remapping하면 포트를 바꿀 수 있다.
+
+GPIO 클럭을 초기화하고, 포트 속성을 설정하는 것은 일반적인 USART설정과 다를바 없다. [[Stm32 UART]]문서에 나와 있다. USART에서 DMA를 사용하려면 추가적으로 `USART_DMACmd()`함수와 `DMA_Cmd()`함수를 사용한다. 
+
+### USART 초기화
+USART1을 초기화 한다. PA10,9(Rx,Tx)포트를 설정하고, 클럭을 설정한다. DMA를 사용할 것이니 DMA클럭도 설정한다.
+
+```java
+void RCC_Configuration(void)
+{
+  // DMA clock enable
+  RCC_AHBPeriphClockCmd(RCC_AHBPeriph_DMA1, ENABLE);
+
+  // Enable GPIO clock
+  RCC_APB2PeriphClockCmd(RCC_APB2Periph_USART1 | RCC_APB2Periph_GPIOA | RCC_APB2Periph_AFIO, ENABLE);
+}
+
+void GPIO_Configuration(void)
+{
+  GPIO_InitTypeDef GPIO_InitStructure;
+	
+  /* Configure USART1 Rx as input floating */
+  GPIO_InitStructure.GPIO_Pin = GPIO_Pin_10;
+  GPIO_InitStructure.GPIO_Mode = GPIO_Mode_IN_FLOATING;
+  GPIO_Init(GPIOA, &GPIO_InitStructure);  
+  
+  /* Configure USART1 Tx as alternate function push-pull */
+  GPIO_InitStructure.GPIO_Pin = GPIO_Pin_9;
+  GPIO_InitStructure.GPIO_Speed = GPIO_Speed_50MHz;
+  GPIO_InitStructure.GPIO_Mode = GPIO_Mode_AF_PP;
+  GPIO_Init(GPIOA, &GPIO_InitStructure);
+}
+```
+
+
+### DMA 초기화
+DMA를 초기화 한다. DMA1_Channel4 채널을 Tx로 DMA1_Channel5를 Rx로 설정한다. 이 채널은 이미 정해져 있으니 다른것을 쓸 수 없다. 다시말하면 USART1_TX 는 DMA1_Channel4 채널이어야 하고, USART1_RX는 DMA1_Channel5 로 정해져 있다.
+
+DMA1_Channel5의 DMA_Mode가 `DMA_Mode_Circular`인 것에 주목하자. 정보가 버퍼를 넘어가도 처음으로 다시 돌아오니, 주기적으로 버퍼를 가져오면 문제없이 시리얼 통신을 할 수 있다. 나머지 플래그들은 매뉴얼을 참조하자.
+
+
+```java
+void DMA_Configuration(void)
+{
+  DMA_InitTypeDef DMA_InitStructure;
+
+  // USARTy_Tx_DMA_Channel (triggered by USARTy Tx event) Config
+  DMA_DeInit(DMA1_Channel4);	
+  DMA_InitStructure.DMA_PeripheralBaseAddr = (uint32_t)&USART1->DR;
+  DMA_InitStructure.DMA_MemoryBaseAddr = (uint32_t)TxBuffer1;
+  DMA_InitStructure.DMA_DIR = DMA_DIR_PeripheralDST;
+  DMA_InitStructure.DMA_BufferSize = TxBufferSize1;
+  DMA_InitStructure.DMA_PeripheralInc = DMA_PeripheralInc_Disable;
+  DMA_InitStructure.DMA_MemoryInc = DMA_MemoryInc_Enable;
+  DMA_InitStructure.DMA_PeripheralDataSize = DMA_PeripheralDataSize_Byte;
+  DMA_InitStructure.DMA_MemoryDataSize = DMA_MemoryDataSize_Byte;
+  DMA_InitStructure.DMA_Mode = DMA_Mode_Normal;
+  DMA_InitStructure.DMA_Priority = DMA_Priority_VeryHigh;
+  DMA_InitStructure.DMA_M2M = DMA_M2M_Disable;
+  DMA_Init(DMA1_Channel4, &DMA_InitStructure);
+  
+  // USARTy_Rx_DMA_Channel (triggered by USARTy Rx event) Config
+  DMA_DeInit(DMA1_Channel5);
+  DMA_InitStructure.DMA_PeripheralBaseAddr = (uint32_t)&USART1->DR;
+  DMA_InitStructure.DMA_MemoryBaseAddr = (uint32_t)RxBuffer1;
+  DMA_InitStructure.DMA_DIR = DMA_DIR_PeripheralSRC;
+  DMA_InitStructure.DMA_BufferSize = TxBufferSize1;
+  DMA_InitStructure.DMA_Mode = DMA_Mode_Circular;	
+  DMA_Init(DMA1_Channel5, &DMA_InitStructure);
+}
+```
+
 
 
