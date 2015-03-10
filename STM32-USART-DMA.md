@@ -106,6 +106,8 @@ void DMA_Configuration(void)
 ### USART 초기화
 USART1 옵션을 설정하고, 활성화 한다. `USART_DMACmd()`함수와 `DMA_Cmd()`함수로 DMA를 설정하고, 활성화 한다.
 
+`DMA_Cmd(DMA1_Channel4, ENABLE);`가 실행되는 순간 시리얼 송신을 시작한다.
+
 ```java
   // USART1 초기화	
   USART_InitTypeDef USART_InitStructure;
@@ -127,5 +129,52 @@ USART1 옵션을 설정하고, 활성화 한다. `USART_DMACmd()`함수와 `DMA_
   // Enable USART1 DMA TX, RX Channel
   DMA_Cmd(DMA1_Channel4, ENABLE);
   DMA_Cmd(DMA1_Channel5, ENABLE);
+```
+
+### 매인루프
+TxBuffer1[] 정보를 시리얼 송신하고, RxBuffer1[]에 정보를 저장하고 있다. `DMA_GetFlagStatus()`함수는 DMA 상태를 얻어오는 함수다. `DMA_GetFlagStatus(DMA1_FLAG_TC4)` 코드는 DMA1_Channel4가 메모리를 모두 복사했는지를 알아보는 함수다. TC는 transmit complete의 약자다. `DMA_GetFlagStatus(DMA1_FLAG_TC5)`코드도 마찬가지다. 
+
+송수신이 모두 끝났으면, 받은 정보가 RxBuffer1에 저장되어 있을테니, 그 정보를 그대로 TxBuffer1에 저장하고, 다시 송신한다. 
+
+주의해야 될 점은 DMA가 자기역할이 끝나면 정보가 변경되어 있다는 점이다. 일단 송수신 크기 값이 바뀐 상태이고, baseAddress도 바뀐상태다. 이 값을 원래대로 복구한 다음  `DMA_Cmd()`함수로 재활성화 하면된다. 
+
+그리고 DMA transfer를 진행하면서 여러 플래그가 설정되었던 것을 `DMA_ClearITPendingBit()`함수로 초기화한다.
+
+
+```java
+while(1)
+{
+   int i=0;
+   while (DMA_GetFlagStatus(DMA1_FLAG_TC4) == RESET)
+   {
+   }
+
+	// Wait until USARTy RX DMA1 Channel Transfer Complete 
+	while (DMA_GetFlagStatus(DMA1_FLAG_TC5) == RESET)
+	{
+	}
+
+	// TxBufferSize1 길이 만큼 시리얼 입력을 받은 후에 똑같은 문자열을 다시 보낸다.
+	// 그리고, 다시 시리얼입력을 들어 올 때 까지 대기한다.
+		
+	for (i=0; i < TxBufferSize1; ++i)
+	{
+		TxBuffer1[ i] = RxBuffer1[ i];
+	}
+
+		
+    DMA_ClearITPendingBit(DMA1_IT_TC4);
+    DMA_ClearITPendingBit(DMA1_IT_TC5);
+    DMA_Cmd(DMA1_Channel4, DISABLE);
+		
+    uartStartTxDMA(DMA1_Channel4);
+}
+
+void uartStartTxDMA(DMA_Channel_TypeDef *txDMAChannel)
+{
+    txDMAChannel->CMAR = (uint32_t)TxBuffer1;
+    txDMAChannel->CNDTR = TxBufferSize1;
+    DMA_Cmd(txDMAChannel, ENABLE);
+}
 ```
 
