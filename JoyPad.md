@@ -14,6 +14,12 @@ Cyvox의 두 아날로그 스틱을 이용한다.
 
 
 JoyPad는 Windows API를 이용해서 구현한다. 예전에는 DirectX Input을 이용했지만, 최근에 더 쉽게 할 수있는 인터페이스가 개발된듯 하다.
+- http://www.codeproject.com/Articles/185522/Using-the-Raw-Input-API-to-Process-Joystick-Input
 
+RegisterRawInputDevices 함수 설명. 한글
+- http://egloos.zum.com/javahawk/v/10855658
+	- 조이스틱 뿐만아니라 마우스나 키보드도 가능하다.
 
+RegisterRawInputDevices 레퍼런스
+- https://msdn.microsoft.com/en-us/library/windows/desktop/ms645600(v=vs.85).aspx
 
