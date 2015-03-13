@@ -1,3 +1,4 @@
+예제 소스는 **VisualStudio\JoyPad** 에 있다.
 
 Cyvox Dx를 이용해서 큐브를 제어한다. (가장 저렴해서~)
 
@@ -12,8 +13,9 @@ Cyvox의 두 아날로그 스틱을 이용한다.
  - 오른쪽 스틱 + Right Shoulder 버튼 : 큐브 앞면이 수직 축으로 회전한다.
  - 왼쪽 스틱 + Right Shoulder 버튼: 큐브의 앞면 축을 중심을 회전한다.
 
+===============================================
 
-JoyPad는 Windows API를 이용해서 구현한다. 예전에는 DirectX Input을 이용했지만, 최근에 더 쉽게 할 수있는 인터페이스가 개발된듯 하다.
+JoyPad는 Windows API를 이용해서 구현한다. 예전에는 DirectX Input을 이용했지만, 최근에 더 쉽게 할 수있는 인터페이스가 개발되었다.
 - http://www.codeproject.com/Articles/185522/Using-the-Raw-Input-API-to-Process-Joystick-Input
 
 RegisterRawInputDevices 함수 설명. 한글
