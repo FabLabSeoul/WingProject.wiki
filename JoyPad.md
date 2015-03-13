@@ -1,2 +1,12 @@
 
-Joypad
+Cyvox Dx를 이용해서 큐브를 제어한다. (가장 저렴해서~)
+
+Cyvox의 두 아날로그 스틱을 이용한다.
+
+- Headless 조종
+ - 왼쪽 스틱: 수평 이동, 수평면 x,y축에 대응해서 움직임
+ - 왼쪽 스틱 + Left Shoulder 버튼 : 수직 이동, 수직면 y,z축에 대응해서 움직임
+ - 오른쪽 스틱: headless 회전
+ - 오른쪽 스틱 + Right Shoulder 버튼 : 큐브 앞면이 수직 축으로 회전한다.
+ - 왼쪽 스틱 + Right Shoulder 버튼: 큐브의 앞면 축을 중심을 회전한다.
+
