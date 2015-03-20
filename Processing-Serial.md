@@ -4,7 +4,7 @@ Processing 프로그램에서 Serial 정보를 파싱하는 부분을 정리한�
 시리얼로 "Start,123,aaa,bbb,ccc,ddd" 형태의 정보가 넘어올 때, 파싱하는 법.
 
 ```java
-String message = myPort.readStringUntil(10); 
+String message = myPort.readStringUntil(lf); 
 if (message != null)
 {
     String [] data  = message.split(","); // 콤마(,) 를 이용하여 받은 데이터를 자른다. 
