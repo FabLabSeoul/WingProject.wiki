@@ -21,3 +21,5 @@ JoyPad는 Windows API를 이용해서 구현한다. 예전에는 DirectX Input�
 - 국내 개발자 블로그 (조이스틱 뿐만아니라 마우스나 키보드도 가능하다.)
     - http://egloos.zum.com/javahawk/v/10855658
 
+- Windows Visual Studio를 이용한 예제
+    - **VisualStudio\JoyPad** 경로에 있다.
