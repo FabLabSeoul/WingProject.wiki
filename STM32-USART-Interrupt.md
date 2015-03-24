@@ -105,4 +105,5 @@ void SendSerial(uint8_t buffer[], uint8_t size)
 
 =============================
 ###레퍼런스
+- 예제 **STM32\STM32F10x_StdPeriph_Lib_V3.3.0\Project\STM32F10x_StdPeriph_Examples\USART\Interrupt**
 - http://poohyhoh.blogspot.kr/2010/08/arm-cortex-m3-stm32-nvic-priority-group.html
