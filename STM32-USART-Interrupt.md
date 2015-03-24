@@ -102,6 +102,42 @@ void SendSerial(uint8_t buffer[], uint8_t size)
 
 `USART_GetITStatus(USART1, USART_IT_TXE)` 함수는 `USART_ITConfig(USART1, USART_IT_TXE, ENABLE)` 호출 되었다면 항상 TRUE를 반환하기 때문에, 정보를 모두 송신하면 인터럽트를 끄는게 좋다. 
 
+`main()` 함수는 다음과 같다.
+```java
+int main()
+{
+  /* System Clocks Configuration */
+  RCC_Configuration();
+ 
+  /* NVIC configuration */
+  NVIC_Configuration();
+
+  /* Configure the GPIO ports */
+  GPIO_Configuration();	
+
+  // USART1 초기화	
+  USART_InitStructure.USART_BaudRate = 9600;
+  USART_InitStructure.USART_WordLength = USART_WordLength_8b;
+  USART_InitStructure.USART_StopBits = USART_StopBits_1;
+  USART_InitStructure.USART_Parity = USART_Parity_No;
+  USART_InitStructure.USART_HardwareFlowControl = USART_HardwareFlowControl_None;
+  USART_InitStructure.USART_Mode = USART_Mode_Rx | USART_Mode_Tx;	
+	
+  USART_Init(USART1, &USART_InitStructure);
+	
+  /* Enable USART1 Receive and Transmit interrupts */
+  USART_ITConfig(USART1, USART_IT_RXNE, ENABLE);
+  USART_ITConfig(USART1, USART_IT_TXE, ENABLE);
+	
+	
+  // Enable USART1
+  USART_Cmd(USART1, ENABLE);
+
+	while (1)
+	{
+	}	
+}
+```
 
 =============================
 ###레퍼런스
