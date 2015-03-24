@@ -129,13 +129,12 @@ int main()
   USART_ITConfig(USART1, USART_IT_RXNE, ENABLE);
   USART_ITConfig(USART1, USART_IT_TXE, ENABLE);
 	
-	
   // Enable USART1
   USART_Cmd(USART1, ENABLE);
 
-	while (1)
-	{
-	}	
+  while (1)
+  {
+  }	
 }
 ```
 
