@@ -10,5 +10,6 @@
         * [[BaseFlight-MPU-6050---HMC5883L]]
         * [[BaseFlight printf]]
         * [[BaseFlight_USART]]
+    * [[참고 자료]]
 * [[부품 리스트]]
-* [[참고자료]]
+
