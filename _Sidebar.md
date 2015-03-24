@@ -3,13 +3,5 @@
 * [[전자부]]
 * [[연출]]
 * [[제어 소프트웨어부]]
-    * BaseFlight
-        * [[BaseFlight HMC5883L]]
-        * [[BaseFlight i2c]]
-        * [[BaseFlight MPU 6050]]
-        * [[BaseFlight-MPU-6050---HMC5883L]]
-        * [[BaseFlight printf]]
-        * [[BaseFlight_USART]]
-    * [[참고 자료]]
 * [[부품 리스트]]
 
