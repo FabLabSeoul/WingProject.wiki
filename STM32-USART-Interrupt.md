@@ -98,9 +98,9 @@ void SendSerial(uint8_t buffer[], uint8_t size)
 }
 ```
 
-`USART_GetITStatus(USART1, USART_IT_RXNE)` 함수를 이용해 시리얼통신을 통해 정보를 받았는지 판단 할 수 있다.
+`USART_GetITStatus(USART1, USART_IT_RXNE)` 함수를 이용해 시리얼통신을 통해 정보를 받았는지 판단 할 수 있다. 코드에서는 정보를 받을 때마다 버퍼에 저장하는 것을 볼 수 있다. 
 
-`USART_GetITStatus(USART1, USART_IT_TXE)` 함수는 `USART_ITConfig(USART1, USART_IT_TXE, ENABLE)` 되었다면 항상 TRUE를 반환하기 때문에, 정보를 모두 송신하면 인터럽트를 끄는게 좋다.
+`USART_GetITStatus(USART1, USART_IT_TXE)` 함수는 `USART_ITConfig(USART1, USART_IT_TXE, ENABLE)` 호출 되었다면 항상 TRUE를 반환하기 때문에, 정보를 모두 송신하면 인터럽트를 끄는게 좋다. 
 
 
 =============================
