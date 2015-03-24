@@ -27,12 +27,14 @@ void NVIC_Configuration(void)
 }
 ```
 
-Stm32에서는 USART1_IRQn, USART2_IRQn, USART3_IRQn의 인터럽트를 설정할 수 있다. 그리고, 시리얼을 보낼 때와 받을 때 각각 따로 인터럽트를 받을 수 있다. 
+Stm32에서는 USART1_IRQn, USART2_IRQn, USART3_IRQn의 인터럽트를 설정할 수 있다. 인터럽트는 우선순위에 따라 무엇을 먼저 호출 할지를 결정할 수 있다. 일반적으로 NVIC_IRQChannelPreemptionPriority 에는 같은 분류끼리 같은 값으로 설정하고, NVIC_IRQChannelSubPriority 에서 우선순위를 정하게 된다. 작은 값 일수록 먼저 호출된다.
+
+그리고, 시리얼을 보낼 때와 받을 때 각각 따로 인터럽트를 받을 수 있다. 
 
 ```java
-  /* Enable USART1 Receive and Transmit interrupts */
-  USART_ITConfig(USART1, USART_IT_RXNE, ENABLE);
-  USART_ITConfig(USART1, USART_IT_TXE, ENABLE);
+/* Enable USART1 Receive and Transmit interrupts */
+USART_ITConfig(USART1, USART_IT_RXNE, ENABLE);
+USART_ITConfig(USART1, USART_IT_TXE, ENABLE);
 ```
 
 
