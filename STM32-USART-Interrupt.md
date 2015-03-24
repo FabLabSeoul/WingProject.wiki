@@ -29,16 +29,78 @@ void NVIC_Configuration(void)
 
 Stm32에서는 USART1_IRQn, USART2_IRQn, USART3_IRQn의 인터럽트를 설정할 수 있다. 인터럽트는 우선순위에 따라 무엇을 먼저 호출 할지를 결정할 수 있다. 일반적으로 NVIC_IRQChannelPreemptionPriority 에는 같은 분류끼리 같은 값으로 설정하고, NVIC_IRQChannelSubPriority 에서 우선순위를 정하게 된다. 작은 값 일수록 먼저 호출된다.
 
-우선순위에 관련된 자세한 내용은 이 글을 참조하자. 잘 설명되어 있다.
+우선순위에 관련된 자세한 내용은 이 글을 참조하자.
 - http://poohyhoh.blogspot.kr/2010/08/arm-cortex-m3-stm32-nvic-priority-group.html
 
-그리고, 시리얼을 보낼 때와 받을 때 각각 따로 인터럽트를 받을 수 있다. 
+그리고, 시리얼을 보낼 때와 받을 때 각각 따로 인터럽트를 받을 수 있다. 코드는 다음과 같다. 
 
 ```java
 /* Enable USART1 Receive and Transmit interrupts */
 USART_ITConfig(USART1, USART_IT_RXNE, ENABLE);
 USART_ITConfig(USART1, USART_IT_TXE, ENABLE);
 ```
+
+###인터럽트
+USART1 인터럽트가 발생되면, `void USART1_IRQHandler(void)` 함수가 호출된다. USART2 인터럽트가 발생되면 `void USART2_IRQHandler(void)` 함수가 호출된다. USART3 도 마찬가지다. 개발자는 이 함수를 그대로 구현하면 된다. 간혹 stm32f10x_it.c 파일에 이미 함수가 구현된 경우가 있는데, 컴파일 오류를 피하려면, 기존 인터럽트 함수는 지우고, 새로 구현하면 된다.
+
+인터럽트는 `USART_ITConfig()`함수를 호출해서 인터럽트를 활성화하는 순간부터, Transmitter 인터럽트는 바로 호출된다. 더이상 정보를 보낼게 없다면, USART_IT_TXE 인터럽트는 끄는게 좋다. 반대로 Receiver 인터럽트는 정보를 받을 때만 호출된다. 그러니 큰 문제가 없다면, USART_IT_RXNE 인터럽트는 계속 켜놓는게 좋다.
+
+```java
+
+/**
+  * @brief  This function handles USARTy global interrupt request.
+  * @param  None
+  * @retval None
+  */
+void USART1_IRQHandler(void)
+{
+  // 시리얼로 부터 받은 정보를 계속 저장한다.
+  if(USART_GetITStatus(USART1, USART_IT_RXNE) != RESET)
+  {
+    /* Read one byte from the receive data register */
+    RxBuffer[RxCounter++] = USART_ReceiveData(USART1);
+
+    if(RxCounter == NbrOfDataToRead)
+    {
+        // NbrOfDataToRead 만큼 정보를 받았다면, 그대로 전송한다.
+	    SendSerial(RxBuffer, RxCounter);
+	    RxCounter = 0;			
+    }
+  }
+  
+	// 시리얼로 데이타를 모두 보내면, 인터럽트를 끈다.
+  if(USART_GetITStatus(USART1, USART_IT_TXE) != RESET)
+  {   
+    /* Write one byte to the transmit data register */
+    USART_SendData(USART1, TxBuffer[TxCounter++]);
+
+    if(TxCounter == NbrOfDataToTransfer)
+    {
+      /* Disable the USART1 Transmit interrupt */
+      USART_ITConfig(USART1, USART_IT_TXE, DISABLE);
+    }    
+  }
+}
+
+void SendSerial(uint8_t buffer[], uint8_t size)
+{
+	int i=0;
+	
+	TxCounter = 0;
+	NbrOfDataToTransfer = size;
+
+	for (i=0; i < size; ++i)
+	{
+		TxBuffer[ i] = buffer[ i];
+	}			
+
+	USART_ITConfig(USART1, USART_IT_TXE, ENABLE);
+}
+```
+
+`USART_GetITStatus(USART1, USART_IT_RXNE)` 함수를 이용해 시리얼통신을 통해 정보를 받았는지 판단 할 수 있다.
+
+`USART_GetITStatus(USART1, USART_IT_TXE)` 함수는 `USART_ITConfig(USART1, USART_IT_TXE, ENABLE)` 되었다면 항상 TRUE를 반환하기 때문에, 정보를 모두 송신하면 인터럽트를 끄는게 좋다.
 
 
 =============================
