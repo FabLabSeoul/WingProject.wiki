@@ -27,3 +27,6 @@ uint16_t adcGetChannel(uint8_t channel);
 
 헤더 파일에서 보이듯이, drv_adc는 밧데리와 다른 주변기기들을 모니터링하기 위해 쓰인다. A/D컨버터에 DMA를 이용해서 여러 채널로 A/D변환을 하고 있다.
 
+drv_adc_config_t 구조체의 `powerAdcChannel`, `rssiAdcChannel` 변수는 모두 0 으로 초기화 된 상태라, 프로그램에서 아무 영향을 미치지 못한다.
+
+
