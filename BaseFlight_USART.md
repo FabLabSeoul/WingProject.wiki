@@ -87,8 +87,8 @@ typedef struct {
     serialPort_t port; // 시리얼 통신 포트 정보
 
     // FIXME these are uart specific and do not belong in here
-    DMA_Channel_TypeDef *rxDMAChannel;
-    DMA_Channel_TypeDef *txDMAChannel;
+    DMA_Channel_TypeDef *rxDMAChannel; // receiver DMA 채널 포인터
+    DMA_Channel_TypeDef *txDMAChannel; // transmitter DMA 채널 포인터
 
     uint32_t rxDMAIrq;
     uint32_t txDMAIrq;
@@ -104,9 +104,48 @@ typedef struct {
 
 시리얼통신에 관련된 정보는 `serialPort_t port;`에서 관리한다. uartPort_t는 DMA, Interrupt를 제어를 위한 객체라고 보면 된다.
 
+### drv_uart 헤더 파일
+```java
+#pragma once
 
+#define UART_BUFFER_SIZE    64
 
+#define UART1_RX_BUFFER_SIZE    256
+#define UART1_TX_BUFFER_SIZE    256
+#define UART2_RX_BUFFER_SIZE    128
+#define UART2_TX_BUFFER_SIZE    64
+#define UART3_RX_BUFFER_SIZE    256
+#define UART3_TX_BUFFER_SIZE    256
+#define MAX_SERIAL_PORTS        3
 
+// FIXME this is a uart_t really.  Move the generic properties into a separate structure (serialPort_t) and update the code to use it
+typedef struct {
+    serialPort_t port;
+
+    // FIXME these are uart specific and do not belong in here
+    DMA_Channel_TypeDef *rxDMAChannel; // receiver DMA 채널 포인터
+    DMA_Channel_TypeDef *txDMAChannel; // transmitter DMA 채널 포인터
+
+    uint32_t rxDMAIrq;
+    uint32_t txDMAIrq;
+
+    uint32_t rxDMAPos; // DMA reciever일 때, 버퍼를 읽을 위치를 나타낸다.
+    bool txDMAEmpty; // DMA buffer가 비어있을 때 true가 된다.
+
+    USART_TypeDef *USARTx;
+} uartPort_t;
+
+extern const struct serialPortVTable uartVTable[];
+
+serialPort_t *uartOpen(USART_TypeDef *USARTx, serialReceiveCallbackPtr callback, uint32_t baudRate, portMode_t mode);
+
+// serialPort API
+void uartWrite(serialPort_t *instance, uint8_t ch);
+uint8_t uartTotalBytesWaiting(serialPort_t *instance);
+uint8_t uartRead(serialPort_t *instance);
+void uartSetBaudRate(serialPort_t *s, uint32_t baudRate);
+bool isUartTransmitBufferEmpty(serialPort_t *s);
+```
 
 
 
