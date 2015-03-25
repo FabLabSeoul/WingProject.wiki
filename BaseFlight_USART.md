@@ -147,7 +147,7 @@ void uartSetBaudRate(serialPort_t *s, uint32_t baudRate);
 bool isUartTransmitBufferEmpty(serialPort_t *s);
 ```
 
+시리얼포트를 생성하는 함수는 `uartOpen()` 다. USART1,2,3 포트에 따라 다르게 생성되는데, baseflight는 각 USART포트마다 정해진 역할이 있는 듯하다. 공용 usart 라이브러리로 쓰고 싶다면, `serialUSART1,2,3()` 함수를 수정해줘야 한다.
 
-
-
+`serialUSART1()`로 시리얼포트가 생성되었다면, Transmitter는 DMA channel4 로 동작한다. DMA1_Channel4_IRQn 으로 DMA 인터럽트로 제어 된다. receiver는 DMA로 동작한다. 시리얼통신으로 부터 받은 정보를 가져오려면, uartPort_t.rxDMAPos를 이용해야한다. rxDMAPos는 통신으로부터 읽을 정보 개수를 뜻하며, `read()` 함수를 호출 할 때마다 -1 씩 줄어든다. rxDMAPos 값과는 다르게 실제 버퍼에서 정보를 가져올 때는 0 ~ buffersize 순으로 가져오게 된다. 자세한 내용은 `uartRead()`함수에서 확인하자.
 
