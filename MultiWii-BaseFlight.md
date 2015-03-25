@@ -7,6 +7,7 @@ MultiWii BaseFlight 깃허브 주소 https://github.com/multiwii/baseflight
 
 BaseFlight를 분석한 내용은 여기에 하나씩 정리해서 옮겨놓는다.
 
+- [[BaseFlight ADC]]
 - [[BaseFlight printf]]
 - [[BaseFlight i2c]]
 - [[BaseFlight HMC5883L]]
