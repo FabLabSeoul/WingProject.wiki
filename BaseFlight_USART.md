@@ -54,7 +54,10 @@ mode, baudRate 변수로 쓰기용, 읽기용 타입을 결정하며, Serial Bau
 시리얼통신을 위해 버퍼를 사용하고 있다. 버퍼는 Ring형태이며, xxBufferHead 변수가 정보가 저장될 index를 가르키며, xxBufferTail은 첫 번째 정보가 저장된 index를 가르킨다. 예를들어 버퍼정보를 transmitt한다면, Tail index부터 Head index까지 하나씩 전송하게 된다. 모든 버퍼가 전송 되었다면, Tail index == Head index 상태가 된다. 이 비교로 버퍼가 비어있는지 판단한다.
 
 
-C언어로 C++의 virtual function을 흉내낸 구조체 `serialPortVTable`이 있다. 이 예제에서는 똑같은 함수만 사용할 것이기 때문에, 이 구조체는 쓰이고는 있지만, 제대로 쓰고 있지는 않다.
+C언어로 C++의 virtual function을 흉내낸 함수 포인터 구조체 `serialPortVTable`이 있다. 이 예제에서는 똑같은 함수만 사용할 것이기 때문에, 이 구조체는 쓰고는 있지만, 제대로 쓰지 않고 있다.
+
+`serialPortVTable`은 시리얼 read, write와 시리얼 통신 상태를 설정하고, 얻어오는 함수포인터 모음 구조체다.
+
 ```java
 struct serialPortVTable {
     void (*serialWrite)(serialPort_t *instance, uint8_t ch);
@@ -77,7 +80,7 @@ drv_serial.c 에서는 drv_uart.c,h 라이브러리에 있는 함수들을 래�
 
 
 ### drv_uart.c,h
-USART 통신을 위한 핵심 구조체가 선언되어있다.
+USART 통신을 위한 핵심 구조체가 선언되어있고, 시리얼포트를 생성하고, DMA, Interrupt를 생성하고, 인터럽트를 처리하는 코드가 있다. 다시말하면, 시리얼통신의 핵심 코드가 이 라이브러리에 있다.
 
 ```java
 typedef struct {
@@ -100,7 +103,6 @@ typedef struct {
 구조체 uartPort_t는 DMA방식과 Interrupt 방식 모두를 사용할 수 있게 설계되어 있다. 자세히 얘기하자면 rxDMAChannel 이 NULL이라면 인터럽트 방식을 사용하고, NULL이 아니라면 DMA방식을 사용해 시리얼통신을 한다.
 
 시리얼통신에 관련된 정보는 `serialPort_t port;`에서 관리한다. uartPort_t는 DMA, Interrupt를 제어를 위한 객체라고 보면 된다.
-
 
 
 
