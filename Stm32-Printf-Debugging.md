@@ -12,4 +12,4 @@ printf()함수를 너무 남발할 경우 문제가 생길 수 있다. Stm32 Val
 이 부분은 좀더 연구와 이해가 필요한 부분이라 자세한 설명은 나중에 하겠다.
 
 ===================================================
-Stm32 Value line discovery보드에서 바로 컴퓨터로 시리얼을 연결하려면 [[Stm32 Serial Debugging]]문서를 보자.
+* Stm32 Value line discovery보드에서 바로 컴퓨터로 시리얼을 연결하려면 [[Stm32 Serial Debugging]]문서를 보자.
