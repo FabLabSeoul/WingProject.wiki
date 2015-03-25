@@ -1,5 +1,5 @@
 
-오픈소스 Multiwii BaseFlight의 USART 라이브러리를 분석한 글이다.
+오픈소스 Multiwii BaseFlight의 USART 라이브러리를 분석한 글이다. 자세한 내용보다는 개념적으로 설명한다. 자세히 알고 싶다면 소스를 보자.
 
 이 글은 Stm32 value line discovery 보드를 토대로 하고 있다.
 
