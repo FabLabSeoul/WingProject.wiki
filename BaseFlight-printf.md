@@ -13,6 +13,15 @@ baseflight 라이브러리 없이 printf를 쓰고 싶다면, USE_LAME_PRINTF �
 
 
 ```java
+#include <stdio.h>
+
+#ifndef __CC_ARM
+// only need this garbage on gcc
+#define USE_LAME_PRINTF
+#include "printf.h"
+#endif
+
+
 #ifdef USE_LAME_PRINTF
 // gcc/GNU version
 static void _putc(void *p, char c)
