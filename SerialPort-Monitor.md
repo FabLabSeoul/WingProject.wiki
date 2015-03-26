@@ -5,3 +5,5 @@ VisualStudio 2013, MFC로 제작한 프로그램이다. 쓸만한 시리얼포�
 
 파일 경로는 **VisualStudio\SerialMonitor** 에 있다.
 
+
+![](https://raw.githubusercontent.com/FabLabSeoul/WingProject/cdda80f0e0dd0a5d63a0ec9e0fee619ccb63ab4c/Picture/serial%20monitor.png)
