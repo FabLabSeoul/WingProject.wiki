@@ -5,5 +5,7 @@ VisualStudio 2013, MFC로 제작한 프로그램이다. 쓸만한 시리얼포�
 
 소스 파일 경로는 **VisualStudio\SerialMonitor** 에 있다.
 
+포트 단자와 보드 레이트를 입력받아 시리얼포트와 연결한다.
+
 
 ![](https://raw.githubusercontent.com/FabLabSeoul/WingProject/cdda80f0e0dd0a5d63a0ec9e0fee619ccb63ab4c/Picture/serial%20monitor.png)
