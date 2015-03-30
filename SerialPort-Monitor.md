@@ -9,3 +9,8 @@ VisualStudio 2013, MFC로 제작한 프로그램이다. 쓸만한 시리얼포�
 
 
 ![](https://raw.githubusercontent.com/FabLabSeoul/WingProject/cdda80f0e0dd0a5d63a0ec9e0fee619ccb63ab4c/Picture/serial%20monitor.png)
+
+
+그래프를 출력하는 기능을 추가했다.
+
+![](https://raw.githubusercontent.com/FabLabSeoul/WingProject/e6bf72e48bac1333e01a212fc877197528083c2a/Picture/serial%20monitor2.png)
