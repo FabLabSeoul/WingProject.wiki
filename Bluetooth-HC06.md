@@ -1,9 +1,11 @@
+![](http://img01.taobaocdn.com/imgextra/i1/12774208/T2pIFuXmpNXXXXXXXX_!!12774208.jpg)
 Bluetooth HC-06
 
 ### HC-06 슬래이브 <-> PC 통신
 
 잘 설명된 문서
-- http://www.hardcopyworld.com/ngine/aduino/index.php/archives/177
+- (한글) http://www.hardcopyworld.com/ngine/aduino/index.php/archives/177
+- (영문 best) http://mcuoneclipse.com/2013/06/19/using-the-hc-06-bluetooth-module/
 - http://www.instructables.com/id/Cheap-2-Way-Bluetooth-Connection-Between-Arduino-a/
 
 
@@ -40,6 +42,5 @@ Bluetooth HC-06
 
 두 모듈간에 페이링코드가 같으면, 자동 페어링된다.
 - http://www.hobbyist.co.nz/?q=bluetooth-module-master
-
 
 
