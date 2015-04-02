@@ -40,7 +40,7 @@ Bluetooth HC-06
 
 ### HC-06 마스터 <-> 슬래이브 간 통신.
 
-두 모듈간에 페이링코드가 같으면, 자동 페어링된다.
+두 모듈간에 페이링코드가 같으면, 자동 페어링된다. 페어링코드는 AT+PINxxxx 명령어로 바꿀 수 있다.
 - http://www.hobbyist.co.nz/?q=bluetooth-module-master
 
 
