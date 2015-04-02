@@ -14,3 +14,9 @@ VisualStudio 2013, MFC로 제작한 프로그램이다. 쓸만한 시리얼포�
 그래프를 출력하는 기능을 추가했다. 통신으로 넘어온 문자열을 파싱해서, 필요한 값을 그래프로 출력하는 기능이 있다. 이로써, 형식을 가진 모든 시리얼통신 정보를 그래프로 그려낼 수 있다.
 
 ![](https://raw.githubusercontent.com/FabLabSeoul/WingProject/e6bf72e48bac1333e01a212fc877197528083c2a/Picture/serial%20monitor2.png)
+
+=====================================
+### 참고
+- 시리얼포트 열거
+    - http://www.codeproject.com/Articles/293273/Ready-to-use-serial-port-enumeration-list-box
+
