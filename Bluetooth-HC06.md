@@ -1,2 +1,2 @@
-Bluetooth HC06
+Bluetooth HC-06
 
