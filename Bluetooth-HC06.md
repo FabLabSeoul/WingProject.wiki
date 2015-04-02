@@ -4,7 +4,7 @@ Bluetooth HC-06
 ### HC-06 슬래이브 <-> PC 통신
 
 잘 설명된 문서
-- (한글) http://www.hardcopyworld.com/ngine/aduino/index.php/archives/177
+- (한글) http://dev.re.kr/m/post/36
 - (영문 best) http://mcuoneclipse.com/2013/06/19/using-the-hc-06-bluetooth-module/
 - http://www.instructables.com/id/Cheap-2-Way-Bluetooth-Connection-Between-Arduino-a/
 
