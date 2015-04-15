@@ -8,12 +8,21 @@ Stm32 에서 타이머를 쓸 때 주의해야 될 점은, 매인 클럭으로 �
 
 간단하게 살펴보면, Stm32vldiscovery는 24MHz MPU 다. 1초에 24,000,000번 펄스가 발생한다는 의미다. 만약 이 펄스를 통해 밀리세컨드 단위로 카운팅을 하고 싶다면 24MHz에 24000 을 나눠주면 된다. 다시말하면, 24,000번 펄스마다 한번씩 카운터를 증가시키면 된다는 의미다. 이 때 24,000 값을 prescaler 이라고 말한다. 정확히는 24000-1 을 한 값, 23999 값을 prescale 값으로 넣어주면, 타이머 카운터는 정확히 밀리세컨드 단위로 카운터가 올라가게 된다.
 
-그렇다면 4초마다 한 번씩 이벤트를 받고 싶다면 어떻게 해야할까? 위에 설명한대로 계산해서하면 되지만, 복잡하다. 그래서 나온게 period 다. 미리 prescaler 값을 타이머 카운터가 올라가게 만든다면, 일반적으로 밀리세컨드 단위로 한다. period 값으로 주기를 정할 수 있다. 4초 후에 인터럽트를 받고 싶다면, period를 4000 으로 설정하면 된다. prescaler를 24,000 으로 설정했을 때의 얘기다. 
+그렇다면 4초마다 한 번씩 이벤트를 받고 싶다면 어떻게 해야할까? 위에 설명한대로 계산해서하면 되지만, 복잡하다. 그래서 나온게 period 다. 미리 prescaler 값을 정한 후, 타이머 카운터에 맞게 period를 설정하면 된다. 일반적으로 밀리세컨드 단위로 타이머 카운터가 올라가게 prescaler값을 설정한다. 그 후, period 값으로 주기를 정한다. 4초 후에 인터럽트를 받고 싶다면, period를 4000 으로 설정하면 된다. prescaler를 24,000 으로 설정했을 때의 얘기다. 
+
+Stm32F100 이상의 72MHz MPU도 마찬가지다. 똑같은 계산법을 통해 타이머 인터럽트를 받을 수 있다.
 
 
+### TIM3 를 동작하게 하는 클럭 설정
+TIM3는 APB1에 속한다. TIM1,2,3,4 ~ 에 따라 APB 종류가 달라진다. 자세한 내용은 매뉴얼을 참고하자.
+- APB1 : TIM2,3,4
+- APB2 : TIM1
 
+```java
+ RCC_APB1PeriphClockCmd(RCC_APB1Periph_TIM3, ENABLE);
+```
 
-타이머를 초기화하는 코드.
+### 타이머를 초기화하는 코드.
 
 ```java
 TIM_TimeBaseStructure.TIM_Prescaler = 24000 - 1; // 1 milli second 마다 clock 이 발생한다. (24MHz / 24K) 
@@ -26,6 +35,21 @@ TIM_TimeBaseInit(TIM3, &TIM_TimeBaseStructure);
 ```
 
 
+### 타이머 카운터가 period 만큼 채워질 때, 인터럽트 발생시키기
+```java
+NVIC_InitStructure.NVIC_IRQChannel = TIM3_IRQn;
+NVIC_InitStructure.NVIC_IRQChannelPreemptionPriority = 1;
+NVIC_InitStructure.NVIC_IRQChannelSubPriority = 1;
+NVIC_InitStructure.NVIC_IRQChannelCmd = ENABLE;
+NVIC_Init(&NVIC_InitStructure);
+```
+
+### 타이머 시작과 동시에 인터럽트 설정도 한다.
+```java
+TIM_ITConfig(TIM3, TIM_IT_Update, ENABLE);	
+TIM_Cmd(TIM3, ENABLE);
+```
+
 
 ======================================
 ### 참고
@@ -36,4 +60,3 @@ TIM_TimeBaseInit(TIM3, &TIM_TimeBaseStructure);
 
 - 한글로 된 디테일한 설명
     - http://embejide.tistory.com/86
-
