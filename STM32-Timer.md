@@ -68,6 +68,8 @@ void TIM3_IRQHandler(void)
 ```
 
 ### 전체 소스코드
+1초 마다 한 번씩 LED3,4가 깜빡거린다.
+
 
 ```java
 
