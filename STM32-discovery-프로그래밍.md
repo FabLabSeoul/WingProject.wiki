@@ -196,6 +196,9 @@ GPIOx 핀에 입력을 받거나 출력을 주기 위해서는 환경설정을 �
 ```
 이 예제는 STM32\stm32vldiscovery_package\Project\Examples\GPIOInput 폴더에 있다.
 
+### Timer
+- [[STM32 Timer]]
+
 ### ADC (Analog to Digital Converter) 프로그래밍
 - [[STM32 ADC]]
 - [[STM32 ADC Multi Channel Using DMA]]
