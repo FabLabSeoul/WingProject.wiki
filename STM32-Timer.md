@@ -2,6 +2,8 @@ STM32 value line discovery 보드 전용 글이다.
 
 예제는 **STM32\stm32vldiscovery_package\Project\Examples\Timer** 경로에 있다.
 
+baseflight 를 이용해서 millisecond 단위 시간을 출력하는 예제는 **STM32\stm32vldiscovery_package\Project\Examples\Timer_Baseflight** 경로에 있다.
+
 Stm32 에서 타이머를 쓸 때 주의해야 될 점은, 매인 클럭으로 타이머를 처리해야 한다는 점이다. 그리고 인터럽트를 이용할 경우, 인터럽트가 발생된 후에 플래그를 초기화해야 정상적으로 잘 작동한다는 점이다. 
 
 매인 클럭과 타이머 클럭의 차이점은 아래 참고에 있는 동영상 강의를 통해 확인하자. 
