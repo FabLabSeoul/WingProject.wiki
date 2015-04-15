@@ -12,3 +12,5 @@
 - 임베디드 시스템을 쉽게 정리한 사이트
  - http://recipes.egloos.com/
 
+- 동영상 강의 (찾아보면 의외로 동영상 강의가 많다.)
+    - https://www.youtube.com/channel/UCcSR_MxwxryKmr9cYDV_Zqg 박필석님의 동영상 강의 페이지
