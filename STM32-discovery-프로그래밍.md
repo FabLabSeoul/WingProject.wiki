@@ -198,6 +198,7 @@ GPIOx 핀에 입력을 받거나 출력을 주기 위해서는 환경설정을 �
 
 ### Timer
 - [[STM32 Timer]]
+- [[STM32 PWM]]
 
 ### ADC (Analog to Digital Converter) 프로그래밍
 - [[STM32 ADC]]
