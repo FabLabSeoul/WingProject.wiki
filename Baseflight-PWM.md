@@ -3,6 +3,21 @@
 
 Baseflight의 PWM 라이브러리는 drv_pwm.h, drv_pwm.cpp 로 구성되지만, drv_timer.cpp, drv_timer.h 라이브러리도 있어야 동작한다. 기본적으로 PWM은 타이머와 같이 동작하기 때문이다.
 
+```java
+typedef struct {
+    volatile uint16_t *ccr;
+    volatile uint16_t *cr1;
+    volatile uint16_t *cnt;
+    uint16_t period;
+
+    // for input only
+    uint8_t channel;
+    uint8_t state;
+    uint16_t rise;
+    uint16_t fall;
+    uint16_t capture;
+} pwmPortData_t;
+```
 - pwmPortData_t 구조체
     - 사용 중인 PWM 포트의 정보를 저장한다. 정확히 말하자면, 포인터를 가지고 있어서 정보를 확인하고, 설정할 수 있다.
 - baseflight 미리 정해진 PWM1 ~ PWM14 포트 중하나를 선택해 입력용과 출력용으로 포트를 설정한다.
