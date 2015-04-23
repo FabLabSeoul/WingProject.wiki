@@ -20,7 +20,7 @@ typedef struct {
 ```
 - pwmPortData_t 구조체
     - 사용 중인 PWM 포트의 정보를 저장한다. 정확히 말하자면, 포인터를 가지고 있어서 정보를 확인하고, 설정할 수 있다.
-- baseflight 미리 정해진 PWM1 ~ PWM14 포트 중하나를 선택해 입력용과 출력용으로 포트를 설정한다.
+- baseflight는 미리 정해진 PWM1 ~ PWM14 포트 중하나를 선택해 입력용과 출력용으로 포트를 설정한다.
 - 각각의 PWM1~14 포트마다 GPIO 와 Pin, Channel이 결정된 상태다. 그래서 어떤 PWM을 쓸건지만 결정되면, 나머지는 자동화되게 설계되었다.
     - const timerHardware_t timerHardware[];
 
