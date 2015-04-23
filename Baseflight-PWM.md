@@ -1,6 +1,8 @@
 
 이 글은 오픈 소스 Baseflight 프로젝트 소스를 분석한 글이다.
 
+예제 소스는 **STM32\stm32vldiscovery_package\Project\Examples\PWM_Baseflight** 경로에 있다.
+
 Baseflight의 PWM 라이브러리는 drv_pwm.h, drv_pwm.cpp 로 구성되지만, drv_timer.cpp, drv_timer.h 라이브러리도 있어야 동작한다. 기본적으로 PWM은 타이머와 같이 동작하기 때문이다.
 
 ```java
@@ -25,3 +27,10 @@ typedef struct {
     - const timerHardware_t timerHardware[];
 
 pwmInit() 함수에서 미리 정해져있는 multiPPM, multiPWM 배열로 PWM 포트를 생성한다. 이 때 gps 나 adc 용으로 포트가 쓰인다면, 해당 PWM 포트 넘어가고 다음 PWM 포트를 사용하는데, 최대 PWM14까지 쓸수 있도록 프로그래밍 되었다. 나머지는 일반 PWM 프로그래밍과 똑같다.
+
+### 서보모터 PWM 신호
+pwmWriteServo() 함수를 통해 PWM신호를 보낸다. 일반 서보모터 50Hz 로 PWM신호를 보낸다.
+
+### 모터 PWM 신호
+pwmWriteMotor() 함수를 통해 모터 PWM신호를 보낸다.
+
