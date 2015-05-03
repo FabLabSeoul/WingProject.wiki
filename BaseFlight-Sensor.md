@@ -1,6 +1,6 @@
 이 글은 오픈소스 Multiwii Baseflight 를 분석한 글이다.
 
-Baseflight는 가속센서, 자이로스코프, 지자기센서를 Sensor라는 라이브러리로 관리한다.
+Baseflight는 가속센서, 자이로스코프, 지자기센서를 Sensor라는 라이브러리로 관리한다. 총 9 DOF를 처리하는 라이브러리다.
 
 예제 소스는 **STM32\stm32vldiscovery_package\Project\Examples\Sensor_Baseflight\MDK-ARM** 경로에 있다. Baseflight Sensor라이브러리를 이용해 MPU-6050과 HMC5883L 센서를 테스트하는 예제다.
 
@@ -25,7 +25,7 @@ Sensor라이브러리는 위에 열거한 라이브러리를 모두 쓰고 있�
 
 
 ### 초기화
-Sensor 라이브러리를 사용하기위해 기본적으로 갖추어야 할 것이 있다.
+Sensor 라이브러리를 사용하기위해 초기화 하는 과정을 보여준다.
 
 ```java
 
@@ -72,6 +72,8 @@ void setup()
 	// MPU-6050, HMC5883L과 통신할 i2c를 초기화 한다.
 	i2cInit(I2CDEV_1, 0x00); // Init Master i2c 
 
+    // MPU-6050, HMC6553L 센서 체크
+    // 센서 초기화.
 	sensorsOK = sensorsAutodetect();
 	
 	// if gyro was not detected due to whatever reason, we give up now.
@@ -79,11 +81,23 @@ void setup()
 			failureMode(3);
 
 	// IMU 초기화
+    // 지자기 센서 HMC6553L 초기화
 	imuInit();
 
 	// 시리얼 통신 초기화.
+    // PA10,9 (Rx,Tx)
 	serialInit(115200);
 }
 ```
+
+먼저 전역적으로 필요한 정보들을 `master_t`구조체와 `config_t`구조체의 각각 전역변수 `mcfg`, `cfg` 를 초기화 한다. 현재 Sensor 라이브러리에 필요한 값들만 초기화 했다.
+
+`delay()` 함수를 사용하기위해 Baseflight함수 `systeminit()` 를 먼저 호출해야 한다. 그리고 Stm32 value line discovery 보드의 LED3,4 를 사용하기위해 GPIOC를 활성화 한다. 
+
+센서와 통신을 위해 I2C라이브러리를 `i2cInit(I2CDEV_1, 0x00);` 함수를 이용해 초기화 한다. 첫 번째 I2C 장치를 이용하고, 마스터가 되기 때문에 주소값은 필요없으므로 `0x00`으로 설정한다.
+
+여기까지 진행되었다면, 본격적으로 센서와 통신을 시작한다. `sensorsAutodetect()` 함수를 통해 MPU-6050, HMC6553L과 통신을 시도해 연결여부를 확인하고, 기본 설정값으로 센서를 초기화 한다.
+
+
 
 
