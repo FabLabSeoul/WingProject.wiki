@@ -54,9 +54,9 @@ void setup()
 	cfg.accz_deadband = 40;
 	cfg.accxy_deadband = 40;
 	
-    // Configure clock, this figures out HSE for hardware autodetect
-    SetSysClock(mcfg.emf_avoidance);
-	
+    // RCC 초기화.
+    SystemInit();
+
 	// 클럭, 타이머 초기화
 	systemInit();
 
@@ -85,3 +85,5 @@ void setup()
 	serialInit(115200);
 }
 ```
+
+
