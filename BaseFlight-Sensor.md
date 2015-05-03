@@ -4,7 +4,7 @@ Baseflight는 가속센서, 자이로스코프, 지자기센서를 Sensor라는 
 
 예제 소스는 **STM32\stm32vldiscovery_package\Project\Examples\Sensor_Baseflight\MDK-ARM** 경로에 있다. Baseflight Sensor라이브러리를 이용해 MPU-6050과 HMC5883L 센서를 테스트하는 예제다.
 
-Sensor라이브러리를 이해하기 위해서 Baseflight의 기본 라이브러리를 이해하고 있어야 한다. 밑에 열거한 라이브러리를 어느정도 숙지 하고 있어야 한다.
+Sensor라이브러리를 이해하기 위해서 Baseflight의 기본 라이브러리를 이해하고 있어야 한다. 기본 라이브러리는 다음과 같다.
 - drv_system
 - drv_gpio
 - drv_usart
@@ -25,6 +25,8 @@ Sensor라이브러리는 위에 열거한 라이브러리를 모두 쓰고 있�
 
 
 ### 초기화
+Sensor 라이브러리를 사용하기위해 기본적으로 갖추어야 할 것이 있다.
+
 ```java
 
 void setup()
@@ -34,7 +36,6 @@ void setup()
 
 	mcfg.emf_avoidance = 0;
 	mcfg.gyro_cmpf_factor = 600;    // default MWC	
-//	mcfg.gyro_cmpf_factor = 25;    // default MWC	
 	mcfg.gyro_cmpfm_factor = 250;   // default MWC
 	mcfg.gyro_lpf = 42;             // supported by all gyro drivers now. In case of ST gyro, will default to 32Hz instead
 	mcfg.gyro_align = ALIGN_DEFAULT;
@@ -43,7 +44,6 @@ void setup()
 	mcfg.vbatscale = 110;
 	mcfg.currentscale = 400; // for Allegro ACS758LCB-100U (40mV/A)
 	mcfg.moron_threshold = 32;
-
 
 	cfg.mag_declination = 0;    // For example, -6deg 37min, = -637 Japan, format is [sign]dddmm (degreesminutes) default is zero.
 	cfg.small_angle = 25;
@@ -55,17 +55,13 @@ void setup()
 	cfg.accxy_deadband = 40;
 	
     // Configure clock, this figures out HSE for hardware autodetect
-	//SystemInit();
     SetSysClock(mcfg.emf_avoidance);
-	
 	
 	// 클럭, 타이머 초기화
 	systemInit();
 
-
 	// sleep for 100ms
 	delay(100);
-
 
 	// Stm32 보드에 있는 LED3,4를 활성화 한다.
 	gpio.pin = Pin_All;
@@ -73,10 +69,8 @@ void setup()
 	gpio.mode = Mode_Out_PP;
 	gpioInit(GPIOC, &gpio);
 
-
 	// MPU-6050, HMC5883L과 통신할 i2c를 초기화 한다.
 	i2cInit(I2CDEV_1, 0x00); // Init Master i2c 
-
 
 	sensorsOK = sensorsAutodetect();
 	
