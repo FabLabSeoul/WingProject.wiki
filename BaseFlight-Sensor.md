@@ -107,6 +107,8 @@ void setup()
 
 `mpu6050Detect()` 함수에 관해서는 [[Baseflight MPU-6050]]문서를 참조하자.
 
+`hmc5883lDetect()` 함수에 관해서는 [[Baseflight HMC5883L]]문서를 참조하자.
+
 
 ```java
 bool sensorsAutodetect(void)
@@ -146,4 +148,3 @@ bool sensorsAutodetect(void)
     return true;
 }
 ```
-
