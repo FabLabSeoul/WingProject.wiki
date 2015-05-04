@@ -105,7 +105,7 @@ void setup()
 
 
 ### Sensor 구조체
-가속도 센서, 자이로스코프, 지자기 센서는 sensor_t 구조체로 표현된다. 멤버함수포인터 init, read를 통해 센서를 초기화하고, 정보를 읽어온다.
+가속도 센서, 자이로스코프, 지자기 센서는 sensor_t 구조체로 표현된다. 멤버함수포인터 init, read를 통해 센서를 초기화하고, 정보를 읽어온다. 다양한 센서에 맞춰 확장시킬 수 있도록 디자인 되었다. C++의 추상 클래스와 닮았다.
 
 ```java
 typedef struct sensor_t {
@@ -117,7 +117,6 @@ typedef struct sensor_t {
 
 typedef void (*sensorInitFuncPtr)(sensor_align_e align);   // sensor init prototype
 typedef void (*sensorReadFuncPtr)(int16_t *data);          // sensor read and align prototype
-
 
 typedef enum {
     ALIGN_DEFAULT = 0,                                      // driver-provided alignment
@@ -131,11 +130,9 @@ typedef enum {
     CW270_DEG_FLIP = 8
 } sensor_align_e;
 
-
 sensor_t acc;                       // acc access functions
 sensor_t gyro;                      // gyro access functions
 sensor_t mag;                       // mag access functions
-
 ```
 
 
