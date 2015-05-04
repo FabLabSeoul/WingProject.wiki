@@ -6,6 +6,35 @@ Baseflight 의 MPU-6050 라이브러리를 이용한 가속도, 자이로 센서
 
 MPU-6050 센서의 정보를 읽기위해, 처음 거쳐야 과정은 drv_mpu6050.c 라이브러리의 `mpu6050Detect()` 함수에 나와있다.
 
+### 센서 구조체 
+가속도 센서, 자이로스코프는 sensor_t 구조체로 표현된다.
+
+```java
+typedef struct sensor_t {
+    sensorInitFuncPtr init;               // initialize function
+    sensorReadFuncPtr read;               // read 3 axis data function
+    sensorReadFuncPtr temperature;        // read temperature if available
+    float scale;           // scalefactor (currently used for gyro only, todo for accel)
+} sensor_t;
+
+typedef void (*sensorInitFuncPtr)(sensor_align_e align);   // sensor init prototype
+typedef void (*sensorReadFuncPtr)(int16_t *data);          // sensor read and align prototype
+
+
+typedef enum {
+    ALIGN_DEFAULT = 0,                                      // driver-provided alignment
+    CW0_DEG = 1,
+    CW90_DEG = 2,
+    CW180_DEG = 3,
+    CW270_DEG = 4,
+    CW0_DEG_FLIP = 5,
+    CW90_DEG_FLIP = 6,
+    CW180_DEG_FLIP = 7,
+    CW270_DEG_FLIP = 8
+} sensor_align_e;
+```
+
+
 ### 센서인식, mpu6050Detect() 함수
 
 `mpu6050Detect()`함수는 넘어온 인자 acc, gyro, scale 값을 채워넣어서 리턴하는 함수다. 실패하면 false를 리턴한다. lpf값은 low pass filter 값으로, 기본적으로 42값을 넣는다.
