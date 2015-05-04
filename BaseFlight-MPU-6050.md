@@ -6,7 +6,7 @@ Baseflight 의 MPU-6050 라이브러리를 이용한 가속도, 자이로 센서
 
 MPU-6050 센서의 정보를 읽기위해, 처음 거쳐야 과정은 drv_mpu6050.c 라이브러리의 `mpu6050Detect()` 함수에 나와있다.
 
-### mpu6050Detect() 함수
+### 센서인식, mpu6050Detect() 함수
 
 `mpu6050Detect()`함수는 넘어온 인자 acc, gyro, scale 값을 채워넣어서 리턴하는 함수다. 실패하면 false를 리턴한다. lpf값은 low pass filter 값으로, 기본적으로 42값을 넣는다.
 
@@ -24,9 +24,14 @@ MPU-6050 센서의 정보를 읽기위해, 처음 거쳐야 과정은 drv_mpu605
 gyro->scale = (4.0f / 16.4f) * (M_PI / 180.0f) * 0.000001f;
 ````
 
-- +-2000도 초당 각속도를 읽어오게 설정되어 있으므로, 센서 출력으로 나온 값을 16.4(scale factor)라 나누어야 한다. 각속도이므로, 라디안 단위로 바꾸기 위해 (M_PI/180.0f) 를 곱한다. Stm32에서 micro seconds 단위로 시간을 계산하고 있으므로, 초당각속도에 0.000001f를 곱한다.
+- +-2000도 초당 각속도를 읽어오게 설정되어 있으므로, 센서 출력으로 나온 값을 16.4(scale factor)로 나누어야 한다. 각속도이므로, 라디안 단위로 바꾸기 위해 (M_PI / 180.0f) 를 곱한다. Stm32에서 micro seconds 단위로 시간을 계산하고 있으므로, 초당각속도에 0.000001f를 곱한다.
 
 - x4 의 의미는 아직 모르겠다.
+
+- 실제 gyro->scale 값은 다음처럼 사용된다. 최종 결과 값은 센서의 자세를 라디안으로 계산한 값이다. 이 코드는 imu.c 라이브러리에 있다.
+```java
+actual angle[ axis] = gyro->angle[ axis] * gyro->scale * deltaT;
+```
 
 - low pass filter 값에 42를 넣고, 센서 초기화 코드는 끝난다.
 
@@ -107,6 +112,69 @@ bool mpu6050Detect(sensor_t *acc, sensor_t *gyro, uint16_t lpf, uint8_t *scale)
 
     return true;
 }
-
 ```
+
+
+### 센서 초기화, acc.init(), gyro.init()
+가속도 센서를 초기화하는 코드는 복잡하지 않다. 그리고 MPU-6050_Baseflight에서는 `mpu6050AccInit()` 함수에서 초기화된 변수는 쓰이지 않고 있다. 가속도 센서 환경설정 코드는 현재 `mpu6050GyroInit()` 함수에 있다.
+
+
+이 코드는 가속도 센서 인식 범위를 +-8g 가 되게 한다. 그래서 Scale Factor는 4,096이 된다.
+```java
+// ACC Init stuff. Moved into gyro init because the reset above would screw up accel config. Oops.
+// Accel scale 8g (4096 LSB/g)
+i2cWrite(MPU6050_ADDRESS, MPU_RA_ACCEL_CONFIG, INV_FSR_8G << 3);
+```
+
+
+자이로센서를 초기화하는 코드는 조금 복잡하다. 설정하는 값은 다음과 같다.
+
+- MPU_RA_SMPLRT_DIV = 0
+- MPU_RA_PWR_MGMT_1 = 3
+    - Z Axis 센서 클럭으로 매인 클럭을 맞춘다는 의미다. 27 KHz다. 좀더 안정적인 계산을위해 제조사에서 이 방식을 추천하고 있다.
+- MPU_RA_INT_PIN_CFG = 2
+- MPU_RA_CONFIG = 42
+- MPU_RA_GYRO_CONFIG = 0x18
+    - 자이로스코프 센싱 범위를 +-2000도 로 하게 한다. 그래서 Scale Factor 값은 16.4 가 된다.
+
+
+```java
+static void mpu6050AccInit(sensor_align_e align)
+{
+    if (mpuAccelHalf)
+        acc_1G = 255 * 8;
+    else
+        acc_1G = 512 * 8;
+
+    if (align > 0)
+        accAlign = align;
+}
+
+static void mpu6050GyroInit(sensor_align_e align)
+{
+    gpio_config_t gpio;
+
+    gpio.pin = Pin_13;
+    gpio.speed = Speed_2MHz;
+    gpio.mode = Mode_IN_FLOATING;
+    gpioInit(GPIOC, &gpio);
+
+    i2cWrite(MPU6050_ADDRESS, MPU_RA_PWR_MGMT_1, 0x80);      //PWR_MGMT_1    -- DEVICE_RESET 1
+    delay(100);
+    i2cWrite(MPU6050_ADDRESS, MPU_RA_SMPLRT_DIV, 0x00);      //SMPLRT_DIV    -- SMPLRT_DIV = 0  Sample Rate = Gyroscope Output Rate / (1 + SMPLRT_DIV)
+    i2cWrite(MPU6050_ADDRESS, MPU_RA_PWR_MGMT_1, 0x03);      //PWR_MGMT_1    -- SLEEP 0; CYCLE 0; TEMP_DIS 0; CLKSEL 3 (PLL with Z Gyro reference)
+    i2cWrite(MPU6050_ADDRESS, MPU_RA_INT_PIN_CFG, 0 << 7 | 0 << 6 | 0 << 5 | 0 << 4 | 0 << 3 | 0 << 2 | 1 << 1 | 0 << 0);  // INT_PIN_CFG   -- INT_LEVEL_HIGH, INT_OPEN_DIS, LATCH_INT_DIS, INT_RD_CLEAR_DIS, FSYNC_INT_LEVEL_HIGH, FSYNC_INT_DIS, I2C_BYPASS_EN, CLOCK_DIS
+    i2cWrite(MPU6050_ADDRESS, MPU_RA_CONFIG, mpuLowPassFilter);  //CONFIG        -- EXT_SYNC_SET 0 (disable input pin for data sync) ; default DLPF_CFG = 0 => ACC bandwidth = 260Hz  GYRO bandwidth = 256Hz)
+    i2cWrite(MPU6050_ADDRESS, MPU_RA_GYRO_CONFIG, INV_FSR_2000DPS << 3);
+
+    // ACC Init stuff. Moved into gyro init because the reset above would screw up accel config. Oops.
+    // Accel scale 8g (4096 LSB/g)
+    i2cWrite(MPU6050_ADDRESS, MPU_RA_ACCEL_CONFIG, INV_FSR_8G << 3);
+
+    if (align > 0)
+        gyroAlign = align;
+}
+```
+
+
 
