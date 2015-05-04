@@ -2,7 +2,7 @@
 
 Baseflight는 가속센서, 자이로스코프, 지자기센서를 Sensor라는 라이브러리로 관리한다. 총 9 DOF를 처리하는 라이브러리다.
 
-예제 소스는 **STM32\stm32vldiscovery_package\Project\Examples\Sensor_Baseflight\MDK-ARM** 경로에 있다. Baseflight Sensor라이브러리를 이용해 MPU-6050과 HMC5883L 센서를 테스트하는 예제다.
+예제 소스는 **STM32\stm32vldiscovery_package\Project\Examples\Sensor_Baseflight** 경로에 있다. Baseflight Sensor라이브러리를 이용해 MPU-6050과 HMC5883L 센서를 테스트하는 예제다.
 
 Sensor라이브러리를 이해하기 위해서 Baseflight의 기본 라이브러리를 이해하고 있어야 한다. 기본 라이브러리는 다음과 같다.
 - drv_system
