@@ -211,6 +211,30 @@ void hmc5883lInit(sensor_align_e align)
 
 
 ### 센서 정보 가져오기
+
+지자기 센서 정보를 읽어와 `magGain[]`을 곱해서 저장한다.
+
+
+```c++
+void hmc5883lRead(int16_t *magData)
+{
+    uint8_t buf[6];
+    int16_t mag[3];
+
+    i2cRead(MAG_ADDRESS, MAG_DATA_REGISTER, 6, buf);
+    // During calibration, magGain is 1.0, so the read returns normal non-calibrated values.
+    // After calibration is done, magGain is set to calculated gain values.
+    mag[X] = (int16_t)(buf[0] << 8 | buf[1]) * magGain[X];
+    mag[Z] = (int16_t)(buf[2] << 8 | buf[3]) * magGain[Z];
+    mag[Y] = (int16_t)(buf[4] << 8 | buf[5]) * magGain[Y];
+    
+    alignSensors(mag, magData, magAlign);	
+}
+```
+
+
+
+### Main() 함수
 HMC5883 센서와 연결되었는지 확인하고, 초기화 과정을 거친 후, 센서 정보를 가져온다. i2c통신이 인터럽트 방식으로 처리되기 때문에 코드가 깔끔해졌다. 센서와의 i2c통신은 drv_i2c에서 처리하고, 이를 받아서 원하는 정보로 바꾸는것은 drv_hmc5883l에서 처리하고 있다.
 
 
