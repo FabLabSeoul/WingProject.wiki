@@ -103,6 +103,43 @@ void setup()
 마지막으로 디버깅을 위해 `serialInit(115200)` 함수로 PA10,9(Rx,Tx) 포트로 시리얼통신을 할 수 있게, 포트를 연다.
 
 
+
+### Sensor 구조체
+가속도 센서, 자이로스코프, 지자기 센서는 sensor_t 구조체로 표현된다. 멤버함수포인터 init, read를 통해 센서를 초기화하고, 정보를 읽어온다.
+
+```java
+typedef struct sensor_t {
+    sensorInitFuncPtr init;               // initialize function
+    sensorReadFuncPtr read;               // read 3 axis data function
+    sensorReadFuncPtr temperature;        // read temperature if available
+    float scale;           // scalefactor (currently used for gyro only, todo for accel)
+} sensor_t;
+
+typedef void (*sensorInitFuncPtr)(sensor_align_e align);   // sensor init prototype
+typedef void (*sensorReadFuncPtr)(int16_t *data);          // sensor read and align prototype
+
+
+typedef enum {
+    ALIGN_DEFAULT = 0,                                      // driver-provided alignment
+    CW0_DEG = 1,
+    CW90_DEG = 2,
+    CW180_DEG = 3,
+    CW270_DEG = 4,
+    CW0_DEG_FLIP = 5,
+    CW90_DEG_FLIP = 6,
+    CW180_DEG_FLIP = 7,
+    CW270_DEG_FLIP = 8
+} sensor_align_e;
+
+
+sensor_t acc;                       // acc access functions
+sensor_t gyro;                      // gyro access functions
+sensor_t mag;                       // mag access functions
+
+```
+
+
+
 ### sensorsAutodetect() 함수
 
 `mpu6050Detect()` 함수에 관해서는 [[Baseflight MPU-6050]]문서를 참조하자.
