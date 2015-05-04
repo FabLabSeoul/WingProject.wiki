@@ -186,6 +186,10 @@ bool sensorsAutodetect(void)
 }
 ```
 
+### 센서 정보 가져오기
+- [[BaseFlight Sensor2]] 문서에 설명되어 있다.
+
+
 ### IMU 라이브러리를 이용한 센서 값 계산
 
 - [[Baseflight IMU]] 문서에 설명되어있다.
