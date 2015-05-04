@@ -97,6 +97,7 @@ magGain[Z] = fabsf(660.0f * HMC58X3_Z_SELF_TEST_GAUSS * 2.0f * 10.0f / xyz_total
         - Continuous-Measurement Mode
 
 
+센서 초기화 코드는 다음과 같다.
 ```java
 void hmc5883lInit(sensor_align_e align)
 {
