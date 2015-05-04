@@ -105,5 +105,45 @@ void setup()
 
 ### sensorsAutodetect() 함수
 
+`mpu6050Detect()` 함수에 관해서는 [[Baseflight MPU-6050]]문서를 참조하자.
 
+
+```java
+bool sensorsAutodetect(void)
+{
+    int16_t deg, min;
+
+	// Autodetect gyro hardware. We have MPU3050 or MPU6050 or MPU6500 on SPI
+    if (mpu6050Detect(&acc, &gyro, mcfg.gyro_lpf, &core.mpu6050_scale)) 
+    {
+    } 
+	else
+    {
+            // if this fails, we get a beep + blink pattern. we're doomed, no gyro or i2c error.
+           return false;
+    }
+
+	mpu6050Detect(&acc, &gyro, mcfg.gyro_lpf, &core.mpu6050_scale); // yes, i'm rerunning it again.  re-fill acc struct
+	accHardware = ACC_MPU6050;
+
+		
+    // Now time to init things, acc first
+    acc.init(mcfg.acc_align);
+    // this is safe because either mpu6050 or mpu3050 or lg3d20 sets it, and in case of fail, we never get here.
+    gyro.init(mcfg.gyro_align);
+
+		
+	if (hmc5883lDetect(&mag)) 
+	{
+			magHardware = MAG_HMC5883L;
+	}
+
+	// calculate magnetic declination
+    deg = cfg.mag_declination / 100;
+    min = cfg.mag_declination % 100;
+    magneticDeclination = (deg + ((float)min * (1.0f / 60.0f))) * 10; // heading is in 0.1deg units
+
+    return true;
+}
+```
 
