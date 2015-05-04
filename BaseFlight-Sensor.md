@@ -138,6 +138,7 @@ sensor_t mag;                       // mag access functions
 
 
 ### sensorsAutodetect() 함수
+MPU-6050 과 HMC5883L 센서가 사용 가능한지 검사한다.
 
 `mpu6050Detect()` 함수에 관해서는 [[Baseflight MPU-6050]]문서를 참조하자.
 
