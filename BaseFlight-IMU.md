@@ -11,7 +11,7 @@ Baseflight 에서 imu.c 라이브러리는 Sensor 라이브러리를 이용해, 
 - imuInit()
     - IMU 초기화
 - computeIMU()
-    - 가속도,자이로,지자기 센서 값을 읽어오고, `computeIMU()` 함수를 호출한다.
+    - 가속도,자이로,지자기 센서 값을 읽어오고, `getEstimatedAttitude()` 함수를 호출한다.
 - getEstimatedAttitude()
     - 가속도, 자이로스코프, 지자기 센서 값을 이용해, 멀티콥터의 Roll,Pitch,Yaw각을 계산한다.
 
@@ -332,4 +332,3 @@ else
     heading = calculateHeading(&EstN);
 }
 ```
-
