@@ -296,7 +296,7 @@ Z축 회전각이 smallAngle값을 넘어가면 `f.SMALL_ANGLE` 플래그가 활
 
 `anglerad[]`변수는 라디안으로 회전각을 저장하고, `angle[]`은 각도 값으로 저장한다.
 
-
+`angle[]`을 구할 때, `(1800.0f / M_PI)` 곱하는 이유는, 실수 값을 정수 값으로 변환 될 때, 소수점자리가 없어지기 때문에, 적어도 소수점 첫 번째 자리까지 계산하기 위해 X10 을 한다. 그래서 실제로 `angle[]`변수는 45도 일 때는 450값을 가지게된다.
 
 ```c++
 f.SMALL_ANGLE = (EstG.A[Z] > smallAngle);
@@ -306,5 +306,30 @@ anglerad[ROLL] = atan2f(EstG.V.Y, EstG.V.Z);
 anglerad[PITCH] = atan2f(-EstG.V.X, sqrtf(EstG.V.Y * EstG.V.Y + EstG.V.Z * EstG.V.Z));
 angle[ROLL] = lrintf(anglerad[ROLL] * (1800.0f / M_PI));
 angle[PITCH] = lrintf(anglerad[PITCH] * (1800.0f / M_PI));
+```
+
+
+###6. 멀티콥터가 바라보는 방향을 계산한다.
+지자기 센서가 있을 때와 그렇지 않을 때, 따로 분기 되었다.
+
+지자기 센서가 있을 경우, 상보필터를 이용해 `EstM`벡터를 구한 후, `calculateHeading()` 함수로 최종 Yaw 회전각을 계산한다. 지자기 센서 상보필터 계수 mcfg.gyro_cmpfm_factor`는 250으로 설정된다.
+
+지자기 센서가 없을 경우, 현재 x,y,z축 각속도 값을 나타내는 `deltaGyroAngle[]` 변수로 `EstN`벡터를 구하고, `calculateHeading()` 함수로 최종 Yaw 회전각을 계산한다.
+
+```c++
+//    if (sensors(SENSOR_MAG)) 
+if (0)
+{
+    rotateV(&EstM.V, deltaGyroAngle);
+    for (axis = 0; axis < 3; axis++)
+        EstM.A[axis] = (EstM.A[axis] * (float)mcfg.gyro_cmpfm_factor + magADC[axis]) * INV_GYR_CMPFM_FACTOR;
+   heading = calculateHeading(&EstM);
+} 
+else 
+{
+    rotateV(&EstN.V, deltaGyroAngle);
+    normalizeV(&EstN.V, &EstN.V);
+    heading = calculateHeading(&EstN);
+}
 ```
 
