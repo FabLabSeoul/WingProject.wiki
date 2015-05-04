@@ -129,11 +129,19 @@ static void GYRO_Common(void)
 }
 ```
 
+자이로스코프 값의 표준 편차를 구하기 위한 함수들
 - stdev_t
+    - 표준 편차를 구하기위한 변수들 저장
 - devClear()
 - devPush()
+    - 평균, 편차 저장
 - devVariance()
+    - 분산 계산
 - devStandardDeviation()
+    - 표준 편차 계산
+
+프로그램이 시작되면 1000 사이클 동안 자이로스코프 교정(Calibration)단계를 진행한다. 1000 사이클동안 센서의 표준편차가 `mcfg.moron_threshold` 보다 크다면, 교정단계를 다시 거친다. `mcfg.moron_threshold` 값은 `32`로 설정되어 있다. 이 의미는, 초기 센서 자세가 움직이지않고, 고정되어 있어야 한다는 뜻이다. 교정 단계가 문제 없이 끝났다면, 1000 사이클 동안의 자이로센서 값의 평균을 `gyroZero[]` 변수에 저장한다. 'gyroZero[]`는 자이로스코프의 원점이 된다.
+
 
 
 
