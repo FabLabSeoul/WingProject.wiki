@@ -131,7 +131,7 @@ i2cWrite(MPU6050_ADDRESS, MPU_RA_ACCEL_CONFIG, INV_FSR_8G << 3);
 
 - MPU_RA_SMPLRT_DIV = 0
 - MPU_RA_PWR_MGMT_1 = 3
-    - Z Axis 센서 클럭으로 매인 클럭을 맞춘다는 의미다. 27 KHz다. 좀더 안정적인 계산을위해 제조사에서 이 방식을 추천하고 있다.
+    - Z Axis 센서 클럭으로 매인 클럭을 맞춘다는 의미다. 27 KHz다. 좀더 안정적인 센싱을위해 제조사에서 이 방식을 추천하고 있다.
 - MPU_RA_INT_PIN_CFG = 2
 - MPU_RA_CONFIG = 42
 - MPU_RA_GYRO_CONFIG = 0x18
