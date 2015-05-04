@@ -22,7 +22,7 @@ Sensor 라이브러리에서 센서 값을 가져오는 함수는 다음과 같�
 
 ### ACC_Common() 함수
 
-Baseflight Sensor::Acc_Common()함수는 다음과 같다.
+Baseflight Sensor::ACC_Common()함수는 다음과 같다.
 
 ```java
 #define CALIBRATING_ACC_CYCLES              400
@@ -84,6 +84,9 @@ Baseflight Sensor::GYRO_Common() 함수는 다음과 같다.
 #define CALIBRATING_GYRO_CYCLES             1000
 uint16_t calibratingG = CALIBRATING_GYRO_CYCLES;
 int16_t gyroADC[3], accADC[3], accSmooth[3];
+int16_t gyroZero[3] = { 0, 0, 0 };
+
+mcfg.moron_threshold = 32;
 
 static void GYRO_Common(void)
 {
@@ -124,7 +127,13 @@ static void GYRO_Common(void)
     for (axis = 0; axis < 3; axis++)
         gyroADC[axis] -= gyroZero[axis];
 }
-
 ```
+
+- stdev_t
+- devClear()
+- devPush()
+- devVariance()
+- devStandardDeviation()
+
 
 
