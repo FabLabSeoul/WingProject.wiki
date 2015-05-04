@@ -19,6 +19,11 @@ Sensor 라이브러리에서 센서 값을 가져오는 함수는 다음과 같�
 ### ACC_Common() 함수
 
 ```java
+#define CALIBRATING_ACC_CYCLES              400
+
+int16_t gyroADC[3], accADC[3], accSmooth[3], magADC[3];
+uint16_t calibratingA = CALIBRATING_ACC_CYCLES;      // the calibration is done is the main loop. Calibrating decreases at each cycle down to 0, then we enter in a normal mode.
+uint16_t acc_1G = 256;          // this is the 1G measured acceleration.
 
 static void ACC_Common(void)
 {
