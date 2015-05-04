@@ -18,6 +18,7 @@ Baseflight 에서 imu 라이브러리는 Sensor 라이브러리를 이용해 계
 
 ### imuInit() 함수
 
+```java
 void imuInit(void)
 {
     smallAngle = lrintf(acc_1G * cosf(RAD * cfg.small_angle));
@@ -28,3 +29,4 @@ void imuInit(void)
 
     Mag_init();
 }
+```
