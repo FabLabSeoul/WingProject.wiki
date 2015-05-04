@@ -40,7 +40,7 @@ void setup(void)
 ### 지자기 센서 초기화, hmc5883lDetect(), Mag_init()
 지자기 센서와 연결되었는지 확인하는 방법은 Identification Register A의 정보가 'H' 값인지 판단하는 것이다. Identification Register A,B,C는 각각 ASCII코드로 H43 값을 가진다.
 
-HMC5883L 센서를 확인한 후, 지자기 센서를 처리하기위한 초기화 과정을 `mag.init()`함수를 통해 거친다.
+HMC5883L 센서를 확인한 후, 지자기 센서를 처리하기위한 초기화 과정을 `mag.init()`함수를 통해 이뤄진다.
 
 ```java
 bool hmc5883lDetect(sensor_t *mag)
@@ -69,9 +69,35 @@ void Mag_init(void)
 ```
 
 ### hmc5883lInit(), mag.init() 함수
+HMC5883L 센서의 환경설정 코드다. 
+- HMC58X3_R_CONFA = 0x010 + HMC_POS_BIAS(1)
+    - Output Rate = 15 Hz (default)
+    - X,Y 축은 양수, Z축은 음수로 바이어스가 적용된다.
+- HMC58X3_R_CONFB = 0x60
+    - 센싱 범위 +-2.5Ga, Scale Factor = 614
+- 500 millisecond 동안 양의 바이어스로 센서 측정
+    - HMC58X3_R_MODE = 1
+        - Single-Measurement Mode로 센싱한다.
+- 500 millisecond 동안 음의 바이어스로 센서 측정
+    - HMC58X3_R_CONFA = 0x010 + HMC_NEG_BIAS(2)
+    - HMC58X3_R_MODE = 1
+        - Single-Measurement Mode로 센싱한다.
+- 1 초 동안 측정한 센서 값으로 최종 이득을 계산한다.
+```java
+    magGain[X] = fabsf(660.0f * HMC58X3_X_SELF_TEST_GAUSS * 2.0f * 10.0f / xyz_total[X]);
+    magGain[Y] = fabsf(660.0f * HMC58X3_Y_SELF_TEST_GAUSS * 2.0f * 10.0f / xyz_total[Y]);
+    magGain[Z] = fabsf(660.0f * HMC58X3_Z_SELF_TEST_GAUSS * 2.0f * 10.0f / xyz_total[Z]);
+```
+- 마지막으로 환경설정을 복구하고, 센싱에 돌입한다.
+    - HMC58X3_R_CONFA = 0x70
+        - output rate: 15Hz, normal measurement mode
+    - HMC58X3_R_CONFB = 0x20
+        - default +-1.2Ga, Scale Factor = 1024
+    - HMC58X3_R_MODE = 0
+        - Continuous-Measurement Mode
+
 
 ```java
-
 void hmc5883lInit(sensor_align_e align)
 {
     gpio_config_t gpio;
