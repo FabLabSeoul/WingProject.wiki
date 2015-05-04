@@ -111,6 +111,12 @@ void setup()
 
 
 ```java
+sensor_t acc;                       // acc access functions
+sensor_t gyro;                      // gyro access functions
+sensor_t mag;                       // mag access functions
+uint8_t accHardware = ACC_DEFAULT;  // which accel chip is used/detected
+uint8_t magHardware = MAG_DEFAULT;
+
 bool sensorsAutodetect(void)
 {
     int16_t deg, min;
