@@ -37,6 +37,123 @@ void setup(void)
 }
 ```
 
+### 지자기 센서 초기화, hmc5883lDetect(), Mag_init()
+지자기 센서와 연결되었는지 확인하는 방법은 Identification Register A의 정보가 'H' 값인지 판단하는 것이다. Identification Register A,B,C는 각각 ASCII코드로 H43 값을 가진다.
+
+HMC5883L 센서를 확인한 후, 지자기 센서를 처리하기위한 초기화 과정을 `mag.init()`함수를 통해 거친다.
+
+```java
+bool hmc5883lDetect(sensor_t *mag)
+{
+    bool ack = false;
+    uint8_t sig = 0;
+
+    ack = i2cRead(MAG_ADDRESS, 0x0A, 1, &sig);
+    if (!ack || sig != 'H')
+        return false;
+
+    mag->init = hmc5883lInit;
+    mag->read = hmc5883lRead;
+    
+    return true;
+}
+
+sensor_t mag;  // mag access functions
+void Mag_init(void)
+{
+    // initialize and calibration. turn on led during mag calibration (calibration routine blinks it)
+    LED1_ON;
+    mag.init(ALIGN_DEFAULT);
+    LED1_OFF;
+}
+```
+
+### hmc5883lInit(), mag.init() 함수
+
+```java
+
+void hmc5883lInit(sensor_align_e align)
+{
+    gpio_config_t gpio;
+    int16_t magADC[3];
+    int i;
+    int32_t xyz_total[3] = { 0, 0, 0 }; // 32 bit totals so they won't overflow.
+    bool bret = true;           // Error indicator
+
+    if (align > 0)
+        magAlign = align;
+    
+    gpio.pin = Pin_12;
+    gpio.speed = Speed_2MHz;
+    gpio.mode = Mode_IN_FLOATING;
+    gpioInit(GPIOB, &gpio);
+
+    delay(50);
+    i2cWrite(MAG_ADDRESS, HMC58X3_R_CONFA, 0x010 + HMC_POS_BIAS);   // Reg A DOR = 0x010 + MS1, MS0 set to pos bias
+    // Note that the  very first measurement after a gain change maintains the same gain as the previous setting.
+    // The new gain setting is effective from the second measurement and on.
+    i2cWrite(MAG_ADDRESS, HMC58X3_R_CONFB, 0x60); // Set the Gain to 2.5Ga (7:5->011)
+    delay(100);
+    hmc5883lRead(magADC);
+
+    for (i = 0; i < 10; i++) {  // Collect 10 samples
+        i2cWrite(MAG_ADDRESS, HMC58X3_R_MODE, 1);
+        delay(50);
+        hmc5883lRead(magADC);       // Get the raw values in case the scales have already been changed.
+
+        // Since the measurements are noisy, they should be averaged rather than taking the max.
+        xyz_total[X] += magADC[X];
+        xyz_total[Y] += magADC[Y];
+        xyz_total[Z] += magADC[Z];
+
+        // Detect saturation.
+        if (-4096 >= min(magADC[X], min(magADC[Y], magADC[Z]))) {
+            bret = false;
+            break;              // Breaks out of the for loop.  No sense in continuing if we saturated.
+        }
+        LED1_TOGGLE;
+    }
+
+    // Apply the negative bias. (Same gain)
+    i2cWrite(MAG_ADDRESS, HMC58X3_R_CONFA, 0x010 + HMC_NEG_BIAS);   // Reg A DOR = 0x010 + MS1, MS0 set to negative bias.
+    for (i = 0; i < 10; i++) {
+        i2cWrite(MAG_ADDRESS, HMC58X3_R_MODE, 1);
+        delay(50);
+        hmc5883lRead(magADC);               // Get the raw values in case the scales have already been changed.
+
+        // Since the measurements are noisy, they should be averaged.
+        xyz_total[X] -= magADC[X];
+        xyz_total[Y] -= magADC[Y];
+        xyz_total[Z] -= magADC[Z];
+
+        // Detect saturation.
+        if (-4096 >= min(magADC[X], min(magADC[Y], magADC[Z]))) {
+            bret = false;
+            break;              // Breaks out of the for loop.  No sense in continuing if we saturated.
+        }
+        LED1_TOGGLE;
+    }
+
+    magGain[X] = fabsf(660.0f * HMC58X3_X_SELF_TEST_GAUSS * 2.0f * 10.0f / xyz_total[X]);
+    magGain[Y] = fabsf(660.0f * HMC58X3_Y_SELF_TEST_GAUSS * 2.0f * 10.0f / xyz_total[Y]);
+    magGain[Z] = fabsf(660.0f * HMC58X3_Z_SELF_TEST_GAUSS * 2.0f * 10.0f / xyz_total[Z]);
+
+    // leave test mode
+    i2cWrite(MAG_ADDRESS, HMC58X3_R_CONFA, 0x70);   // Configuration Register A  -- 0 11 100 00  num samples: 8 ; output rate: 15Hz ; normal measurement mode
+    i2cWrite(MAG_ADDRESS, HMC58X3_R_CONFB, 0x20);   // Configuration Register B  -- 001 00000    configuration gain 1.3Ga
+    i2cWrite(MAG_ADDRESS, HMC58X3_R_MODE, 0x00);    // Mode register             -- 000000 00    continuous Conversion Mode
+    delay(100);
+
+    if (!bret) {                // Something went wrong so get a best guess
+        magGain[X] = 1.0f;
+        magGain[Y] = 1.0f;
+        magGain[Z] = 1.0f;
+    }
+}
+```
+
+
+
 ### 센서 정보 가져오기
 HMC5883 센서와 연결되었는지 확인하고, 초기화 과정을 거친 후, 센서 정보를 가져온다. i2c통신이 인터럽트 방식으로 처리되기 때문에 코드가 깔끔해졌다. 센서와의 i2c통신은 drv_i2c에서 처리하고, 이를 받아서 원하는 정보로 바꾸는것은 drv_hmc5883l에서 처리하고 있다.
 
