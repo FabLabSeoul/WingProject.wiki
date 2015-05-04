@@ -177,7 +177,7 @@ static void mpu6050GyroInit(sensor_align_e align)
 ```
 
 ### Main() 함수
-가속도, 자이로스코프 센서 값을 가져오는 함수는 `acc.read(); gyro.read();` 다.
+가속도, 자이로스코프 센서 값을 가져오는 함수는 `acc.read(); gyro.read();`
 
 ```java
 int main()
