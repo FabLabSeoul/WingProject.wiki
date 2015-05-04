@@ -22,7 +22,7 @@ Sensor 라이브러리에서 센서 값을 가져오는 함수는 다음과 같�
 
 ### ACC_Common() 함수
 
-Baseflight Sensor::ACC_Common()함수는 다음과 같다.
+Baseflight `Sensor::ACC_Common()`함수는 다음과 같다.
 
 ```java
 #define CALIBRATING_ACC_CYCLES              400
@@ -78,7 +78,7 @@ accADC[YAW] -= mcfg.accZero[YAW];
 
 ### GYRO_Common() 함수
 
-Baseflight Sensor::GYRO_Common() 함수는 다음과 같다.
+Baseflight `Sensor::GYRO_Common()` 함수는 다음과 같다.
 
 ```java
 #define CALIBRATING_GYRO_CYCLES             1000
@@ -140,8 +140,75 @@ static void GYRO_Common(void)
 - devStandardDeviation()
     - 표준 편차 계산
 
-프로그램이 시작되면 1000 사이클 동안 자이로스코프 교정(Calibration)단계를 진행한다. 1000 사이클동안 센서의 표준편차가 `mcfg.moron_threshold` 보다 크다면, 교정단계를 다시 거친다. `mcfg.moron_threshold` 값은 `32`로 설정되어 있다. 이 의미는, 초기 센서 자세가 움직이지않고, 고정되어 있어야 한다는 뜻이다. 교정 단계가 문제 없이 끝났다면, 1000 사이클 동안의 자이로센서 값의 평균을 `gyroZero[]` 변수에 저장한다. 'gyroZero[]`는 자이로스코프의 원점이 된다.
+프로그램이 시작되면 1000 사이클 동안 자이로스코프 교정(Calibration)단계를 진행한다. 1000 사이클동안 센서의 표준편차가 `mcfg.moron_threshold` 보다 크다면, 교정단계를 다시 거친다. `mcfg.moron_threshold` 값은 `32`로 설정되어 있다. 이 의미는, 초기 센서 자세가 움직이지않고, 고정되어 있어야 한다는 뜻이다. 교정 단계가 문제 없이 끝났다면, 1000 사이클 동안의 자이로센서 값의 평균을 `gyroZero[]` 변수에 저장한다. `gyroZero[]`는 자이로스코프의 원점이 된다.
+
+```java
+    for (axis = 0; axis < 3; axis++)
+        gyroADC[axis] -= gyroZero[axis];
+```
+
+자이로스코프 Calibration과정이 모두 끝났다면, 읽어온 자이로 센서 값에 `gyroZero[]` 값을 빼서 최종 값을 `gyroADC[]`에 저장한다. 이 의미는 프로그램이 시작될 때, 센서의 자세를 기본 자세로해서 그 변화 값을 최종 각도로 결정하겠다는 뜻이다.
 
 
+### Mag_getADC() 함수
 
+Baseflight `Sensor::Mag_getADC()` 함수는 다음과 같다.
+
+```java
+int16_t magADC[3];
+
+int Mag_getADC(void)
+{
+    static uint32_t t, tCal = 0;
+    static int16_t magZeroTempMin[3];
+    static int16_t magZeroTempMax[3];
+    uint32_t axis;
+
+    if ((int32_t)(currentTime - t) < 0)
+        return 0;                 //each read is spaced by 100ms
+    t = currentTime + 100000;
+
+    // Read mag sensor
+    mag.read(magADC);
+
+    if (f.CALIBRATE_MAG) {
+        tCal = t;
+       for (axis = 0; axis < 3; axis++) {
+            mcfg.magZero[axis] = 0;
+            magZeroTempMin[axis] = magADC[axis];
+            magZeroTempMax[axis] = magADC[axis];
+        }
+        f.CALIBRATE_MAG = 0;
+    }
+
+    if (magInit) {              // we apply offset only once mag calibration is done
+        magADC[X] -= mcfg.magZero[X];
+        magADC[Y] -= mcfg.magZero[Y];
+        magADC[Z] -= mcfg.magZero[Z];
+    }
+
+    if (tCal != 0) {
+        if ((t - tCal) < 30000000) {    // 30s: you have 30s to turn the multi in all directions
+            LED0_TOGGLE;
+            for (axis = 0; axis < 3; axis++) {
+                if (magADC[axis] < magZeroTempMin[axis])
+                    magZeroTempMin[axis] = magADC[axis];
+                if (magADC[axis] > magZeroTempMax[axis])
+                    magZeroTempMax[axis] = magADC[axis];
+            }
+        } else {
+            tCal = 0;
+            for (axis = 0; axis < 3; axis++)
+                mcfg.magZero[axis] = (magZeroTempMin[axis] + magZeroTempMax[axis]) / 2; // Calculate offsets
+            //writeEEPROM(1, true);
+        }
+    }
+
+    return 1;
+}
+```
+
+`Mag_getADC()`함수는 1초에 10번만 계산하게 되어 있다. 지자기 센서가 정확하지 않기 때문에 그런게 아닌가 생각한다. 지자기 센서 값은 크게 가공하지 않고 그대로 최종 값이 된다.
+
+현재 코드에서 `tCal`이 0 이 아닌경우는 `f.CALIBRATE_MAG` 이 1이상일 때다. 이 플래그는 외부 입력으로 통해 활성화 시키게 된다. 지자기 센서 Calibration을 시작하게 되면, 30초 동안 3축의 센서 값의 최대,최소값을 구한 후, 중간 값을 원점 값으로 결정짓는다. 교정 과정을 거치지 않으면, 센서의 현재 자세가 기본 값이 된다. 
 
