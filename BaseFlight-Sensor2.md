@@ -27,7 +27,7 @@ Baseflight Sensor::Acc_Common()함수는 다음과 같다.
 ```java
 #define CALIBRATING_ACC_CYCLES              400
 
-int16_t gyroADC[3], accADC[3], accSmooth[3], magADC[3];
+int16_t accADC[3];
 uint16_t calibratingA = CALIBRATING_ACC_CYCLES;      // the calibration is done is the main loop. Calibrating decreases at each cycle down to 0, then we enter in a normal mode.
 uint16_t acc_1G = 256;          // this is the 1G measured acceleration.
 
@@ -81,6 +81,9 @@ accADC[YAW] -= mcfg.accZero[YAW];
 Baseflight Sensor::GYRO_Common() 함수는 다음과 같다.
 
 ```java
+#define CALIBRATING_GYRO_CYCLES             1000
+uint16_t calibratingG = CALIBRATING_GYRO_CYCLES;
+int16_t gyroADC[3], accADC[3], accSmooth[3];
 
 static void GYRO_Common(void)
 {
@@ -123,6 +126,5 @@ static void GYRO_Common(void)
 }
 
 ```
-
 
 
