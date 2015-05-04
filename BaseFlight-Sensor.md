@@ -185,3 +185,7 @@ bool sensorsAutodetect(void)
     return true;
 }
 ```
+
+### IMU 라이브러리를 이용한 센서 값 계산
+
+- [[Baseflight IMU]] 문서에 설명되어있다.
