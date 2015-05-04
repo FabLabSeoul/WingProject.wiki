@@ -112,6 +112,7 @@ HMC5883L 센서의 환경설정 코드다.
     - HMC58X3_R_MODE = 1
         - Single-Measurement Mode로 센싱한다.
 - 1 초 동안 측정한 센서 값으로 최종 이득을 계산한다.
+    - 측정 범위를 +-2.5g 로 늘렸기 때문에, Scale Factor가 660이 되어야 한다. 그 밖에 계산식은 아직 이해 불가.
 ```java
 magGain[X] = fabsf(660.0f * HMC58X3_X_SELF_TEST_GAUSS * 2.0f * 10.0f / xyz_total[X]);
 magGain[Y] = fabsf(660.0f * HMC58X3_Y_SELF_TEST_GAUSS * 2.0f * 10.0f / xyz_total[Y]);
