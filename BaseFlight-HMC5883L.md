@@ -37,6 +37,35 @@ void setup(void)
 }
 ```
 
+
+### 센서 구조체 
+가속도 센서, 자이로스코프, 지자기 센서는 sensor_t 구조체로 표현된다. 멤버함수포인터 init, read를 통해 센서를 초기화하고, 정보를 읽어온다.
+
+```java
+typedef struct sensor_t {
+    sensorInitFuncPtr init;               // initialize function
+    sensorReadFuncPtr read;               // read 3 axis data function
+    sensorReadFuncPtr temperature;        // read temperature if available
+    float scale;           // scalefactor (currently used for gyro only, todo for accel)
+} sensor_t;
+
+typedef void (*sensorInitFuncPtr)(sensor_align_e align);   // sensor init prototype
+typedef void (*sensorReadFuncPtr)(int16_t *data);          // sensor read and align prototype
+
+typedef enum {
+    ALIGN_DEFAULT = 0,                                      // driver-provided alignment
+    CW0_DEG = 1,
+    CW90_DEG = 2,
+    CW180_DEG = 3,
+    CW270_DEG = 4,
+    CW0_DEG_FLIP = 5,
+    CW90_DEG_FLIP = 6,
+    CW180_DEG_FLIP = 7,
+    CW270_DEG_FLIP = 8
+} sensor_align_e;
+```
+
+
 ### 지자기 센서 초기화, hmc5883lDetect(), Mag_init()
 지자기 센서와 연결되었는지 확인하는 방법은 Identification Register A의 정보가 'H' 값인지 판단하는 것이다. Identification Register A,B,C는 각각 ASCII코드로 H43 값을 가진다.
 
