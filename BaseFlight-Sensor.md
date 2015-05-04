@@ -129,10 +129,6 @@ typedef enum {
     CW180_DEG_FLIP = 7,
     CW270_DEG_FLIP = 8
 } sensor_align_e;
-
-sensor_t acc;                       // acc access functions
-sensor_t gyro;                      // gyro access functions
-sensor_t mag;                       // mag access functions
 ```
 
 
