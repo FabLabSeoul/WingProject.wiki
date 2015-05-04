@@ -8,10 +8,14 @@ Stm32 value line discovery 보드에 맞게 코드를 재작성 했다.
 Sensor에 관한 글이 길어져 두 문서로 나누었다. 여기서는 센서 값을 읽어오는 코드를 주로 분석한다.
 
 Sensor 라이브러리에서 센서 값을 가져오는 함수는 다음과 같다.
+- ACC_getADC()
+     - 가속도 센서로부터 값을 읽어온 후, `ACC_Common()`함수를 호출한다.
 - ACC_Common()
-    - 가속도 센서 값을 읽어온다.
+    - 가속도 센서 값을 필터링해 최종 값을 구한다.
+- Gyro_getADC()
+    - 자이로스코프 값을 읽어온 후, `GYRO_Common()`함수를 호출한다.
 - GYRO_Common()
-    - 자이로스코프 값을 읽어온다.
+    - 자이로스코프 값을 필터링해 최종 값을 구한다.
 - Mag_getADC()
     - 지자기 센서 값을 읽어온다.
 
@@ -60,18 +64,65 @@ static void ACC_Common(void)
 }
 ```
 
-프로그램이 시작되면, 400 사이클동안 가속도 값을 측정해 평균을 내어 mcfg.accZero[] 에 저장한다. 정확한 평균치는 아니고, 평균 + 1/800 이 된다. 왜 이렇게 계산하는지는 이해 못하겠다. YAW축에 - acc_1G를 하는 이유는 기본 중력 가속도가 이미 반영된 상태이므로 그 값을 제거하기 위한 계산이다.
+프로그램이 시작되면, 400 사이클동안 가속도 값을 측정해 평균을 내어 `mcfg.accZero[]` 에 저장한다. 정확한 평균치는 아니고, 평균 + 1/800 이 된다. 왜 이렇게 계산하는지는 이해 못하겠다. YAW축에 `- acc_1G`를 하는 이유는 기본 중력 가속도가 이미 반영된 상태이므로 그 값을 제거하기 위한 계산이다.
 
-Calibration, 즉 교정단계가 끝나면, 본격적으로 가속도 센서 값을 읽어 온다. 최종 값은 accADC[] 전역 변수에 저장된다.
+Calibration, 즉 교정단계가 끝나면, 본격적으로 가속도 센서 값을 읽어 온다. 최종 값은 `accADC[]` 전역 변수에 저장된다.
 
 ```java
 accADC[ROLL] -= mcfg.accZero[ROLL];
 accADC[PITCH] -= mcfg.accZero[PITCH];
 accADC[YAW] -= mcfg.accZero[YAW];
 ```
-처음 가속도 센서 교정시 측정되었던 값이 mcfg.accZero[]에 저장되어 있기 때문에, 이 값을 실제 센서값에서 빼서 저장한다. 이렇게 하는 이유는, 초기 센서의 자세를 원점으로, 초기 자세에서 변화된 가속도 값을 얻기 위해서다. 프로그램이 시작될 때, 센서가 기울어져 있는 경우가 있고, 처음부터 기울어진 상태로 설계되었더라도, 원점에서 변화된 값만 읽어오기 때문에, 문제없이 가속도 값을 얻어올 수 있게 된다.
+처음 가속도 센서 교정시 측정되었던 값이 `mcfg.accZero[]`에 저장되어 있기 때문에, 이 값을 실제 센서값에서 빼서 저장한다. 이렇게 하는 이유는, 초기 센서의 자세를 원점으로, 초기 자세에서 변화된 가속도 값을 얻기 위해서다. 프로그램이 시작될 때, 센서가 기울어져 있는 경우가 있고, 처음부터 기울어진 상태로 설계되었더라도, 원점에서 변화된 값만 읽어오기 때문에, 문제없이 가속도 값을 얻어올 수 있게 된다.
 
 
+### GYRO_Common() 함수
+
+Baseflight Sensor::GYRO_Common() 함수는 다음과 같다.
+
+```java
+
+static void GYRO_Common(void)
+{
+    int axis;
+    static int32_t g[3];
+    static stdev_t var[3];
+
+    if (calibratingG > 0) {
+        for (axis = 0; axis < 3; axis++) {
+            // Reset g[axis] at start of calibration
+            if (calibratingG == CALIBRATING_GYRO_CYCLES) {
+                g[axis] = 0;
+                devClear(&var[axis]);
+            }
+            // Sum up 1000 readings
+            g[axis] += gyroADC[axis];
+            devPush(&var[axis], gyroADC[axis]);
+            // Clear global variables for next reading
+            gyroADC[axis] = 0;
+            gyroZero[axis] = 0;
+            if (calibratingG == 1) {
+                float dev = devStandardDeviation(&var[axis]);
+                // check deviation and startover if idiot was moving the model
+                if (mcfg.moron_threshold && dev > mcfg.moron_threshold) {
+                    calibratingG = CALIBRATING_GYRO_CYCLES;
+                    devClear(&var[0]);
+                    devClear(&var[1]);
+                    devClear(&var[2]);
+                    g[0] = g[1] = g[2] = 0;
+                    continue;
+                }
+                gyroZero[axis] = (g[axis] + (CALIBRATING_GYRO_CYCLES / 2)) / CALIBRATING_GYRO_CYCLES;
+                blinkLED(10, 15, 1);
+            }
+        }
+        calibratingG--;
+    }
+    for (axis = 0; axis < 3; axis++)
+        gyroADC[axis] -= gyroZero[axis];
+}
+
+```
 
 
 
