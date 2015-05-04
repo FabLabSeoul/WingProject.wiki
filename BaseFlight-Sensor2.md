@@ -11,13 +11,13 @@ Sensor 라이브러리(sensors.c) 에서 센서 값을 가져오는 함수는 �
 - ACC_getADC()
      - 가속도 센서로부터 값을 읽어온 후, `ACC_Common()`함수를 호출한다.
 - ACC_Common()
-    - 가속도 센서 값을 필터링해 x,y,z축 가속도(g) 최종 값을 구한다.
+    - 가속도 센서 값을 필터링해 x,y,z축 가속도(g) 최종 값을 `accADC[]`에 저장한다.
 - Gyro_getADC()
     - 자이로스코프 값을 읽어온 후, `GYRO_Common()`함수를 호출한다.
 - GYRO_Common()
-    - 자이로스코프 값을 필터링해 x,y,z축 각속도(degree/seconds) 최종 값을 구한다.
+    - 자이로스코프 값을 필터링해 x,y,z축 각속도(degree/seconds) 최종 값을 `gyroADC[]`에 저장한다.
 - Mag_getADC()
-    - 지자기 센서 값을 필터링해 최종 값을 구한다.
+    - 지자기 센서 값을 필터링해 x,y,z축 자기장(gauss) 최종 값을 `magADC[]`에 저장한다.
 
 
 ### ACC_Common() 함수
