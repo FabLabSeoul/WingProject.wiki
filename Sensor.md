@@ -47,10 +47,10 @@ MCU와 센서들 간에 I2C 통신으로 정보를 주고 받는다. MCU는 마�
  - http://davidegironi.blogspot.it/2013/02/avr-atmega-mpu6050-gyroscope-and.html#.VJ-nz14gJE
 
 - MPU 6050
- - 10 DOM 소스, 자이로3 + 가속3 + 지자계3 + 고도1 이용한 소스
+ - 10 DOM 소스, 자이로3 + 가속3 + 지자기3 + 고도1 이용한 소스
  - http://davidegironi.blogspot.kr/2013/02/avr-atmega-10dof-imu-attitude.html#.VJ-pJF4gJE
 
-- 자이로3 + 가속3 + 지자계3 을 이용한 각도 알아오는 소스 (matlab)
+- 자이로3 + 가속3 + 지자기3 을 이용한 각도 알아오는 소스 (matlab)
  - 쿼터니언을 사용한 확장 칼만필터 이용.
  - https://code.google.com/p/9dof-orientation-estimation/
 
