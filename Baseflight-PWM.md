@@ -33,6 +33,21 @@ pwmInit() 함수에서 미리 정해져있는 multiPPM, multiPWM 배열로 PWM �
 ### 서보모터 PWM 신호
 pwmWriteServo() 함수를 통해 PWM신호를 보낸다. 일반 서보모터 50Hz 로 PWM신호를 보낸다.
 
+```c++
+void pwmWriteServo(uint8_t index, uint16_t value)
+{
+    if (index < numServos)
+        *servos[index]->ccr = value;
+}
+```
+
 ### 모터 PWM 신호
 pwmWriteMotor() 함수를 통해 모터 PWM신호를 보낸다.
 
+```c++
+void pwmWriteMotor(uint8_t index, uint16_t value)
+{
+    if (index < numMotors)
+        pwmWritePtr(index, value);
+}
+```
