@@ -10,7 +10,7 @@
 
 STM32 Value line 보드에서 GY-521 breakout 보드를 이용하여 MPU-6050을 테스트 한다. 소스는 **STM32\stm32vldiscovery_package\Project\Examples\MPU-6050** 에 있다. 
 
-이 프로젝트 소스는 MPU-6050과 I2C 통신으로 가속도 x,y,z (단위 g), 자이로 x,y,z (단위 각속도, degree(라디안)/seconds) 값을 가져와서 roll, pitch, yaw 각을 계산한다. 계산은 Stm32에서 이뤄지고, 결과를 시리얼 통신으로 보낸다. 시리얼 정보를 받은 컴퓨터는 Processing 프로그램을 통해 3차원 모델로 출력한다.
+이 프로젝트 소스는 MPU-6050과 I2C 통신으로 가속도 x,y,z (단위 g), 자이로 x,y,z (단위 각속도, degree/seconds) 값을 가져와서 roll, pitch, yaw 각을 계산한다. 계산은 Stm32에서 이뤄지고, 결과를 시리얼 통신으로 보낸다. 시리얼 정보를 받은 컴퓨터는 Processing 프로그램을 통해 3차원 모델로 출력한다.
 
 아직 Stm32 Value line 보드로 컴퓨터와 시리얼통신을 하는 법을 몰라서, 아두이노를 거쳐 컴퓨터에 시리얼 정보를 보낸다. 센서정보는 다음과 같이 흘러간다. GY-521 -> Stm32 -> Arduino -> Computer -> Processing
 (이 문제 해결은 [[Stm32 printf Debugging]], [[Stm32 Serial Debugging]] 문서에서 확인할 수있다.)
