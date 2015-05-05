@@ -25,7 +25,8 @@ MCU와 센서들 간에 I2C 통신으로 정보를 주고 받는다. MCU는 마�
 - Magnetometer Sensor
     - [[HMC5883L]]
     - [[BaseFlight HMC5883L]]
-
+- Baseflight Sensor
+    - [[BaseFlight Sensor]]
 
 -----------------------------
 ### 참조 링크
