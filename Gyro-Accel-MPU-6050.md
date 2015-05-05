@@ -220,7 +220,7 @@ MPU6050_GetRawAccelGyro(AccelGyro);
 
 이 코드는 http://m.kocoafab.cc/tutorial/view/239 에서 가져 왔고, 원본은 Krodal이 작성했다.
 
-가속도 센서와 자이로 센서를 간단한 상보필터를 이용해서 구현하고 있다. 가속도를 roll, pitch, yaw로 변환하는 공식은 여러 사이트에서 확인할 수 있다. 여기서는 지자기 센서가 없기 때문에 yaw값은 구할 수 없다.
+가속도 센서와 자이로 센서를 간단한 상보필터를 이용해서 구현하고 있다. 가속도를 roll, pitch, yaw로 변환하는 공식은 여러 사이트에서 확인할 수 있다. 여기서는 yaw값은 구하지 않고 있다.
 - http://pinkwink.kr/73
 - http://hs36.tistory.com/19
 
