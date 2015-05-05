@@ -6,7 +6,7 @@ Multiwii Baseflight를 Stm32 Value line discovery 보드에 맞게 코드를 재
 
 Stm32 Value line discovery 보드는 24MHz 속도가 최대이기 때문에, 72MHz 속도의 Naze32보드 환경에서 프로그래밍된 Baseflight 소스가 문제가 발생할 여지가 있다. 특히 시스템 클럭을 이용하는 `micros()` 함수와 `millis()`함수가 문제인데, 현재 시점에서 `micros()` 함수가 잘 작동하지 않는다는 걸 확인 했다. 조만간 문제를 해결하고, 글을 쓸 생각이다. 
 
-Baseflight 에서 imu.c 라이브러리는 Sensor 라이브러리를 이용해, 더 신뢰성 높은 센서값을 구하는 역할을 한다. imu 라이브러리의 주요함수는 다음과 같다.
+Baseflight 에서 imu.c 라이브러리는 Sensor 라이브러리를 이용해, 멀티콥터의 Roll,Pitch,Yaw각을 계산한다. imu 라이브러리의 주요함수는 다음과 같다.
 
 - imuInit()
     - IMU 초기화
