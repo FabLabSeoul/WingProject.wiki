@@ -1,5 +1,9 @@
-Cube Control
-- [[JoyPad]] 
+- Cube Control
+    - [[JoyPad]] 
+
+- 제어 방식
+    - [[PID 제어]]
+    - [[BaseFlight PID]]
 
 추력벡터 계산식.
 ![](http://jjuiddong.co.kr/wiki/images/8/83/Control1.jpg)
