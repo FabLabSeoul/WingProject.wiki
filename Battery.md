@@ -1,4 +1,3 @@
 
-1셀 밧데리로 N셀 밧데리 만들기
+1셀 밧데리를 동시에 6개 충전하는 법
 - http://helsel.co.kr/board/free/read.html?no=5411&board_no=7
-
