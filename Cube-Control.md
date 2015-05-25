@@ -3,6 +3,7 @@
 - 제어 방식
     - [[PID Control]]
     - [[BaseFlight PID]]
+- PId 제어 시뮬레이터
+    - [[PID Simulator]]
 - 큐브 추력 계산
     - [[큐브 추력벡터 계산식]]
-
