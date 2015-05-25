@@ -315,3 +315,4 @@ void SendSerialAccelGryro( int16_t accelgyro[6] )
     - http://m.kocoafab.cc/tutorial/view/239
 - mpu-6050 매뉴얼 번역
     - http://blog.naver.com/heennavi1004/10183541403
+- http://www.nano-i.com/salse/1272665
