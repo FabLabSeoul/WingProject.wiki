@@ -23,12 +23,18 @@
 	- http://i.stack.imgur.com/oOtkU.png
 
 
-###기타 
-- 아두이노 프로 미니, 프로그램 다운로드
- - http://avredu.blog.me/140205996484
+###프로그램 다운로드
 - 아두이노 프로 미니, 프로그램 다운로드
     - VCC(3.3v), GND, RX, TX 를 아두이노 프로 미니에 연결해서 다운로드 받는다. 이 때 아두이노 IDE에서 TTL 속도를 표시할 때, 아두이노 프로 미니 리셋버튼을 한번 눌러줘야 한다.
     - VCC,GND,RXI,TXI,RST 핀을 모두 연결하면 따로 리셋버튼을 누르지 않아도, 프로그램을 다운로드 받을 수 있다.
+    - Menu -> Tools -> Board -> Arduino Pro or Pro Mini
+    - Menu -> Tools -> Processor -> Atmega328 (3.3V, 8MHz)
+
+
+
+###기타 
+- 아두이노 프로 미니, 프로그램 다운로드
+ - http://avredu.blog.me/140205996484
 - 아두이노 프로 미니 3.3볼트 USART 연결문제
  - http://cafe.naver.com/arduinostory/29199
 - 아두이노 Pro mini + FTDI변환기로 프로그래밍하기
