@@ -7,6 +7,7 @@ Arduino Uno, Arduino Pro Mini
 - 센서 테스트
 - 간단한 시리얼 통신
 - 간단한 PWM 출력
+    - [[Arduino Pro Mini]]
 
 공개된 소스가 많고, 특정 작업에서는 코드가 아주 간단하기 때문에, 자주 사용했다.
 
