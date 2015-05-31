@@ -1,5 +1,9 @@
 
-큐브의 꼭지점에서, 3축 모터에 PWM신호를 주기위한 모듈로 Arduino Pro Mini를 이용하고 있다.
+큐브의 꼭지점에서, 3축 모터에 PWM신호를 주기위한 모듈로 Arduino Pro Mini를 이용하고 있다. 5V와 3.3V용이 있는데, 큐브가 1셀 밧데리를 쓰기 때문에, 3V Arduino Pro Mini, Atmega328 보드를 사용한다.
+
+
+
+
 
 ### 스펙
 - Spec
