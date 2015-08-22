@@ -8,4 +8,15 @@ STM32 MCU를 사용하고, 자이로, 가속 센서가 이미 부착된 UAV전�
 - 오픈소스 BaseFlight https://github.com/multiwii/baseflight
 
 
+-------------------------------------------
+### Naze32 조립
+- 드론조립 글
+    - http://m.ppomppu.co.kr/new/bbs_view.php?id=rc&no=50
+- Naze32 조립 동영상. 아주 좋음
+    - https://www.youtube.com/watch?v=4OKGMhTrqOU&feature=youtu.be
+- 타라니스 조종기 Naze32 설정
+    - http://www.jajakrc.com/bbs/board.php?bo_table=B82&wr_id=8432
+- cleanflight 프로그램으로 naze32 옵션을 설정하자. firmware 다운로드 가능.
+- Naze32 조립 동영상2
+    - https://www.youtube.com/watch?v=6p95siI8-yo
 
