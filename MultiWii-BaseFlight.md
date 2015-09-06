@@ -1,7 +1,7 @@
 ![](https://avatars2.githubusercontent.com/u/2006666?v=3&s=200)
 
 
-MultiWii BaseFlight는 멀티콥터 오픈소스 프로젝트다. Stm32기반으로 만들어진 소스이기 때문에, 큐브 제작에도 큰 도움이 된다. 때문에 큐브 제어 소프트웨어를 개발하는 동시에 BaseFlight소스도 같이 분석하고, 적극적으로 소스를 활용할 생각이다.
+MultiWii BaseFlight는 Stm32기반으로 만들어진 멀티콥터 오픈소스 프로젝트다. 날개 프로젝트 또한 Stm32로 작업 중이기 때문에 Baseflight 소스를 많이 이용하고 있다.
 
 MultiWii BaseFlight 깃허브 주소 https://github.com/multiwii/baseflight
 
