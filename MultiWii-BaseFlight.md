@@ -20,3 +20,4 @@ BaseFlight를 분석한 내용은 여기에 하나씩 정리해서 옮겨놓는�
 - [[BaseFlight PWM]]
 - [[BaseFlight PID]]
 - [[BaseFlight CLI]]
+- [[BaseFlight External Serial]]
