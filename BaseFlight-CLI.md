@@ -10,6 +10,6 @@ Naze32 보드를 그대로 사용한다면, CleanFlight나 BaseFlight 프로그�
 
 Naze32에서 CLI는 시리얼통신으로 정보를 주고 받는다. 보드에 USB가 꼽혀있다면, USB를 통해 시리얼 통신으로 CLI를 이용할 수 있다. Baseflight에서는 serial.h, serial.c, cli.h, cli.c 에서 이 기능을 구현하고 있다. 보드와 CLI통신을 하는 간단한 예제는 **WingProject\VisualStudio\Naze32SerialCom** 에서 확인할 수 있다.
 
-
+- 명령어 전송
 
 
