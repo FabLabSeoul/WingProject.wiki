@@ -18,7 +18,7 @@ Naze32에서 CLI는 시리얼통신으로 정보를 주고 받는다. 보드에 
     - M
     - <
     - 전송할 데이타 크기 (바이트단위)
-    - 명령어
+    - 명령어 [[BaseFlight CLI Command]]
     - 전송할 데이타1
     - 전송할 데이타2
     - ...
@@ -51,7 +51,7 @@ void SendCommand(CBufferedSerial &serial, const unsigned char cmd)
     - M
     - >
     - 수신할 데이타 크기 (바이트단위)
-    - 명령어
+    - 명령어 [[BaseFlight CLI Command]]
     - 수신 데이타1
     - 수신 데이타2
     - ...
