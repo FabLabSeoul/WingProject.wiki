@@ -6,6 +6,9 @@ Windows MFC + DirectX 를 이용해서 만들어졌다. 소스경로는 **Visual
 
 ![](https://github.com/FabLabSeoul/WingProject/blob/master/Picture/cube%20monitor2.png)
 
+- IMU Sync
+![](https://github.com/FabLabSeoul/WingProject/blob/master/Picture/cube%20imu%20monitor.png)
+
 
 ==========================================
 ### 참고
