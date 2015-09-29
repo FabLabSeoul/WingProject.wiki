@@ -5,7 +5,7 @@
 
 PA10,9 (Rx,Tx) 은 USART 포트로 사용되며, 디버깅용 printf() 함수를 위해 쓰인다. PA8 에서 서보용 50Hz PWM 신호가 나온다. 예제에서는 Servo 모터를 -90 ~ +90 도 사이를 오가게 한다.
 
-Baseflight의 PWM 라이브러리는 drv_pwm.h, drv_pwm.cpp 로 구성되지만, drv_timer.cpp, drv_timer.h 라이브러리도 있어야 동작한다. 기본적으로 PWM은 타이머와 같이 동작하기 때문이다.
+Baseflight의 PWM 라이브러리는 drv_pwm.h, drv_pwm.c 로 구성되지만, drv_timer.c, drv_timer.h 라이브러리도 있어야 동작한다. 기본적으로 PWM은 타이머와 같이 동작하기 때문이다.
 
 ```java
 typedef struct {
